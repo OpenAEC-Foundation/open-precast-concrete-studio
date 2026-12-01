@@ -2,13 +2,15 @@
 
 Met Open Precast Concrete Studio teken je prefab balkon- en galerijplaten, maak je een elementblad en exporteer je het betonlichaam naar IFC4.
 
+De Windows-app gebruikt dezelfde Rust/WASM 3D-engine als Open Stair Studio. In de 3D-weergave klik of sleep je de **ViewCube** om een aanzicht te kiezen, wissel je tussen perspectief en orthografisch, en gebruik je **Snijbox** om het beton met zes instelbare vlakken en een Z-draaiing te bekijken. De snijbox verandert het betonvolume en de IFC-export niet. [Techniek, herkomst en fallback](viewport/README.md)
+
 ![Doorsnede op X = 200 mm in balkonplaat BP-T01 met de zeskantige zijboring, 32 mm over de punten](docs/trekstang-zijboring.png)
 
 ## Installeren op Windows
 
 Download het bestand met de uitgang `windows-x64-setup.exe` en voer het uit. De installer installeert de app voor je eigen Windows-account. Open daarna **Open Precast Concrete Studio** vanuit Start. Tekenen en exporteren werken lokaal. [Download de nieuwste release](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/releases/latest)
 
-Vanaf versie 0.11.2 controleert de Windows-app bij het openen of een nieuwere GitHub-release beschikbaar is. Bij een nieuwe versie verschijnt boven het tekengebied een melding met **Bijwerken**. Met **Updates controleren** in de bovenbalk kun je opnieuw controleren. De app bewaart eerst de lokale werkversie, downloadt de officiële installer, vergelijkt de SHA-256 met de GitHub-release en opent de installer. Rond de installatie in Windows af. De updatecontrole heeft internet nodig; tekenen en IFC-export blijven offline werken. Versie 0.10.0 en ouder hebben nog geen updateknop: installeer 0.11.2 eenmalig via de releasepagina.
+Vanaf versie 0.11.2 controleert de Windows-app bij het openen of een nieuwere GitHub-release beschikbaar is. Bij een nieuwe versie verschijnt boven het tekengebied een melding met **Bijwerken**. Met **Updates controleren** in de bovenbalk kun je opnieuw controleren. De app bewaart eerst de lokale werkversie, downloadt de officiële installer, vergelijkt de SHA-256 met de GitHub-release en opent de installer. Rond de installatie in Windows af. De updatecontrole heeft internet nodig; tekenen en IFC-export blijven offline werken. Versie 0.10.0 en ouder hebben nog geen updateknop: installeer de nieuwste versie eenmalig via de releasepagina.
 
 De interface gebruikt de [OpenAEC-stylebook](https://github.com/OpenAEC-Foundation/OpenAEC-style-book) huisstijl: het OpenAEC-symbool, lokaal meegeleverde Inter, Space Grotesk en JetBrains Mono, het amberaccent, de kleurvlakken en afgeronde componenten. De bestaande OpenAEC Blueprint-tokens regelen lichte en donkere weergave. Op de amberkleurige actieknop blijft donkere tekst staan omdat die combinatie een hoger tekstcontrast heeft dan wit op amber.
 

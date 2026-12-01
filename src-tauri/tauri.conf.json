@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Open Precast Concrete Studio",
-  "version": "0.11.2",
+  "version": "0.12.0",
   "identifier": "org.openaec.open-precast-concrete-studio",
   "build": {
     "frontendDist": "../target/desktop-ui",
@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://open-feedback-studio.pages.dev; object-src 'none'; base-uri 'none'"
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://open-feedback-studio.pages.dev; object-src 'none'; base-uri 'none'"
     }
   },
   "bundle": {
@@ -34,7 +34,9 @@
       "../LICENSE": "LICENSE.txt",
       "../public/blueprint/NOTICE.txt": "licenses/blueprint/NOTICE.txt",
       "../public/blueprint/BLUEPRINT-LICENSE.txt": "licenses/blueprint/BLUEPRINT-LICENSE.txt",
-      "../public/stylebook/NOTICE.txt": "licenses/stylebook/NOTICE.txt"
+      "../public/stylebook/NOTICE.txt": "licenses/stylebook/NOTICE.txt",
+      "../viewport/LICENSE": "licenses/viewport/LGPL-3.0.txt",
+      "../src/vendor/EARCUT-LICENSE.txt": "licenses/earcut/ISC.txt"
     },
     "shortDescription": "Prefab balkon- en galerijplaten tekenen en exporteren naar IFC4",
     "icon": ["icons/icon.ico"],

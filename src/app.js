@@ -162,6 +162,7 @@
     get('invalid').textContent = message;
     get('invalid').hidden = false;
     get('print-sheet').textContent = 'Onvolledige elementgegevens. ' + message;
+    window.dispatchEvent(new CustomEvent('precast-view',{detail:{model:null,view}}));
     for (const id of ['print-drawing','save-project','export-ifc']) get(id).disabled = true;
     setStatus(message);
   }
@@ -334,6 +335,9 @@
       get('section-position-message').textContent = '';
     }
     PrecastDrawings.render(currentModel.state,currentModel,view,field.hasAttribute('aria-invalid') ? length/2 : x);
+    window.PrecastCurrentModel = currentModel;
+    window.PrecastCurrentView = view;
+    window.dispatchEvent(new CustomEvent('precast-view',{detail:{model:currentModel,view}}));
   }
   get('section-x').addEventListener('input',redraw);
 

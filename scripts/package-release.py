@@ -9,7 +9,10 @@ version = json.loads((root / "package.json").read_text(encoding="utf-8"))["versi
 output = root / "dist" / f"Open-Precast-Concrete-Studio-{version}.zip"
 output.parent.mkdir(exist_ok=True)
 files = [root / name for name in ["index.html", "LICENSE", "README.md"]]
+files.extend(root / "viewport" / name for name in ["Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "UPSTREAM.md"])
 for folder in ["src", "public", "examples", "docs", "research/praktijktoets"]:
+    files.extend(sorted(path for path in (root / folder).rglob("*") if path.is_file()))
+for folder in ["viewport/src", "viewport/upstream"]:
     files.extend(sorted(path for path in (root / folder).rglob("*") if path.is_file()))
 
 with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:

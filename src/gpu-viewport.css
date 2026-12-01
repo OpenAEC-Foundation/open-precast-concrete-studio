@@ -1,0 +1,38 @@
+.gpu-view{position:absolute;inset:0;z-index:2;background:var(--oa-workspace);overflow:hidden}
+.gpu-view[hidden],.gpu-view [hidden]{display:none!important}
+.gpu-surface{position:absolute;inset:0;touch-action:none;cursor:grab;outline:none}
+.gpu-surface.dragging{cursor:grabbing}
+.gpu-surface:focus-visible{outline:2px solid var(--oa-focus);outline-offset:-2px}
+.gpu-surface canvas{display:block;width:100%;height:100%}
+.gpu-cube{position:absolute;top:8px;right:8px;width:146px;height:146px;pointer-events:none;user-select:none;font:600 10px var(--oa-font-body)}
+.gpu-cube svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none}
+.gpu-cube .orbit-zone{fill:transparent;pointer-events:all;cursor:grab}
+.gpu-cube .facet{pointer-events:fill;cursor:pointer;outline:none}
+.gpu-cube .facet polygon{stroke:#c5c6cd;stroke-width:.75;stroke-linejoin:round}
+.gpu-cube .facet:hover polygon,.gpu-cube .facet:focus-visible polygon{fill:#bd720c}
+.gpu-cube .facet text,.gpu-cube .compass text{text-anchor:middle;dominant-baseline:central;font-size:9px;font-weight:600;pointer-events:none}
+.gpu-cube .facet text{fill:#fff}
+.gpu-cube .compass{pointer-events:none;color:var(--oa-text-secondary)}
+.gpu-cube .compass polygon{fill:#63667029;stroke:#999ca6;stroke-width:1.1}
+.gpu-cube .compass polygon.below{fill:none}
+.gpu-cube .compass line{stroke:currentColor;stroke-width:1.2}
+.gpu-cube .compass text{fill:currentColor}
+.gpu-cube .compass .north{color:var(--oa-accent-text)}
+.gpu-cube button{position:absolute;pointer-events:auto;display:grid;place-items:center;margin:0;padding:0}
+#gpu-home{top:8px;left:7px;width:24px;height:24px;border:0;background:var(--oa-panel)}
+#gpu-projection{bottom:3px;left:50%;transform:translateX(-50%);width:48px;height:20px;border-radius:12px;background:var(--oa-brand-deep-forge);color:#fff;font-size:9px}
+.gpu-section{position:absolute;inset:0;pointer-events:none}
+.gpu-section-wire{position:absolute;inset:0;width:100%;height:100%;stroke:var(--oa-accent-text);stroke-width:1.3;stroke-dasharray:6 4;fill:none;pointer-events:none}
+.gpu-section-toolbar{position:absolute;top:10px;left:10px;display:flex;background:var(--oa-panel);border:1px solid var(--oa-border);border-radius:8px;box-shadow:var(--oa-shadow-panel);pointer-events:auto}
+.gpu-section-toolbar button{border:0;background:transparent;padding:5px 8px;font-size:12px}
+.gpu-section-toolbar button[aria-pressed=true],.gpu-section-toolbar button[aria-expanded=true]{background:var(--oa-selected);color:var(--oa-accent-text)}
+.gpu-section-panel{position:absolute;top:47px;left:10px;width:218px;max-height:calc(100% - 60px);overflow:auto;padding:10px;background:var(--oa-panel);border:1px solid var(--oa-border);border-radius:8px;box-shadow:var(--oa-shadow-popup);pointer-events:auto}
+.gpu-section-panel strong{display:flex;justify-content:space-between;margin-bottom:8px}.gpu-section-panel small{color:var(--oa-text-secondary)}
+#gpu-section-fields{display:grid;gap:6px}.gpu-plane-row{display:grid;grid-template-columns:16px 1fr 1fr;gap:5px;align-items:start}.gpu-plane-row>span{font-weight:600;font-size:12px}
+.gpu-plane-row label{font-size:10px;min-width:0}.gpu-plane-row input[type=number]{padding:4px;width:100%;font-size:12px}.gpu-plane-row input[type=range]{width:100%;height:13px;margin:2px 0;accent-color:var(--oa-accent)}
+.gpu-section-panel>label{margin-top:9px}.gpu-section-panel>label input{padding:4px;font-size:12px}.gpu-section-panel>button{margin-top:10px;font-size:12px}
+#gpu-section-grips button{position:absolute;pointer-events:auto;touch-action:none;transform:translate(-50%,-50%);width:20px;height:20px;padding:0;border:0;background:transparent;color:var(--oa-accent-text);font-size:19px;cursor:grab;text-shadow:0 0 3px var(--oa-panel)}
+#gpu-section-grips button::before{content:'';display:block;width:9px;height:9px;margin:auto;background:#674321;border:1.5px solid #ffbd57;border-radius:50%}
+#gpu-section-grips button.turn::before{display:none}
+#gpu-section-grips button small{position:absolute;left:16px;bottom:15px;font-size:9px;white-space:nowrap}
+.gpu-error{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:320px;padding:12px;background:var(--oa-panel);color:var(--oa-error);text-align:center}

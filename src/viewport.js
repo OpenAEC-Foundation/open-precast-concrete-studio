@@ -16,6 +16,11 @@
   const magnification = svg => initialWidth(svg) / svg.viewBox.baseVal.width;
 
   function updateToolbar() {
+    if (window.PrecastGpuViewport?.active) {
+      zoomOut.disabled = zoomIn.disabled = fit.disabled = false;
+      scale.value = window.PrecastGpuViewport.zoomPercent + '%';
+      return;
+    }
     const svg = current();
     const value = svg ? magnification(svg) : 1;
     zoomOut.disabled = !svg || value <= minimum + 1e-6;
@@ -25,6 +30,10 @@
   }
 
   function zoom(factor, pointer) {
+    if (window.PrecastGpuViewport?.active) {
+      window.PrecastGpuViewport.zoomBy(factor);
+      return;
+    }
     const svg = current();
     if (!svg) return;
     const box = svg.viewBox.baseVal;
@@ -39,6 +48,10 @@
   }
 
   function fitDrawing() {
+    if (window.PrecastGpuViewport?.active) {
+      window.PrecastGpuViewport.fit();
+      return;
+    }
     const svg = current();
     if (svg) svg.setAttribute('viewBox', initial.get(svg));
     updateToolbar();
@@ -47,6 +60,7 @@
   function reset() {
     for (const [svg, bounds] of initial) svg.setAttribute('viewBox', bounds);
     PrecastDrawings.resetOrbit();
+    window.PrecastGpuViewport?.reset();
     updateToolbar();
   }
 
@@ -107,5 +121,6 @@
     svg.addEventListener('lostpointercapture', event => { if (drag?.id === event.pointerId) drag = null; });
   }
   window.PrecastViewport = Object.freeze({reset});
+  window.addEventListener('precast-gpu-camera',updateToolbar);
   updateToolbar();
 })();

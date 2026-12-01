@@ -1,9 +1,7 @@
-# Open Precast Concrete Studio 0.11.2 voor Windows
+# Open Precast Concrete Studio 0.12.0 voor Windows
 
-Deze versie voegt een updatecontrole en melding in de Windows-app toe. Met **Updates controleren** kun je handmatig controleren. Bij een nieuwe release bewaart **Bijwerken** je lokale werkversie, downloadt de installer van de officiële GitHub-release, controleert de SHA-256 en opent de Windows-installer.
+De 3D-weergave gebruikt nu de Rust/WASM-engine van Open Stair Studio, met WebGPU en een WebGL2-terugval. De ViewCube kiest het aanzicht; met de snijbox kun je zes vlakken verslepen, millimeterwaarden invullen en de box draaien. De doorsneden worden gevuld getoond. De snijbox is een kijkhulpmiddel: het betonvolume en de IFC-export blijven die van het volledige element.
 
-Voor deze eerste overgang moet je versie 0.11.2 nog eenmalig [zelf installeren](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/releases/latest): versie 0.10.0 en ouder bevatten geen updatecontrole. Vanaf 0.11.2 verschijnt de melding voor een volgende release automatisch. De update vereist internet; ontwerpen, doorsneden en IFC-export werken offline. Ook na een tijdelijke terugkeer naar 0.10.0 blijven de nieuwere werkversies beschikbaar.
+De bestaande plaatgeometrie voedt zowel de 3D-weergave als de IFC-export. De Windows-installatietest controleert het tekenen van een balkonplaat, de ViewCube, de snijbox, het betonvolume en de IFC-export. De offline webeditor gebruikt de bestaande SVG-weergave wanneer WebAssembly via `file://` niet geladen kan worden.
 
-De bovenbalk gebruikt nu het officiële OpenAEC-symbool. Inter, Space Grotesk en JetBrains Mono worden lokaal met de app meegeleverd. Kleuren, componenthoeken en de accentlijn zijn afgestemd op het [OpenAEC-stylebook](https://github.com/OpenAEC-Foundation/OpenAEC-style-book). De OpenAEC Blueprint-tokens blijven de lichte en donkere werkruimte sturen.
-
-De bestaande 838 praktijkvoorbeelden en IFC4-volumetests zijn opnieuw uitgevoerd. De Windows-installatietest controleert de updateknop, het herstel van werkversies en de IFC-export. De ZIP bevat de offline webeditor en voorbeelden; `SHA256SUMS.txt` bevat de controlesommen.
+Versie 0.11.2 en nieuwer melden deze update in de app. Je kunt ook **Updates controleren** kiezen en op **Bijwerken** klikken. De app bewaart eerst de lokale werkversie en controleert de SHA-256 van de installer. De ZIP bevat de broncode van de Rust-viewport en de herkomst- en licentiegegevens.

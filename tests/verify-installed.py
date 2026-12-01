@@ -380,6 +380,26 @@ def check_design_controls(page, pid, folder):
 
     for view in ["plan", "section", "iso"]:
         page.locator(f'[data-view="{view}"]').click()
+        if view == "iso":
+            page.locator("#gpu-surface canvas").wait_for(timeout=45000)
+            assert page.locator("#gpu-surface").get_attribute("data-backend") in ("WebGPU", "WebGL2")
+            original = page.locator("#gpu-surface").get_attribute("data-camera")
+            button("zoom-in").click()
+            page.wait_for_function("old => document.querySelector('#gpu-surface').dataset.camera !== old", arg=original)
+            button("zoom-out").click()
+            button("fit-view").click()
+            button("gpu-projection").click()
+            page.wait_for_function("() => document.querySelector('#gpu-projection').getAttribute('aria-pressed') === 'true'")
+            button("gpu-section-toggle").click()
+            page.locator("#gpu-section-grips button").first.wait_for()
+            button("gpu-section-settings").click()
+            assert button("gpu-section-panel").is_visible()
+            page.get_by_label("Snijvlak X max (mm)").fill("1600")
+            page.get_by_label("Snijvlak X max (mm)").press("Tab")
+            button("gpu-section-reset").click()
+            button("gpu-home").click()
+            assert button("volume-value").inner_text() == "0,900 m³"
+            continue
         svg = button(view + "-view")
         original = svg.get_attribute("viewBox")
         button("zoom-in").click()
@@ -531,16 +551,17 @@ def exercise(executable, folder, profile, phase):
                         : button.id || (button.dataset.view && 'view-' + button.dataset.view);
                     // The installer action is exercised with a mocked newer release in tests/updates.cjs.
                     // Activating it here would replace the executable under this test.
-                    const initial = Array.from(document.querySelectorAll('button:not(#install-update)'), key);
+                    const covered = () => [...document.querySelectorAll('button:not(#install-update)')].filter(button => !button.closest('#gpu-view'));
+                    const initial = covered().map(key);
                     if (initial.some(id => !id) || new Set(initial).size !== initial.length)
                         throw new Error('Each button needs a distinct ID or view name for the Windows interaction test.');
                     const buttons = new Set(initial);
-                    const observe = () => document.querySelectorAll('button:not(#install-update)').forEach(button => buttons.add(key(button)));
+                    const observe = () => covered().forEach(button => buttons.add(key(button)));
                     new MutationObserver(observe).observe(document.body,{subtree:true,childList:true});
                     const clicked = new Set();
                     document.addEventListener('click', event => {
                         const button = event.target.closest('button');
-                        if (button && event.isTrusted) clicked.add(key(button));
+                        if (button && !button.closest('#gpu-view') && event.isTrusted) clicked.add(key(button));
                     }, true);
                     window.buttonCoverage = () => ({buttons:[...buttons], clicked:[...clicked]});
                 }""")

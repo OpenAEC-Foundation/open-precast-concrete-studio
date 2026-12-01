@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="public/blueprint/openaec-tokens.css">
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/updates.css">
+  <link rel="stylesheet" href="src/gpu-viewport.css">
   <link rel="stylesheet" href="src/drawings.css">
   <link rel="stylesheet" href="src/feedback.css">
   <link rel="stylesheet" href="src/templates.css">
@@ -25,6 +26,8 @@
   <script src="src/feedback.js" defer></script>
   <script src="src/feedback-dialog.js" defer></script>
   <script src="src/updates.js" defer></script>
+  <script src="src/vendor/clipper.js" defer></script>
+  <script src="src/gpu-bootstrap.js" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -164,6 +167,29 @@
         </div>
       </div>
       <div class="canvas" id="canvas">
+        <div id="gpu-view" class="gpu-view" hidden>
+          <div id="gpu-surface" class="gpu-surface" tabindex="0" role="application" aria-label="3D-betonmodel. Sleep om te draaien, wiel om te zoomen, F voor passend beeld."></div>
+          <div id="gpu-cube" class="gpu-cube" role="group" aria-label="ViewCube">
+            <button type="button" id="gpu-home" aria-label="Isometrisch overzicht" title="Isometrisch overzicht">⌂</button>
+            <svg id="gpu-cube-shape" viewBox="0 0 146 126" role="group" aria-label="Aanzichten"></svg>
+            <button type="button" id="gpu-projection" aria-label="Orthografische projectie" aria-pressed="false" title="Naar orthografische projectie">PERSP</button>
+          </div>
+          <div id="gpu-section" class="gpu-section">
+            <svg id="gpu-section-wire" aria-hidden="true"></svg>
+            <div id="gpu-section-grips"></div>
+            <div class="gpu-section-toolbar">
+              <button type="button" id="gpu-section-toggle" aria-pressed="false">Snijbox</button>
+              <button type="button" id="gpu-section-settings" aria-label="Snijvlakken instellen" aria-expanded="false" hidden>⚙</button>
+            </div>
+            <div id="gpu-section-panel" class="gpu-section-panel" hidden>
+              <strong>Snijvlakken <small>mm</small></strong>
+              <div id="gpu-section-fields"></div>
+              <label>Draaiing om Z (°)<input id="gpu-section-turn" type="number" step="1" value="0"></label>
+              <button type="button" id="gpu-section-reset">Herstel modelgrenzen</button>
+            </div>
+          </div>
+          <p id="gpu-error" class="gpu-error" role="status" hidden></p>
+        </div>
         <svg id="iso-view" class="drawing-svg" viewBox="0 0 760 440" tabindex="0" role="img" aria-describedby="view-caption view-help" aria-label="Draaibaar 3D-model"></svg>
         <svg id="plan-view" class="drawing-svg" viewBox="0 0 760 440" tabindex="0" role="img" aria-describedby="view-caption view-help" aria-label="Bovenaanzicht" hidden></svg>
         <svg id="section-view" class="drawing-svg" viewBox="0 0 760 440" tabindex="0" role="img" aria-describedby="view-caption view-help" aria-label="Doorsnede" hidden></svg>
