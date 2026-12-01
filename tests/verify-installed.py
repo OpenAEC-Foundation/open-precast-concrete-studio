@@ -452,6 +452,23 @@ def check_vebo_feature_export(page, pid, folder):
     assert math.isclose(volume,.9084,abs_tol=1e-9)
     assert math.isclose(element.get_pset(slab,"Qto_SlabBaseQuantities")["NetVolume"],volume,abs_tol=1e-9)
     print(f"Installed Windows app: VEBO ring gutter exported as IFC4, {volume:.6f} m3",flush=True)
+    page.locator("#ringGutter").uncheck()
+    page.locator("#add-edge-detail").click()
+    card=page.locator('#edgeDetails .detail-card').first
+    card.locator('[data-key="type"]').select_option("frame-step")
+    assert page.locator("#volume-value").inner_text()=="0,924 m³"
+    target=folder / "BP-VEBO-randdetail.ifc"
+    page.locator("#export-ifc").click()
+    save_dialog(pid,target)
+    page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
+    model=ifcopenshell.open(str(target))
+    slab,=model.by_type("IfcSlab")
+    geometry=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    volume=shape.get_volume(geometry.geometry)
+    assert math.isclose(volume,.92384,abs_tol=1e-9)
+    assert element.get_pset(slab,"OpenPrecast_Ontwerp")["Aantal getypeerde randdetails"]==1
+    card.locator('button[data-remove]').click()
+    print(f"Installed Windows app: typed frame detail exported as IFC4, {volume:.6f} m3",flush=True)
 
 
 def exercise_older_version(page):

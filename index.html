@@ -107,6 +107,11 @@
           <div class="detail-list" id="localProfiles"></div>
           <button type="button" class="detail-add" id="add-local-profile">+ Randprofiel toevoegen</button>
         </fieldset>
+        <fieldset><legend>Getypeerde randdetails</legend>
+          <p class="field-note">Kies per zijde een standaardrand, metselwerkopstand of kozijnsponning. Optioneel krijgt hetzelfde traject een sprong aan de onderzijde. Begin en einde zijn X langs gevel en vrije rand, Y langs een kopkant. Gelijke details sluiten op een hoek aan; tegenstrijdige hoeken worden geweigerd.</p>
+          <div class="detail-list" id="edgeDetails"></div>
+          <button type="button" class="detail-add" id="add-edge-detail">+ Randdetail toevoegen</button>
+        </fieldset>
         <fieldset><legend>Afwatering</legend>
           <label class="check"><input id="ringGutter" type="checkbox">Vierzijdige ringgoot bovenzijde</label>
           <div id="ring-fields" hidden>
@@ -168,6 +173,7 @@
         <div id="opening-volume-row" hidden><dt>Doorgaande sparingen</dt><dd id="opening-volume">—</dd></div>
         <div id="bore-volume-row" hidden><dt>Zijboringen na aftrek van overlap</dt><dd id="bore-volume">—</dd></div>
         <div id="local-volume-row" hidden><dt>Saldo plaatselijke profielen vóór sparingen</dt><dd id="local-volume">—</dd></div>
+        <div id="typed-volume-row" hidden><dt>Saldo getypeerde randdetails vóór sparingen</dt><dd id="typed-volume">—</dd></div>
         <div><dt>Indicatieve massa</dt><dd id="mass-value">—</dd></div>
         <div><dt>Verval loopvlak</dt><dd id="drop-value">—</dd></div>
         <div><dt>Dikte bij midden · gevel / vrije rand</dt><dd id="end-values">—</dd></div>

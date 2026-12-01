@@ -22,7 +22,9 @@
         checks:[
           {warning:state.slope > 0, text:state.slope > 0 ? 'Het getekende afschot wijkt af van het vlakke loopvlak.' : 'Vlak loopvlak ingesteld.'},
           {warning:!state.ringGutter,text:state.ringGutter ? 'Vierzijdige ringgoot geometrisch ingetekend; stem maat en HWA af met VEBO.' : 'VEBO beschrijft een ringgoot rond het loopvlak.'},
-          {warning:true, text:'Kozijnsponningen, opstanden per zijde en hoekovergangen op projecttekening afstemmen.'}
+          {warning:true, text:state.edgeDetails?.length ?
+            state.edgeDetails.length+' getypeerde randtrajecten ingetekend. Bevestig maten en hoekdetails op de projecttekening.' :
+            'Kozijnsponningen, opstanden per zijde en hoekovergangen op projecttekening afstemmen.'}
         ]
       };
     }

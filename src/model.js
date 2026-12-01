@@ -35,7 +35,7 @@
       channelProfile:'none', channelWidth:100, channelDepth:15, channelInset:50,
       dripGroove:false, dripWidth:15, dripDepth:8, dripInset:25, drainPosition:66,
       ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50,
-      openings:[], localProfiles:[], sideBores:[], sectionProfile:[], ...input};
+      openings:[], localProfiles:[], edgeDetails:[], sideBores:[], sectionProfile:[], ...input};
     for (const [key, values] of Object.entries(choices)) {
       if (!values.includes(state[key])) throw new Error('Onbekende waarde voor ' + names[key] + '.');
     }
@@ -92,8 +92,9 @@
     checkRange(state.density, 'Volumieke massa (kg/m³)', 1000, 3500);
     checkRange(state.upstandHeight, 'Opstandhoogte (mm)', 20, 500);
     checkRange(state.upstandWidth, 'Opstandbreedte (mm)', 20, 300);
-    if (!Array.isArray(state.openings) || !Array.isArray(state.localProfiles) || !Array.isArray(state.sideBores)) {
-      throw new Error('Sparingen, plaatselijke randprofielen en zijboringen moeten als lijsten zijn opgegeven.');
+    if (!Array.isArray(state.openings) || !Array.isArray(state.localProfiles) ||
+        !Array.isArray(state.edgeDetails) || !Array.isArray(state.sideBores)) {
+      throw new Error('Sparingen, randdetails, plaatselijke profielen en zijboringen moeten als lijsten zijn opgegeven.');
     }
     const points=state.sectionProfile;
     if (!Array.isArray(points) || !points.every(p=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite))) {
@@ -381,6 +382,75 @@
     return result;
   }
 
+  function typedEdgeProfiles(state,outline) {
+    const kinds=['standard','masonry','frame','masonry-step','frame-step'];
+    const sides=['facade','free','left','right'];
+    const rectangles=[];
+    if (state.edgeDetails.length && !['rectangle','inset-left','inset-both'].includes(state.shape))
+      throw new Error('Getypeerde randdetails vragen een rechthoekige of inpandige plaatcontour.');
+    for (const [index,d] of state.edgeDetails.entries()) {
+      const name='Randdetail '+(index+1);
+      if (!d || !kinds.includes(d.type) || !sides.includes(d.side))
+        throw new Error(name+' heeft een onbekend type of een onbekende zijde.');
+      const head=d.side==='left'||d.side==='right';
+      const extent=head?state.depth:state.length,transverse=head?state.length:state.depth;
+      checkRange(d.start,name+' begin (mm)',0,extent);
+      checkRange(d.end,name+' einde (mm)',0,extent);
+      if (d.end-d.start<=geometryTolerance) throw new Error(name+' vraagt een positief traject.');
+      const startBoundary=d.side==='facade' && state.shape.startsWith('inset-') ||
+        d.side==='left' && state.shape.startsWith('inset-') ||
+        d.side==='right' && state.shape==='inset-both' ? state.cut : 0;
+      const endBoundary=d.side==='facade' && state.shape==='inset-both' ? state.length-state.cut : extent;
+      if (d.start<startBoundary-geometryTolerance || d.end>endBoundary+geometryTolerance)
+        throw new Error(name+' ligt deels buiten de werkelijke buitenrand. Pas begin en einde aan.');
+      for (const prior of state.edgeDetails.slice(0,index)) if (prior.side===d.side &&
+        Math.min(prior.end,d.end)-Math.max(prior.start,d.start)>geometryTolerance)
+        throw new Error('Randdetails op dezelfde zijde overlappen. Verdeel het traject.');
+      if (d.type==='standard') continue;
+      if (d.side==='facade' && (state.upstand || state.facadeRebate))
+        throw new Error('Het getypeerde geveldetail overlapt de doorlopende gevelopstand of gevelsponning. Kies één systeem.');
+      checkRange(d.width,name+' breedte bovenzijde (mm)',1,transverse);
+      checkRange(d.height,name+' hoogte bovenzijde (mm)',1,500);
+      const withStep=d.type.endsWith('-step');
+      if (withStep) {
+        checkRange(d.underWidth,name+' breedte onderzijde (mm)',1,transverse);
+        checkRange(d.underHeight,name+' sprong onderzijde (mm)',1,300);
+      }
+      const area=width=>{
+        if (d.side==='facade') return [d.start,d.end,0,width];
+        if (d.side==='free') return [d.start,d.end,state.depth-width,state.depth];
+        if (d.side==='left') return [0,width,d.start,d.end];
+        return [state.length-width,state.length,d.start,d.end];
+      };
+      const signature=[d.type,d.width,d.height,withStep?d.underWidth:0,withStep?d.underHeight:0].join(':');
+      const top=area(d.width);
+      rectangles.push({bounds:top,face:'top',operation:d.type.startsWith('masonry')?'add':'remove',
+        height:d.height,signature});
+      if (withStep) rectangles.push({bounds:area(d.underWidth),face:'bottom',operation:'add',
+        height:d.underHeight,signature});
+    }
+    const result=[];
+    for (const face of ['top','bottom']) {
+      const shapes=rectangles.filter(r=>r.face===face);
+      if (!shapes.length) continue;
+      const xs=sortedStations(shapes.flatMap(r=>r.bounds.slice(0,2)));
+      const ys=sortedStations(shapes.flatMap(r=>r.bounds.slice(2)));
+      for (let a=1;a<xs.length;a++) for (let b=1;b<ys.length;b++) {
+        const x=(xs[a-1]+xs[a])/2,y=(ys[b-1]+ys[b])/2;
+        const covering=shapes.filter(({bounds:[x0,x1,y0,y1]})=>x>x0&&x<x1&&y>y0&&y<y1);
+        if (!covering.length) continue;
+        if (covering.some(other=>other.signature!==covering[0].signature))
+          throw new Error('Randdetails sluiten op de hoek niet aan. Kies daar hetzelfde detail met dezelfde maten.');
+        const ring=clipRectangle(outline,xs[a-1],xs[a],ys[b-1],ys[b]);
+        if (planArea(ring)<=geometryTolerance) continue;
+        result.push({side:'facade',face,profile:'step',operation:covering[0].operation,
+          startX:xs[a-1],endX:xs[a],width:ys[b]-ys[b-1],height:covering[0].height,
+          inset:ys[b-1],reverse:false,generated:'edge'});
+      }
+    }
+    return result;
+  }
+
   function planFeatures(state, outline) {
     const number=(n,label,min,max)=>checkRange(n,label,min,max);
     const openings=state.openings.map((item,index)=>{
@@ -443,7 +513,7 @@
         }
       }
     }
-    const profiles=[...state.localProfiles,...ringProfiles].map((p,i)=>{
+    const profiles=[...state.localProfiles,...ringProfiles,...typedEdgeProfiles(state,outline)].map((p,i)=>{
       const name='Plaatselijk randprofiel '+(i+1);
       if (!p || !['facade','free','left','right'].includes(p.side) || !['step','bevel'].includes(p.profile) ||
         !['add','remove'].includes(p.operation)) throw new Error(name+' heeft een onbekend type.');
@@ -886,7 +956,9 @@
       }
     }
     const measured = thicknessMode === 'reference';
-    const ringGutterVolumeM3=profiles.filter(p=>p.generated).reduce((sum,p)=>sum+planArea(p.ring)*p.height/1e9,0);
+    const ringGutterVolumeM3=profiles.filter(p=>p.generated==='ring').reduce((sum,p)=>sum+planArea(p.ring)*p.height/1e9,0);
+    const edgeDetailVolumeM3=profiles.filter(p=>p.generated==='edge').reduce((sum,p)=>
+      sum+planArea(p.ring)*p.height*(p.operation==='add'?1:-1)/1e9,0);
     return {
       state, outline, upstandOutline:footprint(bands.filter(b => b.raised)),
       rebateOutline:footprint(bands.filter(b => b.recessed)),
@@ -894,7 +966,8 @@
       channelOutline:footprint(channelBands), dripOutline:footprint(bands.filter(b => b.inDrip)),
       sectionRing:sectionRings[0]??[], sectionRings, sectionAt, sectionGroupsAt,sectionGroups,
       openingRings:openings, localProfileRings:profiles.filter(p=>!p.generated).map(p=>p.ring),
-      ringGutterRings:profiles.filter(p=>p.generated).map(p=>p.ring),sideBoreRings:bores.map(b=>b.ring),
+      ringGutterRings:profiles.filter(p=>p.generated==='ring').map(p=>p.ring),
+      edgeDetailRings:profiles.filter(p=>p.generated==='edge').map(p=>p.ring),sideBoreRings:bores.map(b=>b.ring),
       endThicknessMm,
       baseThicknessMm:measured ? [109.2,65] : thicknessMode==='custom'?[near.top,far.top]:
         [thickness,thicknessMode === 'linear' ? state.freeThickness : thickness],
@@ -903,7 +976,8 @@
       areaM2:planArea(outline)/1e6,
       openingAreaM2, netAreaM2:planArea(outline)/1e6-openingAreaM2,
       openingVolumeM3:detailed?.voidVolume??0,
-      ringGutterVolumeM3, localProfileVolumeM3:(detailed?.grossProfile??0)-ringGutterVolumeM3,
+      ringGutterVolumeM3, edgeDetailVolumeM3,
+      localProfileVolumeM3:(detailed?.grossProfile??0)-ringGutterVolumeM3-edgeDetailVolumeM3,
       sideBoreVolumeM3:detailed?.boreVolume??0,
       upstandVolumeM3:integratedVolume(bands,r => r.upstand),
       rebateVolumeM3:integratedVolume(bands,r => r.rebateCut),

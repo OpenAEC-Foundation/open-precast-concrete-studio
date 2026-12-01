@@ -53,6 +53,34 @@ test('VEBO contouren en ringgoot hebben een gesloten IFC-lichaam en exact betonv
   assert.throws(()=>build({...base,localProfiles:[{...head,profile:'bevel'}]}),/alleen een recht profiel/);
 });
 
+test('getypeerde randdetails koppelen boven- en onderzijde en sluiten op gelijke hoeken aan', () => {
+  const state={...base,slope:0};
+  const facade={side:'facade',type:'masonry-step',start:0,end:3200,
+    width:40,height:20,underWidth:60,underHeight:25};
+  const left={...facade,side:'left',end:1600};
+  const bare=build(state);
+  close(bare.volumeM3,.9216,'Vlakke plaat');
+  const single=build({...state,edgeDetails:[facade]});
+  close(single.edgeDetailVolumeM3,.00736,'Bovenopstand plus ondersprong');
+  close(single.volumeM3,.92896,'Netto betonvolume getypeerd detail');
+  close(auditMesh(single.parts[0].faces),single.volumeM3,'Gesloten IFC-shell met gekoppeld detail');
+  const corner=build({...state,edgeDetails:[facade,left]});
+  const top=(3200*40+1600*40-40*40)*20/1e9;
+  const bottom=(3200*60+1600*60-60*60)*25/1e9;
+  close(corner.edgeDetailVolumeM3,top+bottom,'Hoek zonder dubbeltelling');
+  close(auditMesh(corner.parts[0].faces),corner.volumeM3,'Gesloten hoek-shell');
+  assert.throws(()=>build({...state,edgeDetails:[facade,{...left,type:'frame-step'}]}),/hoek niet aan/);
+  assert.throws(()=>build({...state,edgeDetails:[facade,{...facade,start:100,end:500}]}),/overlappen/);
+  assert.throws(()=>build({...state,upstand:true,edgeDetails:[facade]}),/Kies één systeem/);
+  assert.throws(()=>build({...state,ringGutter:true,edgeDetails:[{...facade,width:80}]}),/overlappen/);
+  assert.throws(()=>build({...state,shape:'inset-left',edgeDetails:[facade]}),/werkelijke buitenrand/);
+  assert.throws(()=>build({...state,shape:'chamfer',edgeDetails:[facade]}),/rechthoekige of inpandige/);
+  const inset=build({...state,shape:'inset-left',edgeDetails:[{...facade,start:300}]});
+  close(auditMesh(inset.parts[0].faces),inset.volumeM3,'Getypeerd detail langs werkelijke inpandige buitenrand');
+  const standard=build({...state,edgeDetails:[{side:'free',type:'standard',start:100,end:700}]});
+  close(standard.volumeM3,bare.volumeM3,'Standaardrand zonder extra beton');
+});
+
 // Independent solid audit. Edge count and opposite winding detect open shells
 // and internal faces. Signed tetrahedra also detect inside-out shells.
 function auditMesh(faces, throughHoles = 0) {

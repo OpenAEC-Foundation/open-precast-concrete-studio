@@ -33,7 +33,7 @@ test('current project format preserves state and identity after revisions', () =
   }
 });
 
-test('ontwerpformaat 0.7 migreert naar 0.8 met dezelfde identiteit en betonvorm', () => {
+test('ontwerpformaten 0.7 en 0.8 migreren naar 0.9 met dezelfde identiteit en betonvorm', () => {
   const legacy={...project.defaults};
   for (const key of ['ringGutter','ringWidth','ringDepth','ringInset']) delete legacy[key];
   const restored=project.decode(JSON.stringify({schema:'open-precast-concrete-studio/0.7',unit:'mm',
@@ -41,6 +41,13 @@ test('ontwerpformaat 0.7 migreert naar 0.8 met dezelfde identiteit en betonvorm'
   assert.equal(restored.identity,id);
   assert.equal(restored.state.ringGutter,false);
   assert.equal(project.validate(restored.state).volumeM3,project.validate(project.defaults).volumeM3);
+  const previous={...project.defaults};
+  delete previous.edgeDetails;
+  const upgraded=project.decode(JSON.stringify({schema:'open-precast-concrete-studio/0.8',unit:'mm',
+    identity:id,name:'Bestaand balkon',element:previous}));
+  assert.deepEqual(upgraded.state.edgeDetails,[]);
+  assert.equal(upgraded.identity,id);
+  assert.equal(project.validate(upgraded.state).volumeM3,project.validate(project.defaults).volumeM3);
 });
 
 test('a saved 0.2 element keeps its identity and original constant cross-section', () => {
@@ -78,7 +85,7 @@ test('the 0.4.1 Windows example retains its measured waterhol and identity on up
   assert.equal(restored.state.drainPosition,66);
   assert.ok(Math.abs(project.validate(restored.state).volumeM3 - 0.42599196163) < 1e-10);
   const encoded = project.encode(restored.state,restored.identity,restored.name);
-  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.8');
+  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.9');
   assert.deepEqual(project.decode(encoded),restored);
 });
 
@@ -88,7 +95,7 @@ test('0.4 retains its drainage geometry and a 0.5 rebate round-trips without cha
   const {state, identity, name} = project.decode(JSON.stringify(old));
   assert.equal(state.facadeRebate,false);
   assert.deepEqual({...old.element,facadeRebate:false,rebateWidth:120,rebateDepth:30,openings:[],localProfiles:[],sectionProfile:[],sideBores:[],
-    ringGutter:false,ringWidth:100,ringDepth:15,ringInset:50},state);
+    ringGutter:false,ringWidth:100,ringDepth:15,ringInset:50,edgeDetails:[]},state);
   const revised = {...state,upstand:false,facadeRebate:true,rebateWidth:95,rebateDepth:17};
   assert.deepEqual(project.decode(project.encode(revised,identity,name)),{state:revised,identity,name});
 });

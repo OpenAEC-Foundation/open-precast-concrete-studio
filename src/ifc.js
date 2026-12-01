@@ -144,6 +144,7 @@
       property('Netto projectieoppervlak', 'IFCAREAMEASURE', real(model.netAreaM2)),
       property('Aantal sparingen', 'IFCINTEGER', model.openingRings.length),
       property('Aantal plaatselijke randprofielen', 'IFCINTEGER', model.localProfileRings.length),
+      property('Aantal getypeerde randdetails', 'IFCINTEGER', (state.edgeDetails??[]).length),
       property('Dichtheid voor massaraming', 'IFCMASSDENSITYMEASURE', real(state.density ?? 2450)),
       bool('HWA-reservering', drainCount > 0),
       bool('Hekwerkreservering', railingCount > 0),
@@ -161,6 +162,18 @@
     properties.push(bool('Ringgoot bovenzijde',!!state.ringGutter));
     properties.push(label('Waterhol onderzijde', mode === 'reference' ? 'Volgens Hi-Con-referentiedoorsnede' : (state.dripGroove ? 'V-waterhol' : 'Geen')));
     const cutVolume = (name, value) => property(name, 'IFCVOLUMEMEASURE', real(value));
+    const detailTypes={standard:'Standaardrand',masonry:'Metselwerkopstand',frame:'Kozijnsponning',
+      'masonry-step':'Metselwerkopstand met ondersprong','frame-step':'Kozijnsponning met ondersprong'};
+    const detailSides={facade:'Gevelzijde',free:'Vrije rand',left:'Linker kopkant',right:'Rechter kopkant'};
+    (state.edgeDetails??[]).forEach((detail,index)=>{
+      const prefix='Randdetail '+(index+1)+' ';
+      properties.push(label(prefix+'type',detailTypes[detail.type]),label(prefix+'zijde',detailSides[detail.side]),
+        length(prefix+'begin langs zijde',detail.start),length(prefix+'einde langs zijde',detail.end));
+      if (detail.type!=='standard') properties.push(length(prefix+'breedte bovenzijde',detail.width),
+        length(prefix+'hoogte bovenzijde',detail.height));
+      if (detail.type.endsWith('-step')) properties.push(length(prefix+'breedte ondersprong',detail.underWidth),
+        length(prefix+'extra dikte onderzijde',detail.underHeight));
+    });
     if (model.sideBoreRings.length) {
       properties.push(property('Aantal horizontale zijboringen','IFCINTEGER',model.sideBoreRings.length),
         cutVolume('Uitsparingsvolume zijboringen',model.sideBoreVolumeM3));

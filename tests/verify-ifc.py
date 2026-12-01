@@ -463,6 +463,22 @@ def check_vebo(path, expected_volume, expected_area, ring=False):
     print(f"{path.name}: onafhankelijk IFC-volume {mesh_volume:.6f} m³, EXPRESS OK", flush=True)
 
 
+def check_typed_corner(path):
+    top=(3200*40+1600*40-40*40)*20/1e9
+    underside=(3200*60+1600*60-60*60)*25/1e9
+    check_vebo(path,0.9216-top+underside,5.12)
+    file=ifcopenshell.open(str(path))
+    slab,=file.by_type("IfcSlab")
+    design=element.get_psets(slab)["OpenPrecast_Ontwerp"]
+    assert design["Aantal getypeerde randdetails"]==2
+    assert design["Randdetail 1 type"]=="Kozijnsponning met ondersprong"
+    assert design["Randdetail 2 zijde"]=="Linker kopkant"
+    geometry=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    triangles=shape.get_vertices(geometry.geometry)[shape.get_faces(geometry.geometry)]*1000
+    assert np.allclose(ray_z(triangles,20,20),[-205,-20],atol=1e-6)
+    assert np.allclose(ray_z(triangles,100,100),[-180,0],atol=1e-6)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-reference", type=Path, help="Official Hi-Con IFC2X3 file, checksum in docs/bim-referentie.md")
@@ -481,6 +497,8 @@ if __name__ == "__main__":
         check_vebo(base/"veboInsetBoth.ifc",(5.12-0.18)*0.18,5.12-0.18)
         check_vebo(base/"veboInsetRing.ifc",(5.12-0.18)*0.18-0.0132,5.12-0.18,ring=True)
         check_vebo(base/"veboHead.ifc",0.9216-0.0015,5.12)
+        check_typed_corner(base/"typedCorner.ifc")
+        check_typed_corner(root/"examples/BP-VEBO-D01.ifc")
         subprocess.run(["node","tests/plaatselijke-details.cjs","--write-fixture",folder],cwd=root,check=True)
         check_local_details(base/"localDetails.ifc")
         check_custom_notch(base/"customNotch.ifc")

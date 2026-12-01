@@ -151,7 +151,8 @@
   function handleInvalid(message) {
     currentModel = null;
     get('cutout-row').hidden = true;
-    get('opening-volume-row').hidden = get('local-volume-row').hidden = get('bore-volume-row').hidden = true;
+    get('opening-volume-row').hidden = get('local-volume-row').hidden = get('typed-volume-row').hidden =
+      get('bore-volume-row').hidden = true;
     get('drain-coordinates').hidden = true;
     get('drain-warning').textContent = '';
     for (const id of ['area-value','volume-value','mass-value','drop-value','drawing-size','end-values']) get(id).textContent = '—';
@@ -203,6 +204,8 @@
     get('bore-volume').textContent = format(model.sideBoreVolumeM3*1000,3)+' L';
     get('local-volume-row').hidden = !state.localProfiles.length;
     get('local-volume').textContent = format(model.localProfileVolumeM3*1000,3)+' L';
+    get('typed-volume-row').hidden = !state.edgeDetails.length;
+    get('typed-volume').textContent = format(model.edgeDetailVolumeM3*1000,3)+' L';
     const outlet = model.reservations.drain;
     get('drain-coordinates').hidden = !outlet;
     if (outlet) {
@@ -481,8 +484,11 @@
     const record = JSON.parse(content);
     const backup = record.manualProfile;
     if (record.schema !== PrecastProject.schema && record.unfinished && typeof record.unfinished === 'object') {
-      record.unfinished.sideBores = [];
-      if (record.schema !== 'open-precast-concrete-studio/0.6') {
+      record.unfinished.edgeDetails = [];
+      if (!['open-precast-concrete-studio/0.7','open-precast-concrete-studio/0.8'].includes(record.schema))
+        record.unfinished.sideBores = [];
+      if (!['open-precast-concrete-studio/0.6','open-precast-concrete-studio/0.7',
+        'open-precast-concrete-studio/0.8'].includes(record.schema)) {
         record.unfinished.openings = [];
         record.unfinished.localProfiles = [];
         record.unfinished.sectionProfile = '';
@@ -494,6 +500,8 @@
       if (record.unfinished && typeof record.unfinished === 'object') record.unfinished.drainPosition = String(loaded.state.drainPosition);
     }
     if (['open-precast-concrete-studio/0.3','open-precast-concrete-studio/0.4'].includes(record.schema)) migrationFields.push(...rebateFields);
+    if (record.schema !== PrecastProject.schema && record.schema !== 'open-precast-concrete-studio/0.8')
+      migrationFields.push('ringGutter','ringWidth','ringDepth','ringInset');
     for (const key of migrationFields) {
       const value = get(key).type === 'checkbox' ? loaded.state[key] : String(loaded.state[key]);
       for (const inputs of [backup,record.unfinished]) {

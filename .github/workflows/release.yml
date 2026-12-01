@@ -74,6 +74,7 @@ jobs:
             '0.6.0' = '728852f595ed145440ad4c0f1421041c7c1f6ad49f8e73d49f95e1b1e183abf3'
             '0.7.0' = '7d11a786f4807663a1eba2e03c1de379b4b019aba284ed3d45222e35e2003671'
             '0.8.0' = 'e16219e765eda15de1fdacf64ea5c1f705e7865e696703b654a8a891c58c7c04'
+            '0.9.0' = 'c05c70a3739939223c346c140b9a8cf00885f6709980bd6881e0626a3b962c3b'
           }
           foreach ($version in $checksums.Keys) {
             $previous = Join-Path $env:RUNNER_TEMP "open-precast-$version-setup.exe"
@@ -99,7 +100,7 @@ jobs:
           icacls $output.FullName /grant:r "*${userSid}:(OI)(CI)M"
           if ($LASTEXITCODE -ne 0) { throw 'Cannot grant the test account access to its output directory.' }
           $gsudo = (Get-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'gsudo/x64/gsudo.exe')).FullName
-          foreach ($version in @('0.4.1','0.5.0','0.5.1','0.6.0','0.7.0','0.8.0')) {
+          foreach ($version in @('0.4.1','0.5.0','0.5.1','0.6.0','0.7.0','0.8.0','0.9.0')) {
             $previous = Join-Path $env:RUNNER_TEMP "open-precast-$version-setup.exe"
             $evidence = Join-Path $output.FullName "from-$version"
             & $gsudo --direct --wait --integrity Medium $python $test $installer --upgrade-from $previous --output $evidence

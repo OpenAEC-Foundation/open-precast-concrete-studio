@@ -1,15 +1,11 @@
-# Open Precast Concrete Studio 0.9.0 voor Windows
+# Open Precast Concrete Studio 0.10.0 voor Windows
 
-Sluit de app en voer **Open-Precast-Concrete-Studio-0.9.0-windows-x64-setup.exe** uit. Bestaande ontwerpbestanden en lokale werkversies blijven beschikbaar.
+Sluit de app en voer **Open-Precast-Concrete-Studio-0.10.0-windows-x64-setup.exe** uit. Bestaande ontwerpen en lokale werkversies blijven beschikbaar.
 
-De VEBO-vergelijking heeft drie nieuwe geometrische mogelijkheden opgeleverd:
+Bij **Getypeerde randdetails** kies je per zijde een standaardrand, metselwerkopstand of kozijnsponning. De opstand en sponning kunnen op hetzelfde traject een ondersprong krijgen. Alle maten zijn instelbaar. Gelijke details met gelijke maten sluiten op een rechte hoek aan zonder dubbel beton te tellen. Bij strijdige details meldt de editor welke hoek niet aansluit en blokkeert de export.
 
-- **Ringgoot rondom de plaat**, ook bij een inpandige contour, met instelbare afstand tot de buitenrand, breedte en diepte. De HWA-reservering ligt op de bodem van de gootstrook aan de vrije rand. Bij een te lage of ontbrekende buitenlip verschijnt een waarschuwing.
-- **Eenzijdig en tweezijdig inpandige contouren** met een instelbare rechte inspringing.
-- **Plaatselijke rechte randprofielen op beide kopkanten**, naast de bestaande profielen langs gevel en vrije rand. Begin en einde worden op de kopkant als Y vanaf de gevel gemeten.
+Het bovenaanzicht, de doorsnede, de 3D-weergave en de IFC4 volgen hetzelfde betonlichaam. Een test met twee gekoppelde kozijnsponningen en ondersprongen geeft **0,924902 m³**. IfcOpenShell heeft de geëxporteerde gesloten shell en dit volume onafhankelijk bevestigd. De Windows-installatietest tekent ook zelf zo'n detail en leest de IFC terug. [Bewerkbaar hoekvoorbeeld](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/v0.10.0/examples/BP-VEBO-D01.opc.json)
 
-Doorsneden, bovenaanzicht, betonvolume en IFC4 gebruiken dezelfde geometrie. IfcOpenShell heeft de geëxporteerde gesloten betonlichamen en hun volumes onafhankelijk getoetst: 0,9084 m³ voor het ringgootvoorbeeld, 0,9054 m³ voor de eenzijdige en 0,8892 m³ voor de tweezijdige inspringing. Dit zijn controleontwerpen, geen uit VEBO afgeleide bronmaten. [Onderzoek en beperkingen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/v0.9.0/docs/vebo-onderzoek.md)
+De vijf keuzen volgen de [VEBO Revit-handleiding](https://www.vebo.nl/hubfs/8.%20Vebo/Vebo%20-%20Downloads/Revit-Handleiding-Balkonconcept.pdf). De handleiding schrijft geen vaste maten voor deze app voor. Fabrikantspecifieke hoekstukken, wapening en verbindingen blijven projectengineering. [Onderzoek en modelgrenzen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/v0.10.0/docs/vebo-onderzoek.md)
 
-De 838 praktijkvoorbeelden uit versie 0.8.0 zijn opnieuw door de editor en IfcOpenShell gehaald. Alle uitkomsten per geval zijn gelijk aan de vorige meting: 837 IFC-exports slagen; één plaat van 18 m valt buiten het toegestane bereik. Twaalf VEBO-projectvermeldingen bevatten onvoldoende maten en bronvolume voor een onafhankelijke VEBO-volumeclaim. Gekoppelde VEBO-randdetailtypen en hoekstukken blijven projectengineering.
-
-De ZIP bevat de offline webeditor, voorbeelden en meetgegevens. De SHA-256-controlesommen staan in `SHA256SUMS.txt`. De Windows-installer gebruikt WebView2 en heeft geen Authenticode-handtekening.
+De bestaande 838 praktijkvoorbeelden zijn opnieuw getoetst. De ZIP bevat de offline webeditor, voorbeelden en meetgegevens. De SHA-256-controlesommen staan in `SHA256SUMS.txt`. De Windows-installer gebruikt WebView2 en heeft geen Authenticode-handtekening.

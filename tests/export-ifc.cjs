@@ -57,7 +57,11 @@ const cases = {
   veboInsetRing:{...initial,supplier:'vebo',slope:0,shape:'inset-both',ringGutter:true,
     ringWidth:100,ringDepth:15,ringInset:50,mark:'BP-VEBO-UR'},
   veboHead:{...initial,supplier:'vebo',slope:0,localProfiles:[{side:'left',face:'top',profile:'step',
-    operation:'remove',startX:300,endX:900,width:100,height:25,inset:0}],mark:'BP-VEBO-K'}
+    operation:'remove',startX:300,endX:900,width:100,height:25,inset:0}],mark:'BP-VEBO-K'},
+  typedCorner:{...initial,supplier:'vebo',slope:0,edgeDetails:[
+    {side:'facade',type:'frame-step',start:0,end:3200,width:40,height:20,underWidth:60,underHeight:25},
+    {side:'left',type:'frame-step',start:0,end:1600,width:40,height:20,underWidth:60,underHeight:25}],
+    mark:'BP-VEBO-D'}
 };
 for (const [name, state] of Object.entries(cases)) {
   const identity = name === 'gallery' ? PrecastIFC.newIdentity() : projectId;

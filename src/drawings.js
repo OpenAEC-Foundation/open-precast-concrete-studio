@@ -108,6 +108,7 @@
     if (model.rebateOutline?.length) drawing += polygon(model.rebateOutline.map(map), 'pc-rebate', 'data-plan="rebate"');
     if (model.edgeOutline?.length) drawing += polygon(model.edgeOutline.map(map), 'pc-hidden-edge');
     for (const ring of model.localProfileRings) drawing += polygon(ring.map(map),'pc-local-profile','data-plan="local-profile"');
+    for (const ring of model.edgeDetailRings) drawing += polygon(ring.map(map),'pc-local-profile','data-plan="typed-edge-detail"');
     for (const ring of model.ringGutterRings) drawing += polygon(ring.map(map),'pc-channel','data-plan="ring-gutter"');
     if (model.channelOutline?.length) {
       drawing += polygon(model.channelOutline.map(map), 'pc-channel', 'data-plan="channel"');
@@ -239,8 +240,8 @@
     });
     const ends = points.length ? [sectionEnd(points,0),sectionEnd(points,state.depth)] : [];
     const complete = loops.length===1 && Math.abs(ends[0].top[0])<1e-6 && Math.abs(ends[1].top[0]-state.depth)<1e-6;
-    const originalDetail = complete && !local.length && !holes.length && (reference || profiled || cutDetails);
-    const detailed = originalDetail || local.length>0 || holes.length>0;
+    const originalDetail = complete && !local.length && !(state.edgeDetails??[]).length && !holes.length && (reference || profiled || cutDetails);
+    const detailed = originalDetail || local.length>0 || (state.edgeDetails??[]).length>0 || holes.length>0;
     const map = fit([...points,[0,0],[state.depth,0]], detailed ? {x:110,y:59,w:540,h:118} : {x:110,y:120,w:540,h:170});
     const deepest = points.length ? Math.max(...points.map(p => p[1])) : 0;
     const sectionSvg = document.getElementById('section-view');
@@ -523,6 +524,7 @@
     let visible = faces.filter(f => f.facing > 1e-8)
       .sort((a, b) => (a.bandCentreY - b.bandCentreY) * towardIncreasingY);
     if (activeModel.openingRings.length || activeModel.localProfileRings.length ||
+        activeModel.edgeDetailRings.length ||
         activeModel.ringGutterRings.length || activeModel.state.sideBores.length ||
         activeModel.state.shape.startsWith('inset-')) {
       const bands=new Map();
@@ -644,10 +646,17 @@
       (['left','right'].includes(p.side)?'Y ':'X ')+number(p.startX)+'–'+number(p.endX)+' · '+(p.operation==='add' ? 'verdikking':'uitsparing')+
       ' '+(p.face==='top'?'boven':'onder')+' · '+(p.profile==='step' ? 'recht':'verlopend')+' '+number(p.width)+' × '+number(p.height)+
       ' mm · randafstand '+number(p.inset??0)+' mm'+(p.reverse ? ' · maximum aan plaatzijde':'' )]));
+    const detailNames={standard:'Standaardrand',masonry:'Metselwerkopstand',frame:'Kozijnsponning',
+      'masonry-step':'Metselwerkopstand + ondersprong','frame-step':'Kozijnsponning + ondersprong'};
+    (state.edgeDetails??[]).forEach((d,i)=>fields.push(['D'+(i+1)+' · '+sideNames[d.side],
+      detailNames[d.type]+' · '+number(d.start)+'–'+number(d.end)+' mm langs zijde'+
+      (d.type==='standard'?'':' · bovenzijde '+number(d.width)+' × '+number(d.height)+' mm')+
+      (d.type.endsWith('-step')?' · onderzijde '+number(d.underWidth)+' × '+number(d.underHeight)+' mm':'')]));
     if (state.facadeRebate) fields.push(['Gevelsponning (b × d)', number(state.rebateWidth) + ' × ' + number(state.rebateDepth) + ' mm']);
     if (state.ringGutter) fields.push(['Ringgoot (afstand × breedte × diepte)',
       [state.ringInset,state.ringWidth,state.ringDepth].map(n=>number(n)).join(' × ')+' mm']);
     const planKeys = [hasChannel(state) ? 'ingekleurde strook = langsgoot' : '',
+      (state.edgeDetails??[]).length ? 'gestreepte strook = getypeerd randdetail' : '',
       state.ringGutter ? 'ingekleurde stroken = ringgoot' : '',
       state.facadeRebate ? 'grijze strook aan gevel = sponning' : '',
       state.dripGroove ? 'korte streeplijn = waterhol onderzijde' : '',

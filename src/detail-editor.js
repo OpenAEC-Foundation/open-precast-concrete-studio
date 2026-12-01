@@ -1,8 +1,8 @@
 /* Repeatable detail controls. Unfinished numbers are kept as text in the local working copy. */
 (function () {
   'use strict';
-  const kinds = ['openings','localProfiles','sideBores'];
-  const names = {openings:'Sparing', localProfiles:'Randprofiel', sideBores:'Zijboring'};
+  const kinds = ['openings','localProfiles','edgeDetails','sideBores'];
+  const names = {openings:'Sparing', localProfiles:'Randprofiel', edgeDetails:'Getypeerd randdetail', sideBores:'Zijboring'};
   const get = id => document.getElementById(id);
   const fields = {
     kind:['Vorm', {rect:'Rechthoek',round:'Rond'}],
@@ -13,6 +13,10 @@
     reverse:['Hoogste profielmaat',{false:'Aan randzijde',true:'Aan plaatzijde'}],
     profile:['Profiel',{step:'Recht',bevel:'Verlopend'}],
     startX:['Begin X (mm)'], endX:['Einde X (mm)'], height:['Hoogte (mm)'],
+    type:['Detailtype',{standard:'Standaardrand',masonry:'Metselwerkopstand',frame:'Kozijnsponning',
+      'masonry-step':'Opstand + ondersprong','frame-step':'Sponning + ondersprong'}],
+    start:['Begin langs zijde (mm)'], end:['Einde langs zijde (mm)'],
+    underWidth:['Breedte ondersprong (mm)'], underHeight:['Extra dikte onderzijde (mm)'],
     z:['Hart Z (mm)'],length:['Boordiepte X (mm)']
   };
   function control(row, key, value) {
@@ -50,6 +54,7 @@
     row.append(heading);
     const pairs = group === 'sideBores' ? [['side'],['y','z'],['length','diameter']] : group === 'openings'
       ? [['kind'],['x','y'],['width','depth'],['diameter']]
+      : group === 'edgeDetails' ? [['side'],['type'],['start','end'],['width','height'],['underWidth','underHeight']]
       : [['side','face'],['profile','operation'],['startX','endX'],['width','height'],['inset'],['reverse']];
     for (const keys of pairs) {
       const pair = document.createElement('div');
@@ -60,6 +65,7 @@
     }
     if (group === 'openings') openingShape(row);
     if (group === 'localProfiles') profileShape(row);
+    if (group === 'edgeDetails') edgeDetailShape(row);
     return row;
   }
   function openingShape(row) {
@@ -77,6 +83,13 @@
     }
     row.querySelector('[data-key="profile"] option[value="bevel"]').disabled=head;
     if (head && bevel) row.querySelector('[data-key="profile"]').value='step';
+  }
+  function edgeDetailShape(row) {
+    const kind=row.querySelector('[data-key="type"]').value;
+    row.querySelector('[data-keys="width height"]').hidden=kind==='standard';
+    row.querySelector('[data-keys="underWidth underHeight"]').hidden=!kind.endsWith('-step');
+    row.querySelector('[data-key="height"]').parentElement.firstChild.textContent=
+      kind.startsWith('frame')?'Diepte sponning (mm)':'Hoogte opstand (mm)';
   }
   function read(group, numeric) {
     return Array.from(get(group).children, row => {
@@ -97,6 +110,22 @@
     const length = get('length').valueAsNumber || 3200;
     const depth = get('depth').valueAsNumber || 1600;
     const existing = read(group,true);
+    if (group === 'edgeDetails') {
+      const source=existing[0] ?? {type:'frame',width:40,height:20,underWidth:60,underHeight:25};
+      for (const side of ['facade','free','left','right']) {
+        const extent=['left','right'].includes(side)?depth:length;
+        const intervals=existing.filter(d=>d.side===side).sort((a,b)=>a.start-b.start);
+        let start=0;
+        for (const detail of [...intervals,{start:extent,end:extent}]) {
+          if (detail.start-start>=100) return {side,type:source.type,start,end:detail.start,
+            width:source.width??40,height:source.height??20,
+            underWidth:source.underWidth??60,underHeight:source.underHeight??25};
+          start=Math.max(start,detail.end);
+        }
+      }
+      return {side:'facade',type:'standard',start:0,end:length,width:40,height:20,
+        underWidth:60,underHeight:25};
+    }
     if (group === 'sideBores') {
       const side = existing.length % 2 ? 'right' : 'left';
       const reference = get('thicknessMode').value === 'reference';
@@ -155,7 +184,8 @@
     return {side, startX, endX, width:Math.min(120,Math.floor(depth/4)),height:30,profile:'step',operation:'add'};
   }
   function bind(onChange,getModel) {
-    for (const [group,button] of [['openings','add-opening'],['localProfiles','add-local-profile'],['sideBores','add-side-bore']]) {
+    for (const [group,button] of [['openings','add-opening'],['localProfiles','add-local-profile'],
+      ['edgeDetails','add-edge-detail'],['sideBores','add-side-bore']]) {
       get(button).addEventListener('click', event => {
         const list = get(group);
         const row = makeRow(group,defaultItem(group,getModel()),list.children.length);
@@ -189,6 +219,9 @@
     });
     get('localProfiles').addEventListener('input',event=>{
       if (['profile','side'].includes(event.target.dataset.key)) profileShape(event.target.closest('[data-detail]'));
+    });
+    get('edgeDetails').addEventListener('input',event=>{
+      if (event.target.dataset.key==='type') edgeDetailShape(event.target.closest('[data-detail]'));
     });
   }
   window.PrecastDetailEditor = Object.freeze({kinds,bind,read,write});

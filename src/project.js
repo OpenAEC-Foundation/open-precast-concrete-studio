@@ -1,8 +1,9 @@
 (function (root) {
   'use strict';
   const modelApi = typeof module === 'undefined' ? root.PrecastModel : require('./model.js');
-  const schema = 'open-precast-concrete-studio/0.8';
-  const previousSchema = 'open-precast-concrete-studio/0.7';
+  const schema = 'open-precast-concrete-studio/0.9';
+  const previousSchema = 'open-precast-concrete-studio/0.8';
+  const olderSchema = 'open-precast-concrete-studio/0.7';
   const localDetailsSchema = 'open-precast-concrete-studio/0.6';
   const rebateSchema = 'open-precast-concrete-studio/0.5';
   const drainageSchema = 'open-precast-concrete-studio/0.4';
@@ -20,7 +21,8 @@
     thicknessMode:'constant', freeThickness:180,
     edgeProfile:'none', edgeSide:'free', edgeWidth:120, edgeDrop:35, ...drainageDefaults, ...rebateDefaults,
     ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50,
-    openings:Object.freeze([]), localProfiles:Object.freeze([]), sectionProfile:Object.freeze([]), sideBores:Object.freeze([])
+    openings:Object.freeze([]), localProfiles:Object.freeze([]), edgeDetails:Object.freeze([]),
+    sectionProfile:Object.freeze([]), sideBores:Object.freeze([])
   });
   const geometryFields = Object.keys(defaults);
   function validText(value, label) {
@@ -66,15 +68,16 @@
     } else if (data.schema === profileSchema) {
       identity = checkIdentity(data.identity);
       state = {...data.element, ...drainageDefaults};
-    } else if ([drainageSchema, rebateSchema, localDetailsSchema, previousSchema, schema].includes(data.schema)) {
+    } else if ([drainageSchema, rebateSchema, localDetailsSchema, olderSchema, previousSchema, schema].includes(data.schema)) {
       identity = checkIdentity(data.identity);
     } else {
       throw new Error('Deze versie van het ontwerpbestand wordt niet ondersteund.');
     }
-    if (![schema,previousSchema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
-    if (![schema,previousSchema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
-    if (![schema,previousSchema].includes(data.schema)) state = {...state, sideBores:[]};
-    if (data.schema !== schema) state = {...state, ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50};
+    if (![schema,previousSchema,olderSchema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
+    if (![schema,previousSchema,olderSchema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
+    if (![schema,previousSchema,olderSchema].includes(data.schema)) state = {...state, sideBores:[]};
+    if (![schema,previousSchema].includes(data.schema)) state = {...state, ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50};
+    if (data.schema !== schema) state = {...state, edgeDetails:[]};
     const model = validate(state);
     return {state:model.state, identity, name:typeof data.name === 'string' ? data.name.slice(0,200) : ''};
   }

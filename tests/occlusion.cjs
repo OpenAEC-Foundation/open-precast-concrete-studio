@@ -99,6 +99,9 @@ async function main() {
       {...project.defaults,slope:0,ringGutter:true,ringWidth:100,ringDepth:15,ringInset:50},
       {...project.defaults,slope:0,shape:'inset-both'},
       {...project.defaults,slope:0,shape:'inset-both',ringGutter:true},
+      {...project.defaults,slope:0,edgeDetails:[
+        {side:'facade',type:'frame-step',start:0,end:3200,width:40,height:20,underWidth:60,underHeight:25},
+        {side:'left',type:'frame-step',start:0,end:1600,width:40,height:20,underWidth:60,underHeight:25}]},
       {...project.defaults,slope:0,localProfiles:[{side:'left',face:'top',profile:'step',
         operation:'remove',startX:300,endX:900,width:100,height:25,inset:0}]}
     ];
