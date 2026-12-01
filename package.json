@@ -1,6 +1,6 @@
 {
   "name": "open-precast-concrete-studio",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "private": true,
   "scripts": {
     "test": "node --test tests/model.test.cjs tests/project.test.cjs tests/feedback.test.cjs tests/drafts.test.cjs tests/gpu-mesh.test.cjs && node tests/gpu-corpus.cjs",
