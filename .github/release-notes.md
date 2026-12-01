@@ -1,21 +1,15 @@
-# Open Precast Concrete Studio 0.8.0 voor Windows
+# Open Precast Concrete Studio 0.9.0 voor Windows
 
-Sluit de app en voer **Open-Precast-Concrete-Studio-0.8.0-windows-x64-setup.exe** uit. Je kunt je bestaande ontwerpbestanden en werkversies openen.
+Sluit de app en voer **Open-Precast-Concrete-Studio-0.9.0-windows-x64-setup.exe** uit. Bestaande ontwerpbestanden en lokale werkversies blijven beschikbaar.
 
-Met **Zijboring toevoegen** teken je een horizontale zeskant vanaf een kopkant. Geef het hart in Y en Z, de boordiepte en de maat over de punten op. De boring is zichtbaar op de tekening, het elementblad en in de IFC. Bij kruising met een verticale sparing telt de overlap één keer mee in het netto betonvolume.
+De VEBO-vergelijking heeft drie nieuwe geometrische mogelijkheden opgeleverd:
 
-In voorbeeld **BP-T01** loopt de snede op X = 100 mm door de trekstangsparing en op X = 200 mm door de zeskant. De zijboringen uit de Basic- en Comfort-Line-IFC zijn op twaalf snijposities met de bron vergeleken. Na verwerking resteert bij de Basic Line 0,034 liter en bij de Comfort Line 0,051 liter volumeverschil. Dit komt overeen met vier respectievelijk zes kleine verticale blinde gaten in de bronmodellen. [Bewerkbaar Hi-Con-voorbeeld](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/v0.8.0/examples/BP-T01.opc.json)
+- **Ringgoot rondom de plaat**, ook bij een inpandige contour, met instelbare afstand tot de buitenrand, breedte en diepte. De HWA-reservering ligt op de bodem van de gootstrook aan de vrije rand. Bij een te lage of ontbrekende buitenlip verschijnt een waarschuwing.
+- **Eenzijdig en tweezijdig inpandige contouren** met een instelbare rechte inspringing.
+- **Plaatselijke rechte randprofielen op beide kopkanten**, naast de bestaande profielen langs gevel en vrije rand. Begin en einde worden op de kopkant als Y vanaf de gevel gemeten.
 
-Voor de balkons van **De Waterkanten in Lisse** zijn de loopvlakhelling, goot, rand en insprongen uit de tekeningen overgenomen. Alle drie komen nu binnen 1% van het door Hoco opgegeven volume. De afwijking bedraagt nog 43,7 liter bij A01, 65,8 liter bij A04 en 32,5 liter bij A06. Bij de kolom is de driehoek van 310 mm lokaal vereenvoudigd. [Hoco-tekeningen, aannamen en volumebalans](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/v0.8.0/research/praktijktoets/hoco.md)
+Doorsneden, bovenaanzicht, betonvolume en IFC4 gebruiken dezelfde geometrie. IfcOpenShell heeft de geëxporteerde gesloten betonlichamen en hun volumes onafhankelijk getoetst: 0,9084 m³ voor het ringgootvoorbeeld, 0,9054 m³ voor de eenzijdige en 0,8892 m³ voor de tweezijdige inspringing. Dit zijn controleontwerpen, geen uit VEBO afgeleide bronmaten. [Onderzoek en beperkingen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/v0.9.0/docs/vebo-onderzoek.md)
 
-| Vergelijking met de oorspronkelijke bron | 0.7.0 | 0.8.0 |
-|---|---:|---:|
-| Dikte binnen 0,1 mm in de middensnede | 242/254 | 242/254 |
-| Dikte binnen 0,1 mm op aanvullende meetpunten | 335/400 | 387/400 |
-| Binnencontour van de horizontale boringen | 0/12 | 12/12 |
-| Betonvolume binnen 0,51 liter | 54/254 | 56/254 |
-| Betonvolume binnen 1% | 75/254 | 78/254 |
-
-Van de 838 voorbeelden konden er 837 worden geëxporteerd. De 2.743 sneden in scherm en afdrukblad komen overeen met de dwarsdoorsneden van de heropende IFC-bestanden. Eén referentie van 18 m overschrijdt de lengte voor één element. Het HTML-rapport bij de release bevat de resultaten per voorbeeld. [Meetmethode en onderzoeksbestanden](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/tree/v0.8.0/research/praktijktoets)
+De 838 praktijkvoorbeelden uit versie 0.8.0 zijn opnieuw door de editor en IfcOpenShell gehaald. Alle uitkomsten per geval zijn gelijk aan de vorige meting: 837 IFC-exports slagen; één plaat van 18 m valt buiten het toegestane bereik. Twaalf VEBO-projectvermeldingen bevatten onvoldoende maten en bronvolume voor een onafhankelijke VEBO-volumeclaim. Gekoppelde VEBO-randdetailtypen en hoekstukken blijven projectengineering.
 
 De ZIP bevat de offline webeditor, voorbeelden en meetgegevens. De SHA-256-controlesommen staan in `SHA256SUMS.txt`. De Windows-installer gebruikt WebView2 en heeft geen Authenticode-handtekening.

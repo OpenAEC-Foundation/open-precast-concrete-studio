@@ -50,7 +50,14 @@ const cases = {
     channelInset:1100, channelWidth:100, channelDepth:25,
     dripGroove:true, dripInset:1250, dripWidth:16, dripDepth:12, mark:'GP-S02'},
   reference:{...initial, thicknessMode:'reference', thickness:109.2, freeThickness:65,
-    length:2200, depth:2210, slope:1, edgeProfile:'none', upstand:false, mark:'BP-R'}
+    length:2200, depth:2210, slope:1, edgeProfile:'none', upstand:false, mark:'BP-R'},
+  veboRing:{...initial,supplier:'vebo',slope:0,ringGutter:true,ringWidth:100,ringDepth:15,ringInset:50,mark:'BP-VEBO-R'},
+  veboInsetLeft:{...initial,supplier:'vebo',slope:0,shape:'inset-left',mark:'BP-VEBO-L'},
+  veboInsetBoth:{...initial,supplier:'vebo',slope:0,shape:'inset-both',mark:'BP-VEBO-U'},
+  veboInsetRing:{...initial,supplier:'vebo',slope:0,shape:'inset-both',ringGutter:true,
+    ringWidth:100,ringDepth:15,ringInset:50,mark:'BP-VEBO-UR'},
+  veboHead:{...initial,supplier:'vebo',slope:0,localProfiles:[{side:'left',face:'top',profile:'step',
+    operation:'remove',startX:300,endX:900,width:100,height:25,inset:0}],mark:'BP-VEBO-K'}
 };
 for (const [name, state] of Object.entries(cases)) {
   const identity = name === 'gallery' ? PrecastIFC.newIdentity() : projectId;

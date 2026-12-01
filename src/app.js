@@ -4,10 +4,10 @@
   const fields = Object.keys(PrecastProject.defaults);
   const isDetail = key => PrecastDetailEditor.kinds.includes(key);
   const typeNames = {balcony:'Balkonplaat', gallery:'Galerijplaat'};
-  const drainageFields = ['channelProfile','channelWidth','channelDepth','channelInset','dripGroove','dripWidth','dripDepth','dripInset'];
+  const drainageFields = ['channelProfile','channelWidth','channelDepth','channelInset','ringGutter','ringWidth','ringDepth','ringInset','dripGroove','dripWidth','dripDepth','dripInset'];
   const rebateFields = ['facadeRebate','rebateWidth','rebateDepth'];
   const profileFields = ['depth','slope','thickness','freeThickness','edgeProfile','edgeSide','edgeWidth','edgeDrop','upstand','upstandWidth','upstandHeight',...drainageFields,...rebateFields];
-  const referenceSettings = {depth:2210, slope:1, thickness:109.2, freeThickness:65, edgeProfile:'none', upstand:false, channelProfile:'none', dripGroove:false, facadeRebate:false};
+  const referenceSettings = {depth:2210, slope:1, thickness:109.2, freeThickness:65, edgeProfile:'none', upstand:false, channelProfile:'none', ringGutter:false, dripGroove:false, facadeRebate:false};
   const media = matchMedia('(prefers-color-scheme: dark)');
   const useTheme = () => { document.documentElement.dataset.oaTheme = media.matches ? 'dark' : 'light'; };
   useTheme();
@@ -176,10 +176,11 @@
     get('reference-note').hidden = !reference;
     get('edge-fields').hidden = state.edgeProfile === 'none';
     get('depth').disabled = reference;
-    for (const id of ['slope','edgeProfile','upstand','channelProfile','dripGroove','facadeRebate']) get(id).disabled = reference || custom;
+    for (const id of ['slope','edgeProfile','upstand','channelProfile','ringGutter','dripGroove','facadeRebate']) get(id).disabled = reference || custom;
     get('rebate-fields').hidden = !state.facadeRebate;
     get('drainage-reference').hidden = !reference;
     get('channel-fields').hidden = state.channelProfile === 'none';
+    get('ring-fields').hidden = !state.ringGutter;
     get('drip-fields').hidden = !state.dripGroove;
     get('drain-position-field').hidden = !state.drain;
     get('cut-row').hidden = state.shape === 'rectangle';
@@ -194,8 +195,8 @@
     for (const id of ['print-drawing','save-project','export-ifc']) get(id).disabled = false;
     get('area-value').textContent = format(model.netAreaM2, 2) + ' m²';
     get('volume-value').textContent = format(model.volumeM3, 3) + ' m³';
-    get('cutout-row').hidden = state.channelProfile === 'none' && !state.dripGroove && !state.facadeRebate;
-    get('cutout-value').textContent = format((model.channelVolumeM3 + model.dripVolumeM3 + model.rebateVolumeM3) * 1000, 3) + ' L';
+    get('cutout-row').hidden = state.channelProfile === 'none' && !state.ringGutter && !state.dripGroove && !state.facadeRebate;
+    get('cutout-value').textContent = format((model.channelVolumeM3 + model.ringGutterVolumeM3 + model.dripVolumeM3 + model.rebateVolumeM3) * 1000, 3) + ' L';
     get('opening-volume-row').hidden = !state.openings.length;
     get('opening-volume').textContent = format(model.openingVolumeM3*1000,3)+' L';
     get('bore-volume-row').hidden = !state.sideBores.length;
@@ -263,7 +264,7 @@
         if (mode === 'reference') setControls(referenceSettings, Object.keys(referenceSettings));
         else {
           setControls(manualProfile,profileFields);
-          const settings = {slope:0, edgeProfile:'none', upstand:false, channelProfile:'none', dripGroove:false, facadeRebate:false};
+          const settings = {slope:0, edgeProfile:'none', upstand:false, channelProfile:'none', ringGutter:false, dripGroove:false, facadeRebate:false};
           setControls(settings,Object.keys(settings));
           if (!get('sectionProfile').value.trim()) {
             const t = get('thickness').value || 180;
@@ -291,6 +292,7 @@
       ...(!get('upstand').checked ? ['upstandWidth','upstandHeight'] : []),
       ...(!get('facadeRebate').checked ? ['rebateWidth','rebateDepth'] : []),
       ...(get('channelProfile').value === 'none' ? ['channelWidth','channelDepth','channelInset'] : []),
+      ...(!get('ringGutter').checked ? ['ringWidth','ringDepth','ringInset'] : []),
       ...(!get('dripGroove').checked ? ['dripWidth','dripDepth','dripInset'] : []),
       ...(!get('drain').checked ? ['drainPosition'] : [])
     ];

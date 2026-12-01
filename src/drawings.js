@@ -8,7 +8,8 @@
   })[char]);
   const supportNames = { isokorf: 'Koudebrugonderbreking', console: 'Console', columns: 'Kolom', steel: 'Staaloplegging', nokken: 'Nokken / stekken' };
   const finishNames = { 'anti-slip': 'Antislipstructuur', smooth: 'Glad', waffle: 'Wafelprofiel', blasted: 'Gezandstraald' };
-  const contourNames = { rectangle: 'Rechthoek', chamfer: 'Afgeschuinde hoek', trapezoid: 'Trapezium' };
+  const contourNames = { rectangle: 'Rechthoek', chamfer: 'Afgeschuinde hoek', trapezoid: 'Trapezium',
+    'inset-left':'Eenzijdig inpandig','inset-both':'Tweezijdig inpandig' };
   const point = ([x, y]) => x.toFixed(6) + ',' + y.toFixed(6);
   const referenceDisplay = state => state.thicknessMode === 'reference';
   const hasChannel = state => state.channelProfile === 'rect' || state.channelProfile === 'v';
@@ -107,6 +108,7 @@
     if (model.rebateOutline?.length) drawing += polygon(model.rebateOutline.map(map), 'pc-rebate', 'data-plan="rebate"');
     if (model.edgeOutline?.length) drawing += polygon(model.edgeOutline.map(map), 'pc-hidden-edge');
     for (const ring of model.localProfileRings) drawing += polygon(ring.map(map),'pc-local-profile','data-plan="local-profile"');
+    for (const ring of model.ringGutterRings) drawing += polygon(ring.map(map),'pc-channel','data-plan="ring-gutter"');
     if (model.channelOutline?.length) {
       drawing += polygon(model.channelOutline.map(map), 'pc-channel', 'data-plan="channel"');
       if (state.channelProfile === 'v') {
@@ -188,7 +190,7 @@
   }
 
   const edgeNames = {step: 'Rechte verdikking', bevel: 'Verlopende verdikking'};
-  const sideNames = {facade: 'gevelzijde', free: 'vrije rand'};
+  const sideNames = {facade: 'gevelzijde', free: 'vrije rand',left:'linker kopkant',right:'rechter kopkant'};
 
   // Intersect the section polygon with a vertical half-plane for the local detail.
   // A synthetic cut at the edge of this window is shown as a dashed break line.
@@ -230,7 +232,11 @@
     const reference = state.thicknessMode === 'reference';
     const profiled = state.edgeProfile !== 'none' && Boolean(state.edgeProfile);
     const cutDetails = hasChannel(state) || state.dripGroove || state.facadeRebate;
-    const local = state.localProfiles.filter(p=>x>=p.startX && (x<p.endX || x===state.length && x===p.endX));
+    const local = state.localProfiles.filter(p=>{
+      if (p.side==='left') return x>=p.inset && x<=p.inset+p.width;
+      if (p.side==='right') return x>=state.length-p.inset-p.width && x<=state.length-p.inset;
+      return x>=p.startX && (x<p.endX || x===state.length && x===p.endX);
+    });
     const ends = points.length ? [sectionEnd(points,0),sectionEnd(points,state.depth)] : [];
     const complete = loops.length===1 && Math.abs(ends[0].top[0])<1e-6 && Math.abs(ends[1].top[0]-state.depth)<1e-6;
     const originalDetail = complete && !local.length && !holes.length && (reference || profiled || cutDetails);
@@ -263,8 +269,10 @@
       else drawing += edgeDetail(state,model,loop,hatch);
     } else if (detailed) {
       const details = local.map(p=>{
-        const from = p.side==='facade' ? (p.inset??0) : state.depth-(p.inset??0)-p.width;
-        return {min:from-p.width*.25,max:from+p.width*1.25,
+        const head=p.side==='left'||p.side==='right';
+        const from = head?p.startX:p.side==='facade' ? (p.inset??0) : state.depth-(p.inset??0)-p.width;
+        const width=head?p.endX-p.startX:p.width;
+        return {min:from-width*.25,max:from+width*1.25,
           title:'R'+(state.localProfiles.indexOf(p)+1)+' · '+sideNames[p.side],
           size:number(p.width)+' × '+number(p.height)+' mm'};
       });
@@ -514,7 +522,9 @@
     const towardIncreasingY = cosPitch * cosYaw;
     let visible = faces.filter(f => f.facing > 1e-8)
       .sort((a, b) => (a.bandCentreY - b.bandCentreY) * towardIncreasingY);
-    if (activeModel.openingRings.length || activeModel.localProfileRings.length || activeModel.state.sideBores.length) {
+    if (activeModel.openingRings.length || activeModel.localProfileRings.length ||
+        activeModel.ringGutterRings.length || activeModel.state.sideBores.length ||
+        activeModel.state.shape.startsWith('inset-')) {
       const bands=new Map();
       for (const face of visible) {
         if (!bands.has(face.bandCentreY)) bands.set(face.bandCentreY,[]);
@@ -606,7 +616,8 @@
     const defaultMark = state['element-type'] === 'gallery' ? 'GP-01' : 'BP-01';
     const supplier = { generic: 'Generiek', olbecon: 'Olbecon', vebo: 'Vebo', omg:'OMG Prefabbeton' }[state.supplier] ?? state.supplier ?? 'Generiek';
     const contour = contourNames[state.shape] + (state.shape === 'chamfer' ? ' · ' + number(state.cut) + ' × ' + number(state.cut) + ' mm' :
-      state.shape === 'trapezoid' ? ' · inspringing ' + number(state.cut) + ' mm per zijde' : '');
+      state.shape === 'trapezoid' ? ' · inspringing ' + number(state.cut) + ' mm per zijde' :
+      state.shape.startsWith('inset-') ? ' · inspringing ' + number(state.cut) + ' mm' : '');
     const fields = [
       ['Lengte × diepte', [state.length, state.depth].map(n => number(n)).join(' × ') + ' mm'],
       ['Contour', contour], ['Gevelopstand (b × h)', state.upstand ? number(state.upstandWidth) + ' × ' + number(state.upstandHeight) + ' mm' : 'Geen'],
@@ -630,11 +641,14 @@
     state.sideBores.forEach((b,i)=>fields.push(['B'+(i+1)+' · kopkant '+(b.side==='left'?'links':'rechts'),
       'Y '+number(b.y)+' · Z '+number(b.z)+' · '+number(b.length)+' mm diep · '+number(b.diameter)+' mm over de punten']));
     state.localProfiles.forEach((p,i)=>fields.push(['R'+(i+1)+' · '+sideNames[p.side],
-      'X '+number(p.startX)+'–'+number(p.endX)+' · '+(p.operation==='add' ? 'verdikking':'uitsparing')+
+      (['left','right'].includes(p.side)?'Y ':'X ')+number(p.startX)+'–'+number(p.endX)+' · '+(p.operation==='add' ? 'verdikking':'uitsparing')+
       ' '+(p.face==='top'?'boven':'onder')+' · '+(p.profile==='step' ? 'recht':'verlopend')+' '+number(p.width)+' × '+number(p.height)+
       ' mm · randafstand '+number(p.inset??0)+' mm'+(p.reverse ? ' · maximum aan plaatzijde':'' )]));
     if (state.facadeRebate) fields.push(['Gevelsponning (b × d)', number(state.rebateWidth) + ' × ' + number(state.rebateDepth) + ' mm']);
+    if (state.ringGutter) fields.push(['Ringgoot (afstand × breedte × diepte)',
+      [state.ringInset,state.ringWidth,state.ringDepth].map(n=>number(n)).join(' × ')+' mm']);
     const planKeys = [hasChannel(state) ? 'ingekleurde strook = langsgoot' : '',
+      state.ringGutter ? 'ingekleurde stroken = ringgoot' : '',
       state.facadeRebate ? 'grijze strook aan gevel = sponning' : '',
       state.dripGroove ? 'korte streeplijn = waterhol onderzijde' : '',
       state.drain ? 'cirkel met kruis = HWA-reservering' : '',

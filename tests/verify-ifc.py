@@ -439,6 +439,30 @@ def check_export(path):
     return ids, slab.GlobalId
 
 
+def check_vebo(path, expected_volume, expected_area, ring=False):
+    logger = ifcopenshell.validate.json_logger()
+    ifcopenshell.validate.validate(str(path), logger, express_rules=True)
+    assert not logger.statements, logger.statements
+    file = ifcopenshell.open(str(path))
+    check_serialized_shells(file)
+    slab = file.by_type("IfcSlab")[0]
+    quantities = element.get_psets(slab)
+    assert math.isclose(quantities["Qto_SlabBaseQuantities"]["NetVolume"], expected_volume, abs_tol=1e-8)
+    assert math.isclose(quantities["OpenPrecast_Ontwerp"]["Horizontaal projectieoppervlak"], expected_area, abs_tol=1e-8)
+    geometry = ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(), slab)
+    mesh_volume = shape.get_volume(geometry.geometry)
+    assert math.isclose(mesh_volume, expected_volume, abs_tol=1e-8), (path, mesh_volume, expected_volume)
+    if ring:
+        design = quantities["OpenPrecast_Ontwerp"]
+        assert design["Ringgoot bovenzijde"]
+        assert math.isclose(design["Uitsparingsvolume ringgoot"], 0.0132, abs_tol=1e-9)
+        assert math.isclose(design["Positie HWA-reservering"][2], -0.015, abs_tol=1e-9)
+        triangles = shape.get_vertices(geometry.geometry)[shape.get_faces(geometry.geometry)]*1000
+        assert np.allclose(ray_z(triangles, 1600, 100), [-180,-15], atol=1e-6)
+        assert np.allclose(ray_z(triangles, 1600, 800), [-180,0], atol=1e-6)
+    print(f"{path.name}: onafhankelijk IFC-volume {mesh_volume:.6f} m³, EXPRESS OK", flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-reference", type=Path, help="Official Hi-Con IFC2X3 file, checksum in docs/bim-referentie.md")
@@ -452,6 +476,11 @@ if __name__ == "__main__":
         other = check_export(base / "gallery.ifc")
         for name in ("wedge","step","diagonal","coincident","decimal","reference","gutter","vchannel","cornerChannel","rebate","rebateGallery"):
             check_export(base / (name + ".ifc"))
+        check_vebo(base/"veboRing.ifc",0.9216-0.0132,5.12,ring=True)
+        check_vebo(base/"veboInsetLeft.ifc",(5.12-0.09)*0.18,5.12-0.09)
+        check_vebo(base/"veboInsetBoth.ifc",(5.12-0.18)*0.18,5.12-0.18)
+        check_vebo(base/"veboInsetRing.ifc",(5.12-0.18)*0.18-0.0132,5.12-0.18,ring=True)
+        check_vebo(base/"veboHead.ifc",0.9216-0.0015,5.12)
         subprocess.run(["node","tests/plaatselijke-details.cjs","--write-fixture",folder],cwd=root,check=True)
         check_local_details(base/"localDetails.ifc")
         check_custom_notch(base/"customNotch.ifc")

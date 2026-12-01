@@ -66,9 +66,9 @@
         <div class="field-pair"><label>Elementmerk<input id="mark" maxlength="80" required value="BP-01"></label><label>Bouwlaag<input id="storey" maxlength="80" required value="01"></label></div>
         <label>Elementtype<select id="element-type"><option value="balcony">Balkonplaat</option><option value="gallery">Galerijplaat</option></select></label>
         <fieldset><legend>Vorm en maatvoering</legend>
-          <label>Contour<select id="shape"><option value="rectangle">Rechthoek</option><option value="chamfer">Afgeschuinde vrije hoek</option><option value="trapezoid">Trapezium</option></select></label>
+          <label>Contour<select id="shape"><option value="rectangle">Rechthoek</option><option value="chamfer">Afgeschuinde vrije hoek</option><option value="trapezoid">Trapezium</option><option value="inset-left">Eenzijdig inpandig</option><option value="inset-both">Tweezijdig inpandig</option></select></label>
           <div class="field-pair"><label>Lengte (mm)<input id="length" type="number" step="any" min="400" max="12000" required value="3200"></label><label>Diepte (mm)<input id="depth" type="number" step="any" min="400" max="5000" required value="1600"></label></div>
-          <label id="cut-row" hidden>Contourmaat (mm)<input id="cut" type="number" step="any" min="0" value="300"></label>
+          <label id="cut-row" hidden>Inspringing / contourmaat (mm)<input id="cut" type="number" step="any" min="0" value="300"></label>
           <label>Doorsnedeprofiel<select id="thicknessMode"><option value="constant">Constante dikte</option><option value="linear">Lineair dikteverloop</option><option value="reference">Hi-Con · gemeten doorsnede</option><option value="custom">Ingemeten bovenzijde</option></select></label>
           <div id="custom-fields" hidden>
             <label for="sectionProfile">Profielpunten Y en Z (mm)</label>
@@ -103,11 +103,16 @@
           <button type="button" class="detail-add" id="add-side-bore">+ Zijboring toevoegen</button>
         </fieldset>
         <fieldset><legend>Plaatselijke randprofielen</legend>
-          <p class="field-note">Begin en einde langs de gekozen rand, gemeten in mm vanaf links.</p>
+          <p class="field-note">Begin en einde langs gevel of vrije rand als X vanaf links; op een kopkant als Y vanaf de gevel. Kopkanten ondersteunen rechte toevoegingen en uitsparingen.</p>
           <div class="detail-list" id="localProfiles"></div>
           <button type="button" class="detail-add" id="add-local-profile">+ Randprofiel toevoegen</button>
         </fieldset>
         <fieldset><legend>Afwatering</legend>
+          <label class="check"><input id="ringGutter" type="checkbox">Vierzijdige ringgoot bovenzijde</label>
+          <div id="ring-fields" hidden>
+            <div class="field-pair"><label>Ringgootbreedte (mm)<input id="ringWidth" type="number" step="any" min="1" max="1000" required value="100"></label><label>Ringgootdiepte (mm)<input id="ringDepth" type="number" step="any" min="1" max="800" required value="15"></label></div>
+            <label>Rand tot buitenste gootlip (mm)<input id="ringInset" type="number" step="any" min="0" max="1000" required value="50"></label>
+          </div>
           <label>Langsgoot bovenzijde<select id="channelProfile"><option value="none">Geen langsgoot</option><option value="rect">Rechthoekige goot</option><option value="v">V-goot</option></select></label>
           <div id="channel-fields" hidden>
             <div class="field-pair"><label>Gootbreedte (mm)<input id="channelWidth" type="number" step="any" min="1" max="4000" required value="100"></label><label>Gootdiepte (mm)<input id="channelDepth" type="number" step="any" min="1" max="800" required value="15"></label></div>

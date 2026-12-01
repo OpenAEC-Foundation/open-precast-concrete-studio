@@ -19,6 +19,40 @@ function polygonArea(ring) {
   },0))/2;
 }
 
+test('VEBO contouren en ringgoot hebben een gesloten IFC-lichaam en exact betonvolume', () => {
+  for (const shape of ['inset-left','inset-both']) {
+    const model=build({...base,shape,slope:0});
+    const lost=shape==='inset-left'?300*300:2*300*300;
+    close(model.areaM2,(3200*1600-lost)/1e6,'Inpandige plancontour');
+    close(model.volumeM3,(3200*1600-lost)*180/1e9,'Inpandig betonvolume');
+    close(auditMesh(model.parts[0].faces),model.volumeM3,'Inpandige IFC-shell');
+  }
+  const model=build({...base,slope:0,ringGutter:true,ringWidth:100,ringDepth:15,ringInset:50});
+  const ring=(3200-100)*(1600-100)-(3200-300)*(1600-300);
+  close(model.ringGutterVolumeM3,ring*15/1e9,'Ringgootuitsparing');
+  close(model.volumeM3,3200*1600*180/1e9-ring*15/1e9,'Netto betonvolume');
+  close(auditMesh(model.parts[0].faces),model.volumeM3,'Ringgoot IFC-shell');
+  close(model.reservations.drain[2],-15,'HWA op gootbodem');
+  assert.equal(model.ringGutterRings.length,4);
+  for (const [shape,area] of [['inset-left',5.03],['inset-both',4.94]]) {
+    const inset=build({...base,shape,slope:0,ringGutter:true});
+    close(inset.ringGutterVolumeM3,0.0132,'Ringgoot om inpandige contour');
+    close(inset.volumeM3,area*0.18-0.0132,'Inpandige plaat met ringgoot');
+    close(auditMesh(inset.parts[0].faces),inset.volumeM3,'Gesloten IFC-ring rond inspringing');
+  }
+  close(build({...base,ringGutter:true,ringWidth:200,ringDepth:2,ringInset:50,slope:5}).lowLipWarningMm,
+    3,'Ringgoot buitenlip onder HWA');
+  assert.match(build({...base,ringGutter:true,ringInset:0}).reservationWarnings[0],/buitenlip/);
+  assert.throws(()=>build({...base,ringGutter:true,channelProfile:'rect'}),/mogen niet overlappen/);
+  const head={side:'left',face:'top',profile:'step',operation:'remove',
+    startX:300,endX:900,width:100,height:25,inset:0};
+  const left=build({...base,slope:0,localProfiles:[head]});
+  close(left.volumeM3,0.9216-0.0015,'Kopkantprofiel betonvolume');
+  close(auditMesh(left.parts[0].faces),left.volumeM3,'Kopkantprofiel IFC-shell');
+  assert.ok(left.sectionAt(50)[0].some(([y,z])=>y===300&&z===-25));
+  assert.throws(()=>build({...base,localProfiles:[{...head,profile:'bevel'}]}),/alleen een recht profiel/);
+});
+
 // Independent solid audit. Edge count and opposite winding detect open shells
 // and internal faces. Signed tetrahedra also detect inside-out shells.
 function auditMesh(faces, throughHoles = 0) {

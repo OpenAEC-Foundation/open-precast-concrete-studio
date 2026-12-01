@@ -12,16 +12,20 @@ VEBO noemt voor balkons onder meer ophanging via Isokorf, achterafmontage en opl
 
 ## Vergelijking met de huidige editor
 
-| Onderdeel | VEBO-concept | Huidige editor 0.8.0 |
+| Onderdeel | VEBO-concept | Editor na deze uitbreiding |
 |---|---|---|
 | Hoofdmaten | Parametrische breedte, diepte, dikte | Aanwezig, inclusief variabele dikte en ingemeten bovendoorsnede |
-| Basisvorm | Standaard, eenzijdig en tweezijdig inpandig | Rechthoek, afgeschuinde hoek en trapezium. Geen parametrische inpandige U- of L-contour |
-| Afwatering | Ringgoot rond het loopvlak | Rechthoekige of V-vormige **langsgoot** langs de vrije rand, met HWA-reservering en optionele fysieke sparing |
-| Randdetails | Meerdere afzonderlijke trajecten op elk van vier zijden, met hoekstukken | Plaatselijke toevoegingen en uitsparingen langs de gevel en vrije rand. Kopse trajecten en hoekovergangen ontbreken |
+| Basisvorm | Standaard, eenzijdig en tweezijdig inpandig | Rechthoek, eenzijdige en tweezijdige rechte inspringing met één instelbare contourmaat; daarnaast afgeschuinde hoek en trapezium |
+| Afwatering | Ringgoot rond het loopvlak | Rechthoekige ringgoot met instelbare randafstand, breedte en diepte, ook rond de inpandige contouren; de HWA-reservering staat op de bodem van de vrije-randstrook |
+| Randdetails | Meerdere afzonderlijke trajecten op elk van vier zijden, met hoekstukken | Plaatselijke rechte toevoegingen en uitsparingen op alle vier zijden; verlopende profielen langs gevel en vrije rand. Gekoppelde detailtypen en hoekstukken ontbreken |
 | Kozijn- en metselwerkdetail | Sponning, opstand en onderzijde-sprong in combinaties | Doorlopende gevelsponning en gevelopstand; enkele plaatselijke boven- en onderprofielen; geen gekoppelde detailtypen |
 | BIM | Revit-family met verschillende detailniveaus | Eén IFC4-betonlichaam met eigenschappen en hoeveelheden |
 
-De editor toont al een VEBO-referentieprofiel, maar dat profiel controleert de ringgoot en randsegmenten nog niet geometrisch. Het mag dus geen VEBO-conforme doorsnede of identiek IFC-volume suggereren. In de praktijktoets zitten twaalf VEBO-projectpagina's (P0562–P0573). Die pagina's geven onvoldoende individuele maatvoering om een van de twaalf betonlichamen of volumes onafhankelijk na te rekenen. De bestaande test opent en exporteert voor deze gevallen een generiek ontwerp.
+De ringgoot, de twee inpandige contouren en rechte kopkantprofielen zijn nu geometrisch in de editor, doorsnede, tekeningen en IFC verwerkt. De ringgoot kan ook om een inpandige contour lopen. Er wordt één gesloten betonlichaam geëxporteerd; de berekende uitsparing en het IFC-volume worden ook onafhankelijk met IfcOpenShell getoetst. De goot krijgt rechte hoekovergangen. VEBO's vijf afzonderlijke randdetailtypen en hun hoekovergangen zijn nog niet als gekoppelde families opgenomen. Het profiel is daarom een ontwerpvergelijking en geen claim van een VEBO-conforme productietekening.
+
+In de praktijktoets zitten twaalf VEBO-projectpagina's (P0562–P0573). Die pagina's geven onvoldoende individuele maatvoering om een van de twaalf betonlichamen of volumes onafhankelijk na te rekenen. De bestaande test opent en exporteert voor deze gevallen een generiek ontwerp. De nieuwe toetsgevallen controleren exact de rechthoekige ringgoot en beide inspringingen, zonder bronvolume van VEBO te veronderstellen.
+
+De praktijktoets is na de uitbreiding opnieuw uitgevoerd. Alle 838 dossiers hebben exact dezelfde uitkomst per geval als de opgeslagen 0.8.0-meting: 837 geslaagde IFC-exports, één geweigerde plaat van 18 m, 56 van 254 bronvolumes binnen 0,51 liter en 78 van 254 binnen 1%. De nieuwe VEBO-testgevallen zijn aanvullende, analytisch nagemeten geometrievoorbeelden.
 
 ## Openbare BIM-bestanden en meetbasis
 

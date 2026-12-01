@@ -18,10 +18,11 @@
     }
     if (state.supplier === 'vebo') {
       return {
-        url, caption:'Referentie voor het standaardbalkon van Vebo. De fabrikant beschrijft een vlak loopvlak met ringgoot.',
+        url, caption:'Vergelijking met het VEBO-balkonconcept. Maten en details vragen bevestiging op de projecttekening.',
         checks:[
           {warning:state.slope > 0, text:state.slope > 0 ? 'Het getekende afschot wijkt af van het vlakke loopvlak.' : 'Vlak loopvlak ingesteld.'},
-          {warning:true, text:'Ringgoot, randsegmenten en aansluitdetails uitwerken met de Revit-tool van Vebo.'}
+          {warning:!state.ringGutter,text:state.ringGutter ? 'Vierzijdige ringgoot geometrisch ingetekend; stem maat en HWA af met VEBO.' : 'VEBO beschrijft een ringgoot rond het loopvlak.'},
+          {warning:true, text:'Kozijnsponningen, opstanden per zijde en hoekovergangen op projecttekening afstemmen.'}
         ]
       };
     }

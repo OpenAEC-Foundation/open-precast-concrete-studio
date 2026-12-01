@@ -11,8 +11,9 @@ test('both reference profiles, exact and exceeded boundaries and gallery scope',
   assert.deepEqual(check(state).checks.map(v => v.warning), [false,false,false]);
   assert.deepEqual(check({...state,length:10001,depth:3001,thickness:500}).checks.map(v => v.warning), [true,true,true]);
   assert.equal(check({...state,'element-type':'gallery'}).checks.length, 0);
-  assert.deepEqual(check({...state,supplier:'vebo',slope:0}).checks.map(v => v.warning), [false,true]);
-  assert.deepEqual(check({...state,supplier:'vebo',slope:1}).checks.map(v => v.warning), [true,true]);
+  assert.deepEqual(check({...state,supplier:'vebo',slope:0}).checks.map(v => v.warning), [false,true,true]);
+  assert.deepEqual(check({...state,supplier:'vebo',slope:1}).checks.map(v => v.warning), [true,true,true]);
+  assert.deepEqual(check({...state,supplier:'vebo',slope:0,ringGutter:true}).checks.map(v => v.warning), [false,false,true]);
 });
 
 test('OMG compares general production dimensions and shows coordination for the drain', () => {
@@ -30,6 +31,16 @@ test('current project format preserves state and identity after revisions', () =
   for (const patch of [{unit:'m'}, {schema:'future'}, {identity:42},{element:{...state,upstand:'false'}},{element:{...state,length:null}}, {element:{...state,mark:' '}}]) {
     assert.throws(() => project.decode(JSON.stringify({...JSON.parse(json),...patch})));
   }
+});
+
+test('ontwerpformaat 0.7 migreert naar 0.8 met dezelfde identiteit en betonvorm', () => {
+  const legacy={...project.defaults};
+  for (const key of ['ringGutter','ringWidth','ringDepth','ringInset']) delete legacy[key];
+  const restored=project.decode(JSON.stringify({schema:'open-precast-concrete-studio/0.7',unit:'mm',
+    identity:id,name:'Bestaand balkon',element:legacy}));
+  assert.equal(restored.identity,id);
+  assert.equal(restored.state.ringGutter,false);
+  assert.equal(project.validate(restored.state).volumeM3,project.validate(project.defaults).volumeM3);
 });
 
 test('a saved 0.2 element keeps its identity and original constant cross-section', () => {
@@ -67,7 +78,7 @@ test('the 0.4.1 Windows example retains its measured waterhol and identity on up
   assert.equal(restored.state.drainPosition,66);
   assert.ok(Math.abs(project.validate(restored.state).volumeM3 - 0.42599196163) < 1e-10);
   const encoded = project.encode(restored.state,restored.identity,restored.name);
-  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.7');
+  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.8');
   assert.deepEqual(project.decode(encoded),restored);
 });
 
@@ -76,7 +87,8 @@ test('0.4 retains its drainage geometry and a 0.5 rebate round-trips without cha
   assert.equal(old.schema,'open-precast-concrete-studio/0.4');
   const {state, identity, name} = project.decode(JSON.stringify(old));
   assert.equal(state.facadeRebate,false);
-  assert.deepEqual({...old.element,facadeRebate:false,rebateWidth:120,rebateDepth:30,openings:[],localProfiles:[],sectionProfile:[],sideBores:[]},state);
+  assert.deepEqual({...old.element,facadeRebate:false,rebateWidth:120,rebateDepth:30,openings:[],localProfiles:[],sectionProfile:[],sideBores:[],
+    ringGutter:false,ringWidth:100,ringDepth:15,ringInset:50},state);
   const revised = {...state,upstand:false,facadeRebate:true,rebateWidth:95,rebateDepth:17};
   assert.deepEqual(project.decode(project.encode(revised,identity,name)),{state:revised,identity,name});
 });

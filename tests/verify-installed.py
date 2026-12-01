@@ -428,6 +428,30 @@ def check_design_controls(page, pid, folder):
     assert math.isclose(volume, .90048, abs_tol=1e-9), volume
     assert math.isclose(element.get_pset(slab, "Qto_SlabBaseQuantities")["NetVolume"], volume, abs_tol=1e-9)
     print(f"Windows template {mark}: reopened design, measured IFC solid and quantity {volume:.6f} m3", flush=True)
+    check_vebo_feature_export(page, pid, folder)
+
+
+def check_vebo_feature_export(page, pid, folder):
+    page.locator("#new-project").click()
+    page.get_by_role("radio", name="Rechte balkonplaat", exact=False).check()
+    page.locator("#create-element").click()
+    page.locator("#slope").fill("0")
+    page.locator("#supplier").select_option("vebo")
+    page.locator("#ringGutter").check()
+    assert page.locator("#volume-value").inner_text() == "0,908 m³"
+    page.locator('[data-view="plan"]').click()
+    assert page.locator('#plan-view [data-plan="ring-gutter"]').count() == 4
+    target=folder / "BP-VEBO-ringgoot.ifc"
+    page.locator("#export-ifc").click()
+    save_dialog(pid,target)
+    page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
+    model=ifcopenshell.open(str(target))
+    slab,=model.by_type("IfcSlab")
+    geometry=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    volume=shape.get_volume(geometry.geometry)
+    assert math.isclose(volume,.9084,abs_tol=1e-9)
+    assert math.isclose(element.get_pset(slab,"Qto_SlabBaseQuantities")["NetVolume"],volume,abs_tol=1e-9)
+    print(f"Installed Windows app: VEBO ring gutter exported as IFC4, {volume:.6f} m3",flush=True)
 
 
 def exercise_older_version(page):

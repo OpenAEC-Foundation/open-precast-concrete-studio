@@ -7,7 +7,7 @@
   const fields = {
     kind:['Vorm', {rect:'Rechthoek',round:'Rond'}],
     x:['Hart X (mm)'], y:['Hart Y (mm)'], width:['Breedte (mm)'], depth:['Diepte Y (mm)'], diameter:['Diameter (mm)'],
-    side:['Rand',{facade:'Gevelzijde',free:'Vrije rand'}],
+    side:['Rand',{facade:'Gevelzijde',free:'Vrije rand',left:'Linker kopkant',right:'Rechter kopkant'}],
     operation:['Bewerking',{add:'Beton toevoegen',remove:'Beton wegnemen'}],
     face:['Vlak',{bottom:'Onderzijde',top:'Bovenzijde'}], inset:['Afstand tot rand (mm)'],
     reverse:['Hoogste profielmaat',{false:'Aan randzijde',true:'Aan plaatzijde'}],
@@ -59,13 +59,24 @@
       row.append(pair);
     }
     if (group === 'openings') openingShape(row);
-    if (group === 'localProfiles') row.querySelector('[data-keys="reverse"]').hidden = item.profile !== 'bevel';
+    if (group === 'localProfiles') profileShape(row);
     return row;
   }
   function openingShape(row) {
     const round = row.querySelector('[data-key="kind"]').value === 'round';
     row.querySelector('[data-keys="width depth"]').hidden = round;
     row.querySelector('[data-keys="diameter"]').hidden = !round;
+  }
+  function profileShape(row) {
+    const head=['left','right'].includes(row.querySelector('[data-key="side"]').value);
+    const bevel=row.querySelector('[data-key="profile"]').value==='bevel';
+    row.querySelector('[data-keys="reverse"]').hidden = !bevel || head;
+    for (const [key,label] of [['startX',head?'Begin Y (mm)':'Begin X (mm)'],
+      ['endX',head?'Einde Y (mm)':'Einde X (mm)']]) {
+      row.querySelector('[data-key="'+key+'"]').parentElement.firstChild.textContent=label;
+    }
+    row.querySelector('[data-key="profile"] option[value="bevel"]').disabled=head;
+    if (head && bevel) row.querySelector('[data-key="profile"]').value='step';
   }
   function read(group, numeric) {
     return Array.from(get(group).children, row => {
@@ -177,8 +188,7 @@
       openingShape(row);
     });
     get('localProfiles').addEventListener('input',event=>{
-      if (event.target.dataset.key==='profile')
-        event.target.closest('[data-detail]').querySelector('[data-keys="reverse"]').hidden = event.target.value!=='bevel';
+      if (['profile','side'].includes(event.target.dataset.key)) profileShape(event.target.closest('[data-detail]'));
     });
   }
   window.PrecastDetailEditor = Object.freeze({kinds,bind,read,write});

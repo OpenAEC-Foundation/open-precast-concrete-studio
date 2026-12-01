@@ -4,7 +4,7 @@
 
   const choices = {
     'element-type': ['balcony', 'gallery'],
-    shape: ['rectangle', 'chamfer', 'trapezoid'],
+    shape: ['rectangle', 'chamfer', 'trapezoid', 'inset-left', 'inset-both'],
     support: ['isokorf', 'console', 'columns', 'steel', 'nokken'],
     finish: ['anti-slip', 'smooth', 'waffle', 'blasted'],
     thicknessMode: ['constant', 'linear', 'reference', 'custom'],
@@ -16,7 +16,7 @@
     'element-type': 'elementtype', shape: 'plaatcontour', support: 'oplegging',
     finish: 'afwerking', drain: 'HWA', railing: 'hekwerk', upstand: 'opstand',
     thicknessMode: 'dikteverloop', edgeProfile: 'randprofiel', edgeSide: 'profielzijde',
-    channelProfile: 'langsgoot', dripGroove: 'waterhol', facadeRebate: 'gevelsponning'
+    channelProfile: 'langsgoot', ringGutter:'ringgoot', dripGroove: 'waterhol', facadeRebate: 'gevelsponning'
   };
 
   function checkRange(value, label, min, max) {
@@ -34,11 +34,12 @@
       edgeSide:'free', edgeWidth:120, edgeDrop:35, facadeRebate:false, rebateWidth:120, rebateDepth:30,
       channelProfile:'none', channelWidth:100, channelDepth:15, channelInset:50,
       dripGroove:false, dripWidth:15, dripDepth:8, dripInset:25, drainPosition:66,
+      ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50,
       openings:[], localProfiles:[], sideBores:[], sectionProfile:[], ...input};
     for (const [key, values] of Object.entries(choices)) {
       if (!values.includes(state[key])) throw new Error('Onbekende waarde voor ' + names[key] + '.');
     }
-    for (const key of ['drain', 'railing', 'upstand', 'dripGroove', 'facadeRebate']) {
+    for (const key of ['drain', 'railing', 'upstand', 'dripGroove', 'facadeRebate', 'ringGutter']) {
       if (typeof state[key] !== 'boolean') throw new Error('Ongeldige keuze voor ' + names[key] + '.');
     }
     checkRange(state.length, 'Lengte (mm)', 400, 12000);
@@ -51,6 +52,19 @@
     checkRange(state.channelWidth, 'Gootbreedte (mm)', 1, 4000);
     checkRange(state.channelDepth, 'Gootdiepte (mm)', 1, 800);
     checkRange(state.channelInset, 'Afstand goot tot vrije rand (mm)', 0, 4000);
+    checkRange(state.ringWidth, 'Ringgootbreedte (mm)', 1, 1000);
+    checkRange(state.ringDepth, 'Ringgootdiepte (mm)', 1, 800);
+    checkRange(state.ringInset, 'Ringgootafstand tot rand (mm)', 0, 1000);
+    if (state.ringGutter) {
+      if (!['rectangle','inset-left','inset-both'].includes(state.shape))
+        throw new Error('De ringgoot vraagt een rechthoekige of inpandige plaatcontour.');
+      if (2*(state.ringInset+state.ringWidth) >= Math.min(state.length,state.depth)-geometryTolerance)
+        throw new Error('Binnen de ringgoot moet een betonvlak overblijven.');
+      if (state.channelProfile !== 'none' || state.facadeRebate || state.upstand)
+        throw new Error('Ringgoot, langsgoot, gevelopstand en gevelsponning mogen niet overlappen.');
+      if (state.thicknessMode === 'reference' || state.thicknessMode === 'custom')
+        throw new Error('De ringgoot is alleen beschikbaar bij een constante of lineaire plaatdikte.');
+    }
     checkRange(state.dripWidth, 'Waterholbreedte (mm)', 1, 4000);
     checkRange(state.dripDepth, 'Waterholdiepte (mm)', 1, 800);
     checkRange(state.dripInset, 'Afstand waterhol tot vrije rand (mm)', 0, 4000);
@@ -73,6 +87,8 @@
     checkRange(state.slope, 'Afschot (%)', 0, 5);
     const cutLimit = state.shape === 'rectangle' ? 1000 : Math.floor(Math.min(1000, state.depth * 0.45, state.length * 0.3));
     checkRange(state.cut, 'Contourmaat (mm)', 0, cutLimit);
+    if (state.shape.startsWith('inset-') && state.cut<=geometryTolerance)
+      throw new Error('Een inpandige contour vraagt een positieve inspringing.');
     checkRange(state.density, 'Volumieke massa (kg/m³)', 1000, 3500);
     checkRange(state.upstandHeight, 'Opstandhoogte (mm)', 20, 500);
     checkRange(state.upstandWidth, 'Opstandbreedte (mm)', 20, 300);
@@ -102,6 +118,13 @@
   }
 
   function outlineOf({shape, length, depth, cut}) {
+    if (shape === 'inset-left' && cut > 0) {
+      return [[cut,0],[length,0],[length,depth],[0,depth],[0,cut],[cut,cut]];
+    }
+    if (shape === 'inset-both' && cut > 0) {
+      return [[cut,0],[length-cut,0],[length-cut,cut],[length,cut],
+        [length,depth],[0,depth],[0,cut],[cut,cut]];
+    }
     if (shape === 'chamfer' && cut > 0) {
       return [[0,0], [length,0], [length,depth], [cut,depth], [0,depth-cut]];
     }
@@ -113,6 +136,8 @@
 
   function limitsAt(state, y) {
     const {shape, length, depth, cut} = state;
+    if (shape === 'inset-left') return [y<cut?cut:0,length];
+    if (shape === 'inset-both') return [y<cut?cut:0,y<cut?length-cut:length];
     if (shape === 'chamfer') return [Math.max(0, y - (depth-cut)), length];
     if (shape === 'trapezoid') {
       const inset = cut * (1 - y/depth);
@@ -391,22 +416,55 @@
       }
       if (!separate(ring,other) && !separate(other,ring)) throw new Error('Sparingen overlappen of raken elkaar.');
     }
-    const profiles=state.localProfiles.map((p,i)=>{
+    const ringProfiles=[];
+    if (state.ringGutter) {
+      const {ringInset:i,ringWidth:w,ringDepth:h,length:l,depth:d}=state;
+      const strip=(x0,x1,y0,y1)=>({side:'facade',face:'top',profile:'step',operation:'remove',
+        startX:x0,endX:x1,width:y1-y0,height:h,inset:y0,reverse:false,generated:'ring'});
+      if (state.shape==='rectangle') {
+        ringProfiles.push(strip(i,l-i,i,i+w),strip(i,l-i,d-i-w,d-i),
+          strip(i,i+w,i+w,d-i-w),strip(l-i-w,l-i,i+w,d-i-w));
+      } else {
+        // Orthogonal inset corners are resolved into disjoint rectangular
+        // cells. Their union is the square-cornered offset of the outline.
+        const offsets=[0,i,i+w,-i,-i-w];
+        const xs=sortedStations([0,l,...outline.flatMap(([x])=>offsets.map(v=>x+v).filter(v=>v>=0&&v<=l))]);
+        const ys=sortedStations([0,d,...outline.flatMap(([,y])=>offsets.map(v=>y+v).filter(v=>v>=0&&v<=d))]);
+        const inside=(x,y)=>edgesOf(outline).filter(([[a,b],[c,e]])=>(b>y)!==(e>y) &&
+          a+(c-a)*(y-b)/(e-b)>x).length%2===1;
+        const distance=(x,y)=>Math.min(...edgesOf(outline).map(([[a,b],[c,e]])=>{
+          const dx=Math.max(Math.min(a,c)-x,0,x-Math.max(a,c));
+          const dy=Math.max(Math.min(b,e)-y,0,y-Math.max(b,e));
+          return Math.max(dx,dy);
+        }));
+        for (let a=1;a<xs.length;a++) for (let b=1;b<ys.length;b++) {
+          const x=(xs[a-1]+xs[a])/2,y=(ys[b-1]+ys[b])/2,offset=distance(x,y);
+          if (inside(x,y) && offset>i && offset<i+w) ringProfiles.push(strip(xs[a-1],xs[a],ys[b-1],ys[b]));
+        }
+      }
+    }
+    const profiles=[...state.localProfiles,...ringProfiles].map((p,i)=>{
       const name='Plaatselijk randprofiel '+(i+1);
-      if (!p || !['facade','free'].includes(p.side) || !['step','bevel'].includes(p.profile) ||
+      if (!p || !['facade','free','left','right'].includes(p.side) || !['step','bevel'].includes(p.profile) ||
         !['add','remove'].includes(p.operation)) throw new Error(name+' heeft een onbekend type.');
-      number(p.startX,name+' begin X (mm)',0,state.length);
-      number(p.endX,name+' einde X (mm)',0,state.length);
-      number(p.width,name+' breedte (mm)',1,state.depth);
+      const head=p.side==='left'||p.side==='right';
+      if (head && p.profile==='bevel') throw new Error(name+' op een kopkant ondersteunt alleen een recht profiel.');
+      number(p.startX,name+(head?' begin Y':' begin X')+' (mm)',0,head?state.depth:state.length);
+      number(p.endX,name+(head?' einde Y':' einde X')+' (mm)',0,head?state.depth:state.length);
+      number(p.width,name+' breedte (mm)',1,head?state.length:state.depth);
       number(p.height,name+' hoogte (mm)',1,1000);
-      if (p.endX-p.startX<=geometryTolerance) throw new Error(name+' moet een positief X-traject hebben.');
+      if (p.endX-p.startX<=geometryTolerance) throw new Error(name+' moet een positief traject hebben.');
       const {face='bottom',inset=0,reverse=false}=p;
       if (!['top','bottom'].includes(face) || typeof reverse!=='boolean') throw new Error(name+' heeft een ongeldig vlak of verloop.');
-      number(inset,name+' afstand tot rand (mm)',0,state.depth-p.width);
-      const y0=p.side==='free'?state.depth-inset-p.width:inset, y1=y0+p.width;
-      const ring=clipRectangle(outline,p.startX,p.endX,y0,y1);
+      number(inset,name+' afstand tot rand (mm)',0,(head?state.length:state.depth)-p.width);
+      const x0=head?(p.side==='left'?inset:state.length-inset-p.width):p.startX;
+      const x1=head?x0+p.width:p.endX;
+      const y0=head?p.startX:(p.side==='free'?state.depth-inset-p.width:inset);
+      const y1=head?p.endX:y0+p.width;
+      const ring=clipRectangle(outline,x0,x1,y0,y1);
       if (planArea(ring)<=geometryTolerance) throw new Error(name+' snijdt de plaat niet.');
-      return {...p,face,inset,reverse,y0,y1,ring};
+      return {...p,side:head?'facade':p.side,sourceSide:p.side,face,inset:head?y0:inset,
+        reverse,y0,y1,startX:x0,endX:x1,width:y1-y0,ring};
     });
     for (const [i,p] of profiles.entries()) for (const q of profiles.slice(i+1)) {
       if (p.face===q.face && Math.min(p.endX,q.endX)-Math.max(p.startX,q.startX)>geometryTolerance &&
@@ -754,7 +812,7 @@
     const near = bands[0].a, far = bands.at(-1).b;
     const {openings,profiles}=planFeatures(state,outline);
     const bores=sideBoreGeometry(state,outline);
-    const detailed=openings.length || profiles.length || bores.length ?
+    const detailed=openings.length || profiles.length || bores.length || state.shape.startsWith('inset-') ?
       detailedSolid(state,outline,bands,openings,profiles,bores) : null;
     const volumeM3 = detailed?.volume ?? integratedVolume(bands,r => r.top-r.bottom);
     const sectionGroupsAt=x=>{
@@ -795,8 +853,13 @@
       }
       return [x,row.y,localTop(x,row)];
     }
+    const ringDrain=state.ringGutter ? [state.ringInset+(state.length-2*state.ringInset)*state.drainPosition/100,
+      state.depth-state.ringInset-state.ringWidth/2] : null;
     const reservations = {
-      drain:state.drain ? reservation(drainRow,state.drainPosition/100,'De HWA-reservering') : null,
+      drain:state.drain ? ringDrain ? (inOpening(...ringDrain) ?
+        (reservationWarnings.push('De HWA-reservering valt in een doorlopende sparing.'),null) :
+        [ringDrain[0],ringDrain[1],-slope*ringDrain[1]/100-state.ringDepth]) :
+        reservation(drainRow,state.drainPosition/100,'De HWA-reservering') : null,
       railing:state.railing ? [0.1,0.5,0.9].map((fraction,i) => reservation(far,fraction,'Hekwerkreservering '+(i+1))).filter(Boolean) : []
     };
     let lowLipWarningMm = null;
@@ -813,14 +876,25 @@
         if (difference>geometryTolerance) lowLipWarningMm=difference;
       }
     }
+    if (reservations.drain && state.ringGutter) {
+      const outerY=depth-state.ringInset;
+      if (state.ringInset<=geometryTolerance) {
+        reservationWarnings.push('De buitenlip van de ringgoot ontbreekt ter plaatse van de HWA.');
+      } else {
+        const difference=reservations.drain[2]+slope*outerY/100;
+        if (difference>geometryTolerance) lowLipWarningMm=difference;
+      }
+    }
     const measured = thicknessMode === 'reference';
+    const ringGutterVolumeM3=profiles.filter(p=>p.generated).reduce((sum,p)=>sum+planArea(p.ring)*p.height/1e9,0);
     return {
       state, outline, upstandOutline:footprint(bands.filter(b => b.raised)),
       rebateOutline:footprint(bands.filter(b => b.recessed)),
       edgeOutline:footprint(bands.filter(b => b.edge)), edgeAtFacade:[near.left,near.right],
       channelOutline:footprint(channelBands), dripOutline:footprint(bands.filter(b => b.inDrip)),
       sectionRing:sectionRings[0]??[], sectionRings, sectionAt, sectionGroupsAt,sectionGroups,
-      openingRings:openings, localProfileRings:profiles.map(p=>p.ring),sideBoreRings:bores.map(b=>b.ring),
+      openingRings:openings, localProfileRings:profiles.filter(p=>!p.generated).map(p=>p.ring),
+      ringGutterRings:profiles.filter(p=>p.generated).map(p=>p.ring),sideBoreRings:bores.map(b=>b.ring),
       endThicknessMm,
       baseThicknessMm:measured ? [109.2,65] : thicknessMode==='custom'?[near.top,far.top]:
         [thickness,thicknessMode === 'linear' ? state.freeThickness : thickness],
@@ -828,7 +902,8 @@
       parts:[{id:'slab', faces:detailed?.faces??meshOf(bands)}], reservations, reservationWarnings, lowLipWarningMm,
       areaM2:planArea(outline)/1e6,
       openingAreaM2, netAreaM2:planArea(outline)/1e6-openingAreaM2,
-      openingVolumeM3:detailed?.voidVolume??0, localProfileVolumeM3:detailed?.grossProfile??0,
+      openingVolumeM3:detailed?.voidVolume??0,
+      ringGutterVolumeM3, localProfileVolumeM3:(detailed?.grossProfile??0)-ringGutterVolumeM3,
       sideBoreVolumeM3:detailed?.boreVolume??0,
       upstandVolumeM3:integratedVolume(bands,r => r.upstand),
       rebateVolumeM3:integratedVolume(bands,r => r.rebateCut),

@@ -158,6 +158,7 @@
     const channel = state.channelProfile ?? 'none';
     const channelNames = {none:'Geen', rect:'Rechthoekige langsgoot', v:'V-goot'};
     properties.push(label('Langsgoot bovenzijde', channelNames[channel]));
+    properties.push(bool('Ringgoot bovenzijde',!!state.ringGutter));
     properties.push(label('Waterhol onderzijde', mode === 'reference' ? 'Volgens Hi-Con-referentiedoorsnede' : (state.dripGroove ? 'V-waterhol' : 'Geen')));
     const cutVolume = (name, value) => property(name, 'IFCVOLUMEMEASURE', real(value));
     if (model.sideBoreRings.length) {
@@ -178,6 +179,11 @@
       properties.push(length('Breedte langsgoot', state.channelWidth), length('Diepte langsgoot', state.channelDepth),
         length('Vrije rand tot buitenste gootlip', state.channelInset),
         cutVolume('Uitsparingsvolume langsgoot', model.channelVolumeM3));
+    }
+    if (state.ringGutter) {
+      properties.push(length('Breedte ringgoot',state.ringWidth),length('Diepte ringgoot',state.ringDepth),
+        length('Afstand ringgoot tot buitenrand',state.ringInset),
+        cutVolume('Uitsparingsvolume ringgoot',model.ringGutterVolumeM3));
     }
     if (state.dripGroove) {
       properties.push(length('Breedte waterhol', state.dripWidth), length('Diepte waterhol', state.dripDepth),
