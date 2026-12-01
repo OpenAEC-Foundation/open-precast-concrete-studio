@@ -329,8 +329,28 @@ def check_local_feature_export(page, pid, folder):
     assert math.isclose(quantities["NetVolume"],expected,abs_tol=1e-9)
     print(f"Windows {target.name}: opening -{opening_deduction:.6f}, edge +{local_addition:.6f}, "
           f"mesh and IFC NetVolume {mesh_volume:.6f} m3",flush=True)
+    page.locator("#add-side-bore").click()
+    bore = page.locator('[data-detail="sideBores"]')
+    for key,value in {"y":900,"z":-80,"length":1200,"diameter":32}.items():
+        bore.locator(f'[data-key="{key}"]').fill(str(value))
+    page.locator("#section-x").fill("400")
+    assert svg.locator('[data-section="void"]').count() == 1
+    page.locator("#section-x").fill("1100")
+    assert svg.locator('[data-section="void"]').count() == 0
+    with_bore = folder / "BP-S01-zijboring.ifc"
+    page.locator("#export-ifc").click()
+    save_dialog(pid,with_bore)
+    page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
+    file = ifcopenshell.open(str(with_bore))
+    bored_slab, = file.by_type("IfcSlab")
+    baked = ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),bored_slab)
+    # Of the 1200 mm bore, 400 mm coincide with the vertical opening at X=800..1200.
+    bored_volume = expected - 3*math.sqrt(3)/2*16**2*800/1e9
+    assert math.isclose(shape.get_volume(baked.geometry),bored_volume,abs_tol=1e-9)
+    assert math.isclose(element.get_pset(bored_slab,"Qto_SlabBaseQuantities")["NetVolume"],bored_volume,abs_tol=1e-9)
+    print(f"Windows side bore: net {bored_volume:.9f} m3 including overlap",flush=True)
     page.locator("#section-x").fill("")
-    for row in [opening,profile]:
+    for row in [bore,opening,profile]:
         row.locator("button[data-remove]").click()
         assert row.count()==0
 
@@ -619,7 +639,7 @@ def main():
             controls.mkdir()
             design_test = exercise(executable, controls, folder / "controls-profile", "controls")
             buttons = set(drawing_test["buttons"]) | set(design_test["buttons"])
-            assert {"add-opening","add-local-profile","remove-openings","remove-localProfiles"} <= buttons
+            assert {"add-opening","add-local-profile","add-side-bore","remove-openings","remove-localProfiles","remove-sideBores"} <= buttons
             clicked = set(drawing_test["clicked"]) | set(design_test["clicked"])
             assert buttons == clicked, f"Buttons missing from the installed app test: {sorted(buttons - clicked)}"
             (controls / "knoppen.json").write_text(json.dumps(

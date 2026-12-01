@@ -6,7 +6,7 @@
     "refused": 1,
     "volumeM3": {
       "compared": 254,
-      "match": 54
+      "match": 56
     },
     "planAreaM2": {
       "compared": 56,
@@ -37,8 +37,12 @@
       "match": 242
     },
     "probeThicknessMm": {
-      "compared": 324,
-      "match": 320
+      "compared": 400,
+      "match": 387
+    },
+    "boreBoundaryMm": {
+      "compared": 12,
+      "match": 12
     }
   },
   "cases": [
@@ -4341,7 +4345,7 @@
         "planAreaM2": {
           "actual": 15.609375,
           "expected": 15.609375,
-          "delta": 0.0,
+          "delta": -0.0,
           "tolerance": 1e-05,
           "match": true
         },
@@ -4912,7 +4916,7 @@
         "planAreaM2": {
           "actual": 14.42284,
           "expected": 14.42284,
-          "delta": 0.0,
+          "delta": -0.0,
           "tolerance": 1e-05,
           "match": true
         },
@@ -6720,10 +6724,10 @@
       "id": "P0049",
       "internalStatus": "pass",
       "internalErrors": [],
-      "meshVolumeM3": 0.425353381,
+      "meshVolumeM3": 0.424859539,
       "planDeltaMm": 0.000203,
       "sectionDeltaMm": 0.000113,
-      "sectionStations": 11,
+      "sectionStations": 19,
       "sourceComparison": {
         "lengthMm": {
           "actual": 2200.0,
@@ -6747,11 +6751,11 @@
           "match": true
         },
         "volumeM3": {
-          "actual": 0.425353381,
+          "actual": 0.424859539,
           "expected": 0.424825731,
-          "delta": 0.00052765,
+          "delta": 3.3808e-05,
           "tolerance": 0.00051,
-          "match": false
+          "match": true
         },
         "planAreaM2": {
           "actual": 4.8559625,
@@ -6894,11 +6898,11 @@
           {
             "xMm": 168.4,
             "yMm": 2010.0,
-            "actual": 69.000002,
+            "actual": 41.28719,
             "expected": 41.2872,
-            "delta": 27.712802,
+            "delta": -1e-05,
             "tolerance": 0.1,
-            "match": false
+            "match": true
           },
           {
             "xMm": 407.13,
@@ -6912,11 +6916,11 @@
           {
             "xMm": 2031.6,
             "yMm": 2010.0,
-            "actual": 69.000002,
+            "actual": 41.28719,
             "expected": 41.2872,
-            "delta": 27.712802,
+            "delta": -1e-05,
             "tolerance": 0.1,
-            "match": false
+            "match": true
           },
           {
             "xMm": 1792.87,
@@ -6924,6 +6928,512 @@
             "actual": 69.000002,
             "expected": 69.0,
             "delta": 2e-06,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 69.2,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 69.2,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 69.2,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 400.123,
+            "yMm": 1997.776,
+            "actual": 69.244482,
+            "expected": 69.2444,
+            "delta": 8.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 400.123,
+            "yMm": 2012.272,
+            "actual": 68.954562,
+            "expected": 68.9546,
+            "delta": -3.8e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 400.123,
+            "yMm": 2024.048,
+            "actual": 68.719042,
+            "expected": 68.719,
+            "delta": 4.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2130.8,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2130.8,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2130.8,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1873.2,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1873.2,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1873.2,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1800.123,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1800.123,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1800.123,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1799.877,
+            "yMm": 1997.776,
+            "actual": 69.244482,
+            "expected": 69.2444,
+            "delta": 8.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1799.877,
+            "yMm": 2012.272,
+            "actual": 68.954562,
+            "expected": 68.9546,
+            "delta": -3.8e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1799.877,
+            "yMm": 2024.048,
+            "actual": 68.719042,
+            "expected": 68.719,
+            "delta": 4.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 60.0,
+            "yMm": 120.0,
+            "actual": 106.799997,
+            "expected": 66.71,
+            "delta": 40.089997,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 60.0,
+            "yMm": 2105.0,
+            "actual": 67.100002,
+            "expected": 27.01,
+            "delta": 40.090002,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 2140.0,
+            "yMm": 120.0,
+            "actual": 106.799997,
+            "expected": 66.71,
+            "delta": 40.089997,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 2140.0,
+            "yMm": 2105.0,
+            "actual": 67.100002,
+            "expected": 27.01,
+            "delta": 40.090002,
+            "tolerance": 0.1,
+            "match": false
+          }
+        ],
+        "boreBoundaryMm": [
+          {
+            "xMm": 69.2,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2018.378,
+                -43.8983
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                2001.622,
+                -70.3017
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 6e-06,
+            "expected": 0,
+            "delta": 6e-06,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2021.0994,
+                -48.612
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.9623,
+                -62.2309
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 4.3967e-05,
+            "expected": 0,
+            "delta": 4.3967e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2019.395,
+                -45.6599
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.605,
+                -61.6119
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 4.769e-05,
+            "expected": 0,
+            "delta": 4.769e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2130.8,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2023.9655,
+                -53.5762
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.0345,
+                -60.6238
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 2.8512e-05,
+            "expected": 0,
+            "delta": 2.8512e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1873.2,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2021.488,
+                -49.2849
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1998.512,
+                -64.9151
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 4.315e-05,
+            "expected": 0,
+            "delta": 4.315e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 1800.123,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2023.9997,
+                -53.6354
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.0003,
+                -60.5646
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 1.0556e-05,
+            "expected": 0,
+            "delta": 1.0556e-05,
             "tolerance": 0.1,
             "match": true
           }
@@ -7558,10 +8068,10 @@
       "id": "P0056",
       "internalStatus": "pass",
       "internalErrors": [],
-      "meshVolumeM3": 0.502806465,
+      "meshVolumeM3": 0.502312623,
       "planDeltaMm": 0.00025,
       "sectionDeltaMm": 0.000113,
-      "sectionStations": 11,
+      "sectionStations": 19,
       "sourceComparison": {
         "lengthMm": {
           "actual": 2600.0,
@@ -7585,11 +8095,11 @@
           "match": true
         },
         "volumeM3": {
-          "actual": 0.502806465,
+          "actual": 0.502312623,
           "expected": 0.502262102,
-          "delta": 0.000544363,
+          "delta": 5.0521e-05,
           "tolerance": 0.00051,
-          "match": false
+          "match": true
         },
         "planAreaM2": {
           "actual": 5.7399625,
@@ -7732,11 +8242,11 @@
           {
             "xMm": 168.4,
             "yMm": 2010.0,
-            "actual": 69.000002,
+            "actual": 41.28719,
             "expected": 41.2872,
-            "delta": 27.712802,
+            "delta": -1e-05,
             "tolerance": 0.1,
-            "match": false
+            "match": true
           },
           {
             "xMm": 407.13,
@@ -7750,11 +8260,11 @@
           {
             "xMm": 2431.6,
             "yMm": 2010.0,
-            "actual": 69.000002,
+            "actual": 41.28719,
             "expected": 41.2872,
-            "delta": 27.712802,
+            "delta": -1e-05,
             "tolerance": 0.1,
-            "match": false
+            "match": true
           },
           {
             "xMm": 2192.87,
@@ -7762,6 +8272,530 @@
             "actual": 69.000002,
             "expected": 69.0,
             "delta": 2e-06,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 69.2,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 69.2,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 69.2,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 400.123,
+            "yMm": 1997.776,
+            "actual": 69.244482,
+            "expected": 69.2444,
+            "delta": 8.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 400.123,
+            "yMm": 2012.272,
+            "actual": 68.954562,
+            "expected": 68.9546,
+            "delta": -3.8e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 400.123,
+            "yMm": 2024.048,
+            "actual": 68.719042,
+            "expected": 68.719,
+            "delta": 4.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2530.8,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2530.8,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2530.8,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2273.2,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2273.2,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2273.2,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2200.123,
+            "yMm": 1997.776,
+            "actual": 56.164034,
+            "expected": 56.164,
+            "delta": 3.4e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2200.123,
+            "yMm": 2012.272,
+            "actual": 41.24175,
+            "expected": 41.2418,
+            "delta": -5e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2200.123,
+            "yMm": 2024.048,
+            "actual": 61.957116,
+            "expected": 61.957,
+            "delta": 0.000116,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2199.877,
+            "yMm": 1997.776,
+            "actual": 69.244482,
+            "expected": 69.2444,
+            "delta": 8.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2199.877,
+            "yMm": 2012.272,
+            "actual": 68.954562,
+            "expected": 68.9546,
+            "delta": -3.8e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2199.877,
+            "yMm": 2024.048,
+            "actual": 68.719042,
+            "expected": 68.719,
+            "delta": 4.2e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 60.0,
+            "yMm": 120.0,
+            "actual": 106.799997,
+            "expected": 66.71,
+            "delta": 40.089997,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 60.0,
+            "yMm": 2105.0,
+            "actual": 67.100002,
+            "expected": 27.01,
+            "delta": 40.090002,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 1250.0,
+            "yMm": 2150.7,
+            "actual": 66.186002,
+            "expected": 26.553,
+            "delta": 39.633002,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 1350.0,
+            "yMm": 2150.7,
+            "actual": 66.186002,
+            "expected": 26.553,
+            "delta": 39.633002,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 2540.0,
+            "yMm": 120.0,
+            "actual": 106.799997,
+            "expected": 66.71,
+            "delta": 40.089997,
+            "tolerance": 0.1,
+            "match": false
+          },
+          {
+            "xMm": 2540.0,
+            "yMm": 2105.0,
+            "actual": 67.100002,
+            "expected": 27.01,
+            "delta": 40.090002,
+            "tolerance": 0.1,
+            "match": false
+          }
+        ],
+        "boreBoundaryMm": [
+          {
+            "xMm": 69.2,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2018.378,
+                -43.8983
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                2001.622,
+                -70.3017
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 6e-06,
+            "expected": 0,
+            "delta": 6e-06,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 326.8,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2021.0994,
+                -48.612
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.9623,
+                -62.2309
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 4.3967e-05,
+            "expected": 0,
+            "delta": 4.3967e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 399.877,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2019.395,
+                -45.6599
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.605,
+                -61.6119
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 4.769e-05,
+            "expected": 0,
+            "delta": 4.769e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2530.8,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2023.9655,
+                -53.5762
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.0345,
+                -60.6238
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 2.8512e-05,
+            "expected": 0,
+            "delta": 2.8512e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2273.2,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2021.488,
+                -49.2849
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1998.512,
+                -64.9151
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 4.315e-05,
+            "expected": 0,
+            "delta": 4.315e-05,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 2200.123,
+            "sourceSectionYZ": [
+              [
+                2018.0,
+                -70.9564
+              ],
+              [
+                2026.0,
+                -57.1
+              ],
+              [
+                2023.9997,
+                -53.6354
+              ],
+              [
+                2018.0,
+                -43.2436
+              ],
+              [
+                2002.0,
+                -43.2436
+              ],
+              [
+                1994.0,
+                -57.1
+              ],
+              [
+                1996.0003,
+                -60.5646
+              ],
+              [
+                2002.0,
+                -70.9564
+              ]
+            ],
+            "actual": 1.0556e-05,
+            "expected": 0,
+            "delta": 1.0556e-05,
             "tolerance": 0.1,
             "match": true
           }
@@ -24639,10 +25673,10 @@
       "id": "P0610",
       "internalStatus": "pass",
       "internalErrors": [],
-      "meshVolumeM3": 7.904505485,
+      "meshVolumeM3": 8.001279463,
       "planDeltaMm": 0.00019,
-      "sectionDeltaMm": 0.000118,
-      "sectionStations": 5,
+      "sectionDeltaMm": 0.000188,
+      "sectionStations": 34,
       "sourceComparison": {
         "lengthMm": {
           "actual": 9170.0,
@@ -24659,22 +25693,78 @@
           "match": true
         },
         "volumeM3": {
-          "actual": 7.904505485,
+          "actual": 8.001279463,
           "expected": 8.045,
-          "delta": -0.140494515,
+          "delta": -0.043720537,
           "tolerance": 0.00051,
           "match": false
-        }
+        },
+        "probeThicknessMm": [
+          {
+            "xMm": 4585.0,
+            "yMm": 250,
+            "actual": 250.0,
+            "expected": 250,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 4585.0,
+            "yMm": 3198,
+            "actual": 220.0,
+            "expected": 220,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 4585.0,
+            "yMm": 3455,
+            "actual": 359.0,
+            "expected": 359,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 4585.0,
+            "yMm": 3615,
+            "actual": 109.0,
+            "expected": 109,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 415,
+            "yMm": 300,
+            "actual": 0.0,
+            "expected": 0,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 425,
+            "yMm": 3250,
+            "actual": 195.0,
+            "expected": 310,
+            "delta": -115.0,
+            "tolerance": 0.1,
+            "match": false
+          }
+        ]
       }
     },
     {
       "id": "P0611",
       "internalStatus": "pass",
       "internalErrors": [],
-      "meshVolumeM3": 7.41740486,
+      "meshVolumeM3": 7.527161838,
       "planDeltaMm": 0.00013,
-      "sectionDeltaMm": 0.000118,
-      "sectionStations": 5,
+      "sectionDeltaMm": 0.000188,
+      "sectionStations": 34,
       "sourceComparison": {
         "lengthMm": {
           "actual": 8605.0,
@@ -24691,22 +25781,78 @@
           "match": true
         },
         "volumeM3": {
-          "actual": 7.41740486,
+          "actual": 7.527161838,
           "expected": 7.593,
-          "delta": -0.17559514,
+          "delta": -0.065838162,
           "tolerance": 0.00051,
           "match": false
-        }
+        },
+        "probeThicknessMm": [
+          {
+            "xMm": 4302.5,
+            "yMm": 250,
+            "actual": 250.0,
+            "expected": 250,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 4302.5,
+            "yMm": 3198,
+            "actual": 220.0,
+            "expected": 220,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 4302.5,
+            "yMm": 3455,
+            "actual": 359.0,
+            "expected": 359,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 4302.5,
+            "yMm": 3615,
+            "actual": 109.0,
+            "expected": 109,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 415,
+            "yMm": 300,
+            "actual": 0.0,
+            "expected": 0,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 425,
+            "yMm": 3250,
+            "actual": 195.0,
+            "expected": 310,
+            "delta": -115.0,
+            "tolerance": 0.1,
+            "match": false
+          }
+        ]
       }
     },
     {
       "id": "P0612",
       "internalStatus": "pass",
       "internalErrors": [],
-      "meshVolumeM3": 6.628560485,
-      "planDeltaMm": 0.000641,
-      "sectionDeltaMm": 0.000118,
-      "sectionStations": 5,
+      "meshVolumeM3": 6.727478556,
+      "planDeltaMm": 0.00064,
+      "sectionDeltaMm": 0.000188,
+      "sectionStations": 29,
       "sourceComparison": {
         "lengthMm": {
           "actual": 7690.0,
@@ -24723,12 +25869,68 @@
           "match": true
         },
         "volumeM3": {
-          "actual": 6.628560485,
+          "actual": 6.727478556,
           "expected": 6.76,
-          "delta": -0.131439515,
+          "delta": -0.032521444,
           "tolerance": 0.00051,
           "match": false
-        }
+        },
+        "probeThicknessMm": [
+          {
+            "xMm": 3845.0,
+            "yMm": 250,
+            "actual": 250.0,
+            "expected": 250,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 3845.0,
+            "yMm": 3198,
+            "actual": 220.0,
+            "expected": 220,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 3845.0,
+            "yMm": 3455,
+            "actual": 359.0,
+            "expected": 359,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 3845.0,
+            "yMm": 3615,
+            "actual": 109.0,
+            "expected": 109,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 7275,
+            "yMm": 300,
+            "actual": 0.0,
+            "expected": 0,
+            "delta": 0.0,
+            "tolerance": 0.1,
+            "match": true
+          },
+          {
+            "xMm": 7265,
+            "yMm": 3250,
+            "actual": 195.0,
+            "expected": 310,
+            "delta": -115.0,
+            "tolerance": 0.1,
+            "match": false
+          }
+        ]
       }
     },
     {

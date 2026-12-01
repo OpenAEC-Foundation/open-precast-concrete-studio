@@ -19,6 +19,14 @@ function auditStations(state) {
     if (profile.startX > 0) xs.add(profile.startX/2);
     if (profile.endX < state.length) xs.add((profile.endX+state.length)/2);
   }
+  for (const bore of state.sideBores || []) {
+    const from = bore.side === 'left' ? 0 : state.length;
+    const direction = bore.side === 'left' ? 1 : -1;
+    for (const offset of [bore.length*.173,bore.length*.817,bore.length-.123,bore.length+.123]) {
+      const x = from+direction*offset;
+      if (x>0 && x<state.length) xs.add(x);
+    }
+  }
   return Array.from(xs).sort((a,b)=>a-b);
 }
 
@@ -31,16 +39,19 @@ async function readView(page, state) {
     await page.waitForFunction(x => Math.abs(Number(document.querySelector('#section-view').dataset.sectionX)-x)<.00001,x);
     const reading = await page.evaluate(() => {
       const svg = document.querySelector('#section-view');
-      const polygons = root => Array.from(root.querySelectorAll('polygon[data-section="whole"]'),
+      const polygons = (root,role) => Array.from(root.querySelectorAll('polygon[data-section="'+role+'"]'),
         polygon => Array.from(polygon.points, p=>[p.x,p.y]));
       return {x:Number(svg.dataset.sectionX), scale:Number(svg.dataset.sectionScale),
         origin:[Number(svg.dataset.sectionOriginX),Number(svg.dataset.sectionOriginY)],
-        rings:polygons(svg), sheet:polygons(document.querySelector('#print-sheet')),
+        rings:polygons(svg,'whole'), sheet:polygons(document.querySelector('#print-sheet'),'whole'),
+        voids:polygons(svg,'void'), sheetVoids:polygons(document.querySelector('#print-sheet'),'void'),
         endDimensions:document.getElementById('end-values').textContent};
     });
     assert.deepEqual(reading.rings,reading.sheet,'Afdrukdoorsnede bij X='+x);
+    assert.deepEqual(reading.voids,reading.sheetVoids,'Binnencontouren op afdruk bij X='+x);
     assert.ok(reading.scale>0 && reading.origin.every(Number.isFinite),'Doorsnede mist maatkalibratie');
     delete reading.sheet;
+    delete reading.sheetVoids;
     stations.push(reading);
   }
   // IFC and its property lists describe the middle section independently of the view.

@@ -1,5 +1,5 @@
 {
-  "schema": "open-precast-concrete-studio/0.6",
+  "schema": "open-precast-concrete-studio/0.7",
   "unit": "mm",
   "identity": "b6e42761-d075-4287-8048-b17740619633",
   "name": "Trekstangbalkon – meting P0049",
@@ -65,6 +65,23 @@
         "operation": "remove"
       }
     ],
+    "sideBores": [
+      {
+        "side": "left",
+        "y": 2010,
+        "z": -57.1,
+        "length": 400,
+        "diameter": 32
+      },
+      {
+        "side": "right",
+        "y": 2010,
+        "z": -57.1,
+        "length": 400,
+        "diameter": 32
+      }
+    ],
+    "sectionProfile": [],
     "element-type": "balcony",
     "mark": "BP-T01",
     "storey": "01",
@@ -79,7 +96,6 @@
     "railing": false,
     "upstand": false,
     "support": "isokorf",
-    "finish": "anti-slip",
-    "sectionProfile": []
+    "finish": "anti-slip"
   }
 }

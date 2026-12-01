@@ -1,0 +1,222 @@
+{
+  "schema": "open-precast-concrete-studio/0.7",
+  "unit": "mm",
+  "identity": "5d0c9519-efeb-4ba7-97e7-c7c61b1a86ee",
+  "name": "De Waterkanten, Lisse · reconstructie Hoco A01",
+  "element": {
+    "density": 2500,
+    "upstandHeight": 100,
+    "upstandWidth": 80,
+    "thicknessMode": "custom",
+    "freeThickness": 220,
+    "edgeProfile": "none",
+    "edgeSide": "free",
+    "edgeWidth": 120,
+    "edgeDrop": 35,
+    "facadeRebate": false,
+    "rebateWidth": 120,
+    "rebateDepth": 30,
+    "channelProfile": "none",
+    "channelWidth": 100,
+    "channelDepth": 15,
+    "channelInset": 50,
+    "dripGroove": false,
+    "dripWidth": 15,
+    "dripDepth": 8,
+    "dripInset": 25,
+    "drainPosition": 66,
+    "openings": [
+      {
+        "kind": "rect",
+        "x": 57.5,
+        "y": 857.5,
+        "width": 115,
+        "depth": 1715
+      },
+      {
+        "kind": "round",
+        "x": 415,
+        "y": 300,
+        "diameter": 80
+      }
+    ],
+    "localProfiles": [
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 477,
+        "endX": 8693,
+        "inset": 250,
+        "width": 2948,
+        "height": 30,
+        "operation": "remove",
+        "profile": "bevel",
+        "reverse": true
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 0,
+        "endX": 115,
+        "inset": 0,
+        "width": 3198,
+        "height": 141,
+        "operation": "remove",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 115,
+        "endX": 300,
+        "inset": 0,
+        "width": 3198,
+        "height": 109,
+        "operation": "add",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 300,
+        "endX": 340,
+        "inset": 0,
+        "width": 3198,
+        "height": 13.25,
+        "operation": "add",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 340,
+        "endX": 445,
+        "inset": 0,
+        "width": 3198,
+        "height": 82.5,
+        "operation": "remove",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 445,
+        "endX": 477,
+        "inset": 0,
+        "width": 3198,
+        "height": 48.75,
+        "operation": "remove",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 9055,
+        "endX": 9170,
+        "inset": 0,
+        "width": 3198,
+        "height": 141,
+        "operation": "remove",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 8870,
+        "endX": 9055,
+        "inset": 0,
+        "width": 3198,
+        "height": 109,
+        "operation": "add",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 8830,
+        "endX": 8870,
+        "inset": 0,
+        "width": 3198,
+        "height": 33.25,
+        "operation": "add",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 8725,
+        "endX": 8830,
+        "inset": 0,
+        "width": 3198,
+        "height": 42.5,
+        "operation": "remove",
+        "profile": "step"
+      },
+      {
+        "side": "facade",
+        "face": "top",
+        "startX": 8693,
+        "endX": 8725,
+        "inset": 0,
+        "width": 3198,
+        "height": 28.75,
+        "operation": "remove",
+        "profile": "step"
+      }
+    ],
+    "sideBores": [],
+    "sectionProfile": [
+      [
+        0,
+        250
+      ],
+      [
+        3198,
+        250
+      ],
+      [
+        3198,
+        220
+      ],
+      [
+        3230,
+        195
+      ],
+      [
+        3335,
+        195
+      ],
+      [
+        3375,
+        359
+      ],
+      [
+        3560,
+        359
+      ],
+      [
+        3560,
+        109
+      ],
+      [
+        3675,
+        109
+      ]
+    ],
+    "element-type": "balcony",
+    "mark": "A01",
+    "storey": "01",
+    "supplier": "generic",
+    "length": 9170,
+    "depth": 3675,
+    "thickness": 250,
+    "shape": "rectangle",
+    "cut": 0,
+    "slope": 0,
+    "drain": false,
+    "railing": false,
+    "upstand": false,
+    "support": "columns",
+    "finish": "waffle"
+  }
+}

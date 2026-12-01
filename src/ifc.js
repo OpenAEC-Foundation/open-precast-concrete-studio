@@ -160,6 +160,16 @@
     properties.push(label('Langsgoot bovenzijde', channelNames[channel]));
     properties.push(label('Waterhol onderzijde', mode === 'reference' ? 'Volgens Hi-Con-referentiedoorsnede' : (state.dripGroove ? 'V-waterhol' : 'Geen')));
     const cutVolume = (name, value) => property(name, 'IFCVOLUMEMEASURE', real(value));
+    if (model.sideBoreRings.length) {
+      properties.push(property('Aantal horizontale zijboringen','IFCINTEGER',model.sideBoreRings.length),
+        cutVolume('Uitsparingsvolume zijboringen',model.sideBoreVolumeM3));
+      model.state.sideBores.forEach((b,index)=>{
+        const prefix='Zijboring '+(index+1)+' ';
+        properties.push(label(prefix+'vorm','Regelmatige zeskant met horizontale boven- en onderzijde'),
+          label(prefix+'kopzijde',b.side==='left'?'Links':'Rechts'),length(prefix+'boordiepte',b.length),
+          length(prefix+'hart Y',b.y),length(prefix+'hart Z',b.z),length(prefix+'maat over punten',b.diameter));
+      });
+    }
     if (state.facadeRebate) {
       properties.push(length('Breedte gevelsponning', state.rebateWidth), length('Diepte gevelsponning', state.rebateDepth),
         cutVolume('Uitsparingsvolume gevelsponning', model.rebateVolumeM3));
@@ -204,12 +214,19 @@
     if (farDepth !== null) properties.push(length('Totale eindhoogte vrije rand',farDepth));
     properties.push(length('Doorsnede A-A X',state.length/2),
       property('Aantal doorsnedecontouren','IFCINTEGER',model.sectionRings.length));
-    model.sectionRings.forEach((ring,index)=>{
+    function sectionProperties(ring,prefix) {
       for (const [axis,name] of ['Y','Z'].entries()) {
         const values=ring.map(point=>'IFCLENGTHMEASURE('+real(point[axis]/1000)+')');
-        const group=model.sectionRings.length>1 ? (index+1)+' ' : '';
-        properties.push(add('IFCPROPERTYLISTVALUE(' + quote('Doorsnede A-A '+group+name) + ',' +
+        properties.push(add('IFCPROPERTYLISTVALUE(' + quote(prefix+name) + ',' +
           quote('Omtrek in elementcoördinaten, gekoppeld op puntvolgorde')+','+list(values)+',$)'));
+      }
+    }
+    model.sectionGroups.forEach(({outer,holes},index)=>{
+      const number=index+1, component=model.sectionGroups.length>1 ? number+' ' : '';
+      sectionProperties(outer,'Doorsnede A-A '+component);
+      if (holes.length) {
+        properties.push(property('Aantal gaten doorsnede '+number,'IFCINTEGER',holes.length));
+        holes.forEach((hole,i)=>sectionProperties(hole,'Doorsnede A-A '+number+' gat '+(i+1)+' '));
       }
     });
     if (state.upstand) {

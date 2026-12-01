@@ -29,6 +29,7 @@ header{border-top:5px solid var(--accent);padding-top:18px}header p{margin:0;col
 <details class="method"><summary>Hoe zijn de resultaten getoetst?</summary>
 <p>De toets opende ieder geval in de editor en las de SVG-tekeningen en de IFC-download uit. IfcOpenShell las de geometrie onafhankelijk terug. De controle vergeleek het schermvolume en de IFC-hoeveelheden met de gesloten mesh, en het bovenaanzicht en de doorsnede A–A met het IFC-lichaam.</p>
 <p>De toets vergeleek gepubliceerde of uit een bron-IFC gemeten waarden met het getekende element. Het verschil is steeds de exportwaarde min de bronwaarde. De tolerantie voor volume is 0,00051 m³, voor snededikte 0,1 mm en voor planoppervlak 0,00001 m². Deze grenzen horen bij dit onderzoek.</p>
+<p>Voor de Hi-Con-zijboringen is ook de volledige binnencontour op zes X-posities per balkon uit de oorspronkelijke IFC gesneden. De gewenste contourafstand is nul. Een streepje bij een van beide versies betekent dat de snede daar geen boring bevatte.</p>
 <p>Projecten met uitsluitend beschrijvingen kunnen de teken- en exportroute beproeven. De editor gebruikt standaardwaarden voor ontbrekende invoer. De technische bronvergelijking gebruikt alleen beschikbare bronmaten. Bij een genoemde afwijking staat in de meettabel welke maat afwijkt.</p></details>
 <section aria-label="Voorbeelden doorzoeken"><div class="filters">
 <label>Zoeken<input id="search" type="search" placeholder="Projectnaam, merk, maat of nummer"></label>
@@ -74,6 +75,7 @@ function metricRows(c){
  for(const [key,[name,unit]] of Object.entries(metrics)){if(c[key])rows.push({key,name,unit,...c[key]})}
  for(const s of c.sectionThicknessMm||[])rows.push({key:'section',name:'Snededikte op '+number(s.stationMm)+' mm',unit:'mm',...s});
  for(const p of c.probeThicknessMm||[])rows.push({key:'probe',name:'Betondikte op X '+number(p.xMm)+', Y '+number(p.yMm)+' mm',unit:'mm',...p});
+ for(const p of c.boreBoundaryMm||[])rows.push({key:'bore',name:'Afstand tot de binnencontour van de zijboring bij X '+number(p.xMm)+' mm',unit:'mm',...p});
  return rows;
 }
 for(const r of data.rows){
@@ -115,9 +117,14 @@ function previousMeasure(cmp,m){
  if(m.key==='volumeM3')return cmp.previousVolume;
  if(m.key==='section')return cmp.sectionReadings?.find(v=>v.stationMm===m.stationMm)?.previous;
  if(m.key==='probe')return cmp.probeReadings?.find(v=>v.xMm===m.xMm&&v.yMm===m.yMm)?.previous;
+ if(m.key==='bore')return cmp.boreReadings?.find(v=>v.xMm===m.xMm)?.previous;
  return cmp.otherMeasurements?.[m.key]?.previous;
 }
 function detailInputs(input,values){
+ if(values.sideBores?.length){
+  input.append(node('h3','Zeskantige zijboringen'));
+  for(const b of values.sideBores)input.append(node('p',(b.side==='left'?'Linker':'Rechter')+' kopzijde · Y '+number(b.y)+' mm, Z '+number(b.z)+' mm · maat over de hoeken '+number(b.diameter)+' mm · boordiepte '+number(b.length)+' mm'));
+ }
  if(values.openings?.length){
   input.append(node('h3','Sparingen'));
   for(const [i,h] of values.openings.entries()){
@@ -144,7 +151,15 @@ function body(r){
  const links=node('p');links.append(link(s.source,s.url));
  if(s.tableUrl&&s.tableUrl!==s.url)links.append(' · ',link('Producttabel',s.tableUrl));
  if(s.indexUrl&&s.indexUrl!==s.url)links.append(' · ',link('Projectenoverzicht',s.indexUrl));
+ const audit=r.detailSources||{};
+ if(audit.domain)links.append(' · ',link('Hoco-knopenblad',audit.domain));
+ if(audit.edgeDetail)links.append(' · ',link('VOCON, gerealiseerd randdetail',audit.edgeDetail));
  src.append(links,node('p',s.evidence));
+ if(audit.omittedTopPockets?.length){
+  const holes=audit.omittedTopPockets,total=holes.reduce((v,h)=>v+h.volumeCm3,0);
+  src.append(node('p','De bron bevat '+holes.length+' verticale blinde gaten vanaf het loopvlak. Hun op de bronvlakken gemeten gezamenlijke inhoud is '+number(Number(total.toFixed(5)))+' cm³. Deze gaten verklaren de resterende volumeoverschatting.' ));
+ }
+ if(audit.analyticalVolumeM3!=null)src.append(node('p','Afzonderlijke integratie van de Hoco-profielen met een wiskundig ronde doorvoer: '+number(audit.analyticalVolumeM3)+' m³.'));
  if(s.bewijsmaat)src.append(node('p',s.bewijsmaat));
  if(s.note||s.notes)src.append(node('p',s.note||s.notes));
  for(const [key,label] of [['meanAnalysisThicknessMm','Gemiddelde rekendikte'],['meanThicknessMm','Gemiddelde plaatdikte'],['spanMm','Overspanning'],['cutoutLength','Sparinglengte'],['cutoutDepth','Sparingdiepte']]){
@@ -174,6 +189,7 @@ function body(r){
   }else detail.append(node('p',changes['no-volume'],'muted'));
   if(cmp.sectionCount)detail.append(node('p','Snedediktes binnen 0,1 mm bij de nulmeting '+cmp.previousSectionMatches+' van '+cmp.sectionCount+', bij de nieuwe meting '+cmp.updatedSectionMatches+' van '+cmp.sectionCount+'.'));
   if(cmp.probeCount)detail.append(node('p','Extra XY-meetpunten binnen 0,1 mm bij de nulmeting '+cmp.previousProbeMatches+' van '+cmp.probeCount+', bij de nieuwe meting '+cmp.updatedProbeMatches+' van '+cmp.probeCount+'.'));
+  if(cmp.boreCount)detail.append(node('p','Binnencontour van de zijboring binnen 0,1 mm van de bron bij de nulmeting '+cmp.previousBoreMatches+' van '+cmp.boreCount+', bij de nieuwe meting '+cmp.updatedBoreMatches+' van '+cmp.boreCount+'.'));
  }
  if(r.measures.length){
   detail.append(node('h3','Gemeten ten opzichte van de bron'));
@@ -247,6 +263,14 @@ def main():
     if index(samples).keys() != results.keys() or report["summary"]["total"] != len(samples):
         raise ValueError("De bronnen en toetsresultaten bevatten verschillende gevallen")
     payload = {"summary":report["summary"], "rows":[dict(sample, result=results[sample["id"]]) for sample in samples]}
+    detail_path=folder/"details.json"
+    if detail_path.is_file():
+        details=index(json.loads(detail_path.read_text(encoding="utf-8-sig")))
+        for sample in payload["rows"]:
+            detail=details.get(sample["id"],{})
+            extra={key:detail[key] for key in ("domain","edgeDetail","omittedTopPockets","analyticalVolumeM3") if key in detail}
+            if extra:
+                sample["detailSources"]=extra
     comparison_path=folder/"vergelijking.json"
     if comparison_path.is_file():
         comparison=json.loads(comparison_path.read_text(encoding="utf-8-sig"))

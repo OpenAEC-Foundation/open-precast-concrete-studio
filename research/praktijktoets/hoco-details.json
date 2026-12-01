@@ -1,0 +1,664 @@
+[
+  {
+    "id": "P0610",
+    "input": {
+      "thicknessMode": "custom",
+      "thickness": 250,
+      "freeThickness": 220,
+      "sectionProfile": [
+        [
+          0,
+          250
+        ],
+        [
+          3198,
+          250
+        ],
+        [
+          3198,
+          220
+        ],
+        [
+          3230,
+          195.0
+        ],
+        [
+          3335,
+          195.0
+        ],
+        [
+          3375,
+          359
+        ],
+        [
+          3560,
+          359
+        ],
+        [
+          3560,
+          109
+        ],
+        [
+          3675,
+          109
+        ]
+      ],
+      "slope": 0,
+      "channelProfile": "none",
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 57.5,
+          "y": 857.5,
+          "width": 115,
+          "depth": 1715
+        },
+        {
+          "kind": "round",
+          "x": 415,
+          "y": 300,
+          "diameter": 80
+        }
+      ],
+      "localProfiles": [
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 477,
+          "endX": 8693,
+          "inset": 250,
+          "width": 2948,
+          "height": 30,
+          "operation": "remove",
+          "profile": "bevel",
+          "reverse": true
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 0,
+          "endX": 115,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 115,
+          "endX": 300,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 300,
+          "endX": 340,
+          "inset": 0,
+          "width": 3198,
+          "height": 13.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 340,
+          "endX": 445,
+          "inset": 0,
+          "width": 3198,
+          "height": 82.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 445,
+          "endX": 477,
+          "inset": 0,
+          "width": 3198,
+          "height": 48.75,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 9055,
+          "endX": 9170,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8870,
+          "endX": 9055,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8830,
+          "endX": 8870,
+          "inset": 0,
+          "width": 3198,
+          "height": 33.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8725,
+          "endX": 8830,
+          "inset": 0,
+          "width": 3198,
+          "height": 42.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8693,
+          "endX": 8725,
+          "inset": 0,
+          "width": 3198,
+          "height": 28.75,
+          "operation": "remove",
+          "profile": "step"
+        }
+      ],
+      "drain": false,
+      "finish": "waffle",
+      "density": 2500
+    },
+    "probeSections": [
+      {
+        "x": 4585.0,
+        "y": 250,
+        "thickness": 250
+      },
+      {
+        "x": 4585.0,
+        "y": 3198,
+        "thickness": 220
+      },
+      {
+        "x": 4585.0,
+        "y": 3455,
+        "thickness": 359
+      },
+      {
+        "x": 4585.0,
+        "y": 3615,
+        "thickness": 109
+      },
+      {
+        "x": 415,
+        "y": 300,
+        "thickness": 0
+      },
+      {
+        "x": 425,
+        "y": 3250,
+        "thickness": 310
+      }
+    ],
+    "method": "Hoco A01, vormblad 51 en knopenblad 54. Rechte doorsnede met 250–220 mm loopvlak, voorrand met goot, schouder en buitensponning; VOCON gerealiseerd randdetail blad 16.",
+    "notes": "HWA Ø80 volgens vormblad. De rechte voor- en zijgoten gebruiken de gemiddelde bodemdikte van het afschot langs de goot. De buitenlip van 109 mm is afgeleid uit de 359 mm omhullende maat en het hoogteverschil onder twee metselwerkbladen. Zijwanden in de breedte en de schuine goothoeken zijn vereenvoudigd. Zie hoco.md.",
+    "drawing": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=51",
+    "domain": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=54",
+    "edgeDetail": "https://open.lisse.nl/wp/files/2026/04/028.-FW-539-.-BL-VDV-520576-v3-Notitie_beschouwing_constructieve_veiligheid_balkonconstructie_Lisse-geanonimiseerd.pdf#page=16",
+    "analyticalVolumeM3": 8.001279109
+  },
+  {
+    "id": "P0611",
+    "input": {
+      "thicknessMode": "custom",
+      "thickness": 250,
+      "freeThickness": 220,
+      "sectionProfile": [
+        [
+          0,
+          250
+        ],
+        [
+          3198,
+          250
+        ],
+        [
+          3198,
+          220
+        ],
+        [
+          3230,
+          195.0
+        ],
+        [
+          3335,
+          195.0
+        ],
+        [
+          3375,
+          359
+        ],
+        [
+          3560,
+          359
+        ],
+        [
+          3560,
+          109
+        ],
+        [
+          3675,
+          109
+        ]
+      ],
+      "slope": 0,
+      "channelProfile": "none",
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 57.5,
+          "y": 107.5,
+          "width": 115,
+          "depth": 215
+        },
+        {
+          "kind": "round",
+          "x": 415,
+          "y": 300,
+          "diameter": 80
+        }
+      ],
+      "localProfiles": [
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 477,
+          "endX": 8128,
+          "inset": 250,
+          "width": 2948,
+          "height": 30,
+          "operation": "remove",
+          "profile": "bevel",
+          "reverse": true
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 0,
+          "endX": 115,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 115,
+          "endX": 300,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 300,
+          "endX": 340,
+          "inset": 0,
+          "width": 3198,
+          "height": 13.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 340,
+          "endX": 445,
+          "inset": 0,
+          "width": 3198,
+          "height": 82.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 445,
+          "endX": 477,
+          "inset": 0,
+          "width": 3198,
+          "height": 48.75,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8490,
+          "endX": 8605,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8305,
+          "endX": 8490,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8265,
+          "endX": 8305,
+          "inset": 0,
+          "width": 3198,
+          "height": 33.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8160,
+          "endX": 8265,
+          "inset": 0,
+          "width": 3198,
+          "height": 42.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8128,
+          "endX": 8160,
+          "inset": 0,
+          "width": 3198,
+          "height": 28.75,
+          "operation": "remove",
+          "profile": "step"
+        }
+      ],
+      "drain": false,
+      "finish": "waffle",
+      "density": 2500
+    },
+    "probeSections": [
+      {
+        "x": 4302.5,
+        "y": 250,
+        "thickness": 250
+      },
+      {
+        "x": 4302.5,
+        "y": 3198,
+        "thickness": 220
+      },
+      {
+        "x": 4302.5,
+        "y": 3455,
+        "thickness": 359
+      },
+      {
+        "x": 4302.5,
+        "y": 3615,
+        "thickness": 109
+      },
+      {
+        "x": 415,
+        "y": 300,
+        "thickness": 0
+      },
+      {
+        "x": 425,
+        "y": 3250,
+        "thickness": 310
+      }
+    ],
+    "method": "Hoco A04, vormblad 74 en knopenblad 77. Rechte doorsnede met 250–220 mm loopvlak, voorrand met goot, schouder en buitensponning; VOCON gerealiseerd randdetail blad 16.",
+    "notes": "HWA Ø80 volgens vormblad. De rechte voor- en zijgoten gebruiken de gemiddelde bodemdikte van het afschot langs de goot. De buitenlip van 109 mm is afgeleid uit de 359 mm omhullende maat en het hoogteverschil onder twee metselwerkbladen. Zijwanden in de breedte en de schuine goothoeken zijn vereenvoudigd. Zie hoco.md.",
+    "drawing": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=74",
+    "domain": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=77",
+    "edgeDetail": "https://open.lisse.nl/wp/files/2026/04/028.-FW-539-.-BL-VDV-520576-v3-Notitie_beschouwing_constructieve_veiligheid_balkonconstructie_Lisse-geanonimiseerd.pdf#page=16",
+    "analyticalVolumeM3": 7.527161484
+  },
+  {
+    "id": "P0612",
+    "input": {
+      "thicknessMode": "custom",
+      "thickness": 250,
+      "freeThickness": 220,
+      "sectionProfile": [
+        [
+          0,
+          250
+        ],
+        [
+          3198,
+          250
+        ],
+        [
+          3198,
+          220
+        ],
+        [
+          3230,
+          195.0
+        ],
+        [
+          3335,
+          195.0
+        ],
+        [
+          3375,
+          359
+        ],
+        [
+          3560,
+          359
+        ],
+        [
+          3560,
+          109
+        ],
+        [
+          3675,
+          109
+        ]
+      ],
+      "slope": 0,
+      "channelProfile": "none",
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 7632.5,
+          "y": 857.5,
+          "width": 115,
+          "depth": 1715
+        },
+        {
+          "kind": "round",
+          "x": 7275,
+          "y": 300,
+          "diameter": 80
+        }
+      ],
+      "localProfiles": [
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 363,
+          "endX": 7213,
+          "inset": 250,
+          "width": 2948,
+          "height": 30,
+          "operation": "remove",
+          "profile": "bevel",
+          "reverse": true
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 0,
+          "endX": 115,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 115,
+          "endX": 300,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 300,
+          "endX": 363,
+          "inset": 0,
+          "width": 3198,
+          "height": 47.0,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7575,
+          "endX": 7690,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7390,
+          "endX": 7575,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7350,
+          "endX": 7390,
+          "inset": 0,
+          "width": 3198,
+          "height": 13.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7245,
+          "endX": 7350,
+          "inset": 0,
+          "width": 3198,
+          "height": 82.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7213,
+          "endX": 7245,
+          "inset": 0,
+          "width": 3198,
+          "height": 48.75,
+          "operation": "remove",
+          "profile": "step"
+        }
+      ],
+      "drain": false,
+      "finish": "waffle",
+      "density": 2500
+    },
+    "probeSections": [
+      {
+        "x": 3845.0,
+        "y": 250,
+        "thickness": 250
+      },
+      {
+        "x": 3845.0,
+        "y": 3198,
+        "thickness": 220
+      },
+      {
+        "x": 3845.0,
+        "y": 3455,
+        "thickness": 359
+      },
+      {
+        "x": 3845.0,
+        "y": 3615,
+        "thickness": 109
+      },
+      {
+        "x": 7275,
+        "y": 300,
+        "thickness": 0
+      },
+      {
+        "x": 7265,
+        "y": 3250,
+        "thickness": 310
+      }
+    ],
+    "method": "Hoco A06, vormblad 95 en knopenblad 98. Rechte doorsnede met 250–220 mm loopvlak, voorrand met goot, schouder en buitensponning; VOCON gerealiseerd randdetail blad 16.",
+    "notes": "HWA Ø80 volgens vormblad. De rechte voor- en zijgoten gebruiken de gemiddelde bodemdikte van het afschot langs de goot. De buitenlip van 109 mm is afgeleid uit de 359 mm omhullende maat en het hoogteverschil onder twee metselwerkbladen. Zijwanden in de breedte en de schuine goothoeken zijn vereenvoudigd. Zie hoco.md.",
+    "drawing": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=95",
+    "domain": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=98",
+    "edgeDetail": "https://open.lisse.nl/wp/files/2026/04/028.-FW-539-.-BL-VDV-520576-v3-Notitie_beschouwing_constructieve_veiligheid_balkonconstructie_Lisse-geanonimiseerd.pdf#page=16",
+    "analyticalVolumeM3": 6.727478202
+  }
+]

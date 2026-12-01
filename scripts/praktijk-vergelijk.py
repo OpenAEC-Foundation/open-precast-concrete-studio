@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 VOLUME_NOISE = Decimal("1e-8")  # m³, op de verandering in absolute fout
-STATIONS = {"sectionThicknessMm": ("stationMm",), "probeThicknessMm": ("xMm", "yMm")}
+STATIONS = {"sectionThicknessMm": ("stationMm",), "probeThicknessMm": ("xMm", "yMm"), "boreBoundaryMm": ("xMm",)}
 
 
 def load_report(path):
@@ -72,6 +72,11 @@ def compare_stations(old, new, kind, stats, context):
     rows = []
     for station in sorted(left):
         item = paired_measurement(left[station], right[station], f"{context} {station}")
+        if kind=="boreBoundaryMm":
+            contour=left[station]["sourceSectionYZ"]
+            if contour != right[station]["sourceSectionYZ"]:
+                raise ValueError(f"{context} {station}: de getoetste Y,Z-broncontour verschilt")
+            item["sourceSectionYZ"]=contour
         item.update(zip(coords, station))
         # A station improves when it starts passing its original tolerance.
         stats[change(int(not item["previousMatch"]), int(not item["updatedMatch"]))] += 1
@@ -86,14 +91,14 @@ def compare_stations(old, new, kind, stats, context):
     return rows, previous, updated
 
 
-def compare(previous, updated):
+def compare(previous, updated, versions):
     if previous.keys() != updated.keys():
         raise ValueError("De twee metingen hebben verschillende voorbeeldnummers")
     volumes = {"compared": 0, "improved": 0, "worse": 0, "unchanged": 0, "no-volume": 0}
     amounts = {side: {"totalAbsoluteErrorLitres": Decimal(0), "exactMatches": 0,
                       "matchesWithinSourceTolerance": 0, "withinOnePercent": 0}
                for side in ("previous", "updated")}
-    sections, probes = station_summary(), station_summary()
+    sections, probes, bores = station_summary(), station_summary(), station_summary()
     cases = []
     for identifier in sorted(previous):
         old, new = previous[identifier], updated[identifier]
@@ -127,7 +132,10 @@ def compare(previous, updated):
                           change=change(*errors, noise=VOLUME_NOISE))
             volumes["compared"] += 1
         volumes[record["change"]] += 1
-        for kind, prefix, stats in [("sectionThicknessMm", "Section", sections), ("probeThicknessMm", "Probe", probes)]:
+        for kind, prefix, stats in [("sectionThicknessMm", "Section", sections), ("probeThicknessMm", "Probe", probes),
+                                    ("boreBoundaryMm", "Bore", bores)]:
+            if kind=="boreBoundaryMm" and kind not in left:
+                continue
             rows, before, after = compare_stations(left.get(kind, []), right.get(kind, []), kind, stats, f"{identifier} {kind}")
             record[prefix.lower()+"Count"] = len(rows)
             record["previous"+prefix+"Matches"] = before
@@ -140,19 +148,21 @@ def compare(previous, updated):
     for values in amounts.values():
         values["totalAbsoluteErrorLitres"] = float(values["totalAbsoluteErrorLitres"])
     volumes.update(amounts, errorChangeNoiseM3=float(VOLUME_NOISE))
-    return {"versions": ["0.6.0", "0.7.0"], "summary": {"total": len(cases), "volume": volumes,
-            "sections": sections, "probes": probes}, "cases": cases}
+    return {"versions": versions, "summary": {"total": len(cases), "volume": volumes,
+            "sections": sections, "probes": probes, "boreSections":bores}, "cases": cases}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("old", "new", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--versions",nargs=2,required=True,metavar=("OLD","NEW"),
+                        help="version identifiers corresponding to the two actual editor runs")
     args = parser.parse_args()
     if args.output.resolve() in (args.old.resolve(), args.new.resolve()):
         parser.error("Het vergelijkingsbestand moet een ander pad hebben dan de twee meetrapporten")
     try:
-        result = compare(load_report(args.old), load_report(args.new))
+        result = compare(load_report(args.old), load_report(args.new), args.versions)
     except (ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)+"\n", encoding="utf-8")

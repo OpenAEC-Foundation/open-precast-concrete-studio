@@ -3343,6 +3343,22 @@
           "profile": "bevel",
           "operation": "remove"
         }
+      ],
+      "sideBores": [
+        {
+          "side": "left",
+          "y": 2010.0,
+          "z": -57.1,
+          "length": 400.0,
+          "diameter": 32.0
+        },
+        {
+          "side": "right",
+          "y": 2010.0,
+          "z": -57.1,
+          "length": 400.0,
+          "diameter": 32.0
+        }
       ]
     },
     "probeSections": [
@@ -3405,50 +3421,406 @@
         "x": 1792.87,
         "y": 2010.0,
         "thickness": 69.0
+      },
+      {
+        "x": 69.2,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 69.2,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 69.2,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 326.8,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 326.8,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 326.8,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 399.877,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 399.877,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 399.877,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 400.123,
+        "y": 1997.776,
+        "thickness": 69.2444
+      },
+      {
+        "x": 400.123,
+        "y": 2012.272,
+        "thickness": 68.9546
+      },
+      {
+        "x": 400.123,
+        "y": 2024.048,
+        "thickness": 68.719
+      },
+      {
+        "x": 2130.8,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 2130.8,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 2130.8,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 1873.2,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 1873.2,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 1873.2,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 1800.123,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 1800.123,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 1800.123,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 1799.877,
+        "y": 1997.776,
+        "thickness": 69.2444
+      },
+      {
+        "x": 1799.877,
+        "y": 2012.272,
+        "thickness": 68.9546
+      },
+      {
+        "x": 1799.877,
+        "y": 2024.048,
+        "thickness": 68.719
+      },
+      {
+        "x": 60.0,
+        "y": 120.0,
+        "thickness": 66.71
+      },
+      {
+        "x": 60.0,
+        "y": 2105.0,
+        "thickness": 27.01
+      },
+      {
+        "x": 2140.0,
+        "y": 120.0,
+        "thickness": 66.71
+      },
+      {
+        "x": 2140.0,
+        "y": 2105.0,
+        "thickness": 27.01
       }
     ],
-    "method": "Vrije projectie én schuine snijwand van beide doorvoeren uit het grootste primaire betonlichaam van het trekstangmodel.",
-    "omittedSideBores": {
-      "sectionYZ": [
-        [
-          2002.0,
-          38.2436
-        ],
-        [
-          1994.0,
-          52.1
-        ],
-        [
-          2002.0,
-          65.9564
-        ],
-        [
-          2018.0,
-          65.9564
-        ],
-        [
-          2026.0,
-          52.1
-        ],
-        [
-          2018.0,
-          38.2436
+    "method": "Doorvoeren, schuine snijwanden en zeskantige boringen uit het primaire betonlichaam van het trekstangmodel. Boordiameter over de hoekpunten en insteeklengte komen uit de randcontouren en beide eindvlakken.",
+    "sourceBoreSections": [
+      {
+        "x": 69.2,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2018.378,
+            -43.8983
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            2001.622,
+            -70.3017
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
         ]
-      ],
-      "xIntervals": [
-        [
-          0,
-          400.0
-        ],
-        [
-          1800.0,
-          2200
+      },
+      {
+        "x": 326.8,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2021.0994,
+            -48.612
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.9623,
+            -62.2309
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
         ]
-      ],
-      "sectionAreaMm2": 665.1072,
-      "netVolumeM3": 0.000493842
-    },
-    "notes": "De lokale afschuining sluit aan op de rechthoekige doorgang. Twee horizontale zeskantige boringen lopen elk 400 mm vanaf een koprand naar binnen. Na aftrek van de overlap met de doorvoeren verklaren ze circa 0,494 liter ontbrekende uitsparing. Deze boringen en de kleinere blinde gaten zijn buiten de modelinvoer gelaten.",
+      },
+      {
+        "x": 399.877,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2019.395,
+            -45.6599
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.605,
+            -61.6119
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      },
+      {
+        "x": 2130.8,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2023.9655,
+            -53.5762
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.0345,
+            -60.6238
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      },
+      {
+        "x": 1873.2,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2021.488,
+            -49.2849
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1998.512,
+            -64.9151
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      },
+      {
+        "x": 1800.123,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2023.9997,
+            -53.6354
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.0003,
+            -60.5646
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      }
+    ],
+    "boreVolumeM3": 0.000493842,
+    "sourceWalkDatumMm": 109.2,
+    "omittedTopPockets": [
+      {
+        "x": 60.0,
+        "y": 120.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      },
+      {
+        "x": 60.0,
+        "y": 2105.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      },
+      {
+        "x": 2140.0,
+        "y": 120.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      },
+      {
+        "x": 2140.0,
+        "y": 2105.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      }
+    ],
+    "notes": "Aan weerszijden snijdt de zijboring door de verticale sparing. De overlappende uitsparing telt één keer. De bron bevat ook 4 afzonderlijke blinde gaten in het loopvlak; hun bronvolume en afwijkende dikten staan in de meting.",
     "sourceHash": "94aa794b853e0d76a6aad643e753584609c5bfdde3928b97e7847b67276692f6",
     "orientation": "Hi-Con gevel als y=0"
   },
@@ -3493,6 +3865,22 @@
           "height": 70.1,
           "profile": "bevel",
           "operation": "remove"
+        }
+      ],
+      "sideBores": [
+        {
+          "side": "left",
+          "y": 2010.0,
+          "z": -57.1,
+          "length": 400.0,
+          "diameter": 32.0
+        },
+        {
+          "side": "right",
+          "y": 2010.0,
+          "z": -57.1,
+          "length": 400.0,
+          "diameter": 32.0
         }
       ]
     },
@@ -3556,50 +3944,430 @@
         "x": 2192.87,
         "y": 2010.0,
         "thickness": 69.0
+      },
+      {
+        "x": 69.2,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 69.2,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 69.2,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 326.8,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 326.8,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 326.8,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 399.877,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 399.877,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 399.877,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 400.123,
+        "y": 1997.776,
+        "thickness": 69.2444
+      },
+      {
+        "x": 400.123,
+        "y": 2012.272,
+        "thickness": 68.9546
+      },
+      {
+        "x": 400.123,
+        "y": 2024.048,
+        "thickness": 68.719
+      },
+      {
+        "x": 2530.8,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 2530.8,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 2530.8,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 2273.2,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 2273.2,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 2273.2,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 2200.123,
+        "y": 1997.776,
+        "thickness": 56.164
+      },
+      {
+        "x": 2200.123,
+        "y": 2012.272,
+        "thickness": 41.2418
+      },
+      {
+        "x": 2200.123,
+        "y": 2024.048,
+        "thickness": 61.957
+      },
+      {
+        "x": 2199.877,
+        "y": 1997.776,
+        "thickness": 69.2444
+      },
+      {
+        "x": 2199.877,
+        "y": 2012.272,
+        "thickness": 68.9546
+      },
+      {
+        "x": 2199.877,
+        "y": 2024.048,
+        "thickness": 68.719
+      },
+      {
+        "x": 60.0,
+        "y": 120.0,
+        "thickness": 66.71
+      },
+      {
+        "x": 60.0,
+        "y": 2105.0,
+        "thickness": 27.01
+      },
+      {
+        "x": 1250.0,
+        "y": 2150.7,
+        "thickness": 26.553
+      },
+      {
+        "x": 1350.0,
+        "y": 2150.7,
+        "thickness": 26.553
+      },
+      {
+        "x": 2540.0,
+        "y": 120.0,
+        "thickness": 66.71
+      },
+      {
+        "x": 2540.0,
+        "y": 2105.0,
+        "thickness": 27.01
       }
     ],
-    "method": "Vrije projectie én schuine snijwand van beide doorvoeren uit het grootste primaire betonlichaam van het trekstangmodel.",
-    "omittedSideBores": {
-      "sectionYZ": [
-        [
-          2002.0,
-          38.2436
-        ],
-        [
-          1994.0,
-          52.1
-        ],
-        [
-          2002.0,
-          65.9564
-        ],
-        [
-          2018.0,
-          65.9564
-        ],
-        [
-          2026.0,
-          52.1
-        ],
-        [
-          2018.0,
-          38.2436
+    "method": "Doorvoeren, schuine snijwanden en zeskantige boringen uit het primaire betonlichaam van het trekstangmodel. Boordiameter over de hoekpunten en insteeklengte komen uit de randcontouren en beide eindvlakken.",
+    "sourceBoreSections": [
+      {
+        "x": 69.2,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2018.378,
+            -43.8983
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            2001.622,
+            -70.3017
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
         ]
-      ],
-      "xIntervals": [
-        [
-          0,
-          400.0
-        ],
-        [
-          2200.0,
-          2600
+      },
+      {
+        "x": 326.8,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2021.0994,
+            -48.612
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.9623,
+            -62.2309
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
         ]
-      ],
-      "sectionAreaMm2": 665.1072,
-      "netVolumeM3": 0.000493842
-    },
-    "notes": "De lokale afschuining sluit aan op de rechthoekige doorgang. Twee horizontale zeskantige boringen lopen elk 400 mm vanaf een koprand naar binnen. Na aftrek van de overlap met de doorvoeren verklaren ze circa 0,494 liter ontbrekende uitsparing. Deze boringen en de kleinere blinde gaten zijn buiten de modelinvoer gelaten.",
+      },
+      {
+        "x": 399.877,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2019.395,
+            -45.6599
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.605,
+            -61.6119
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      },
+      {
+        "x": 2530.8,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2023.9655,
+            -53.5762
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.0345,
+            -60.6238
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      },
+      {
+        "x": 2273.2,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2021.488,
+            -49.2849
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1998.512,
+            -64.9151
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      },
+      {
+        "x": 2200.123,
+        "sectionYZ": [
+          [
+            2018.0,
+            -70.9564
+          ],
+          [
+            2026.0,
+            -57.1
+          ],
+          [
+            2023.9997,
+            -53.6354
+          ],
+          [
+            2018.0,
+            -43.2436
+          ],
+          [
+            2002.0,
+            -43.2436
+          ],
+          [
+            1994.0,
+            -57.1
+          ],
+          [
+            1996.0003,
+            -60.5646
+          ],
+          [
+            2002.0,
+            -70.9564
+          ]
+        ]
+      }
+    ],
+    "boreVolumeM3": 0.000493842,
+    "sourceWalkDatumMm": 109.2,
+    "omittedTopPockets": [
+      {
+        "x": 60.0,
+        "y": 120.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      },
+      {
+        "x": 60.0,
+        "y": 2105.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      },
+      {
+        "x": 1250.0,
+        "y": 2150.7,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 39.633,
+        "volumeCm3": 8.356282
+      },
+      {
+        "x": 1350.0,
+        "y": 2150.7,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 39.633,
+        "volumeCm3": 8.356282
+      },
+      {
+        "x": 2540.0,
+        "y": 120.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      },
+      {
+        "x": 2540.0,
+        "y": 2105.0,
+        "floorWidthMm": 18.0,
+        "centreDepthMm": 40.09,
+        "volumeCm3": 8.452636
+      }
+    ],
+    "notes": "Aan weerszijden snijdt de zijboring door de verticale sparing. De overlappende uitsparing telt één keer. De bron bevat ook 6 afzonderlijke blinde gaten in het loopvlak; hun bronvolume en afwijkende dikten staan in de meting.",
     "sourceHash": "650092a9ba9ec6dd96cc722ebb522050e057879ee8741981c3789fa4887252ed",
     "orientation": "Hi-Con gevel als y=0"
   },
@@ -3844,46 +4612,663 @@
   {
     "id": "P0610",
     "input": {
+      "thicknessMode": "custom",
+      "thickness": 250,
+      "freeThickness": 220,
+      "sectionProfile": [
+        [
+          0,
+          250
+        ],
+        [
+          3198,
+          250
+        ],
+        [
+          3198,
+          220
+        ],
+        [
+          3230,
+          195.0
+        ],
+        [
+          3335,
+          195.0
+        ],
+        [
+          3375,
+          359
+        ],
+        [
+          3560,
+          359
+        ],
+        [
+          3560,
+          109
+        ],
+        [
+          3675,
+          109
+        ]
+      ],
+      "slope": 0,
+      "channelProfile": "none",
       "openings": [
+        {
+          "kind": "rect",
+          "x": 57.5,
+          "y": 857.5,
+          "width": 115,
+          "depth": 1715
+        },
         {
           "kind": "round",
           "x": 415,
           "y": 300,
           "diameter": 80
         }
-      ]
+      ],
+      "localProfiles": [
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 477,
+          "endX": 8693,
+          "inset": 250,
+          "width": 2948,
+          "height": 30,
+          "operation": "remove",
+          "profile": "bevel",
+          "reverse": true
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 0,
+          "endX": 115,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 115,
+          "endX": 300,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 300,
+          "endX": 340,
+          "inset": 0,
+          "width": 3198,
+          "height": 13.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 340,
+          "endX": 445,
+          "inset": 0,
+          "width": 3198,
+          "height": 82.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 445,
+          "endX": 477,
+          "inset": 0,
+          "width": 3198,
+          "height": 48.75,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 9055,
+          "endX": 9170,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8870,
+          "endX": 9055,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8830,
+          "endX": 8870,
+          "inset": 0,
+          "width": 3198,
+          "height": 33.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8725,
+          "endX": 8830,
+          "inset": 0,
+          "width": 3198,
+          "height": 42.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8693,
+          "endX": 8725,
+          "inset": 0,
+          "width": 3198,
+          "height": 28.75,
+          "operation": "remove",
+          "profile": "step"
+        }
+      ],
+      "drain": false,
+      "finish": "waffle",
+      "density": 2500
     },
-    "method": "Hoco productietekening A01, pdf-blad 51, onderdelenlijst 06-080-TG en HWA-maatketen.",
-    "notes": "Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening."
+    "probeSections": [
+      {
+        "x": 4585.0,
+        "y": 250,
+        "thickness": 250
+      },
+      {
+        "x": 4585.0,
+        "y": 3198,
+        "thickness": 220
+      },
+      {
+        "x": 4585.0,
+        "y": 3455,
+        "thickness": 359
+      },
+      {
+        "x": 4585.0,
+        "y": 3615,
+        "thickness": 109
+      },
+      {
+        "x": 415,
+        "y": 300,
+        "thickness": 0
+      },
+      {
+        "x": 425,
+        "y": 3250,
+        "thickness": 310
+      }
+    ],
+    "method": "Hoco A01, vormblad 51 en knopenblad 54. Rechte doorsnede met 250–220 mm loopvlak, voorrand met goot, schouder en buitensponning; VOCON gerealiseerd randdetail blad 16.",
+    "notes": "HWA Ø80 volgens vormblad. De rechte voor- en zijgoten gebruiken de gemiddelde bodemdikte van het afschot langs de goot. De buitenlip van 109 mm is afgeleid uit de 359 mm omhullende maat en het hoogteverschil onder twee metselwerkbladen. Zijwanden in de breedte en de schuine goothoeken zijn vereenvoudigd. Zie hoco.md.",
+    "drawing": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=51",
+    "domain": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=54",
+    "edgeDetail": "https://open.lisse.nl/wp/files/2026/04/028.-FW-539-.-BL-VDV-520576-v3-Notitie_beschouwing_constructieve_veiligheid_balkonconstructie_Lisse-geanonimiseerd.pdf#page=16",
+    "analyticalVolumeM3": 8.001279109
   },
   {
     "id": "P0611",
     "input": {
+      "thicknessMode": "custom",
+      "thickness": 250,
+      "freeThickness": 220,
+      "sectionProfile": [
+        [
+          0,
+          250
+        ],
+        [
+          3198,
+          250
+        ],
+        [
+          3198,
+          220
+        ],
+        [
+          3230,
+          195.0
+        ],
+        [
+          3335,
+          195.0
+        ],
+        [
+          3375,
+          359
+        ],
+        [
+          3560,
+          359
+        ],
+        [
+          3560,
+          109
+        ],
+        [
+          3675,
+          109
+        ]
+      ],
+      "slope": 0,
+      "channelProfile": "none",
       "openings": [
+        {
+          "kind": "rect",
+          "x": 57.5,
+          "y": 107.5,
+          "width": 115,
+          "depth": 215
+        },
         {
           "kind": "round",
           "x": 415,
           "y": 300,
           "diameter": 80
         }
-      ]
+      ],
+      "localProfiles": [
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 477,
+          "endX": 8128,
+          "inset": 250,
+          "width": 2948,
+          "height": 30,
+          "operation": "remove",
+          "profile": "bevel",
+          "reverse": true
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 0,
+          "endX": 115,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 115,
+          "endX": 300,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 300,
+          "endX": 340,
+          "inset": 0,
+          "width": 3198,
+          "height": 13.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 340,
+          "endX": 445,
+          "inset": 0,
+          "width": 3198,
+          "height": 82.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 445,
+          "endX": 477,
+          "inset": 0,
+          "width": 3198,
+          "height": 48.75,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8490,
+          "endX": 8605,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8305,
+          "endX": 8490,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8265,
+          "endX": 8305,
+          "inset": 0,
+          "width": 3198,
+          "height": 33.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8160,
+          "endX": 8265,
+          "inset": 0,
+          "width": 3198,
+          "height": 42.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 8128,
+          "endX": 8160,
+          "inset": 0,
+          "width": 3198,
+          "height": 28.75,
+          "operation": "remove",
+          "profile": "step"
+        }
+      ],
+      "drain": false,
+      "finish": "waffle",
+      "density": 2500
     },
-    "method": "Hoco productietekening A04, pdf-blad 74, onderdelenlijst 06-080-TG en HWA-maatketen.",
-    "notes": "Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening."
+    "probeSections": [
+      {
+        "x": 4302.5,
+        "y": 250,
+        "thickness": 250
+      },
+      {
+        "x": 4302.5,
+        "y": 3198,
+        "thickness": 220
+      },
+      {
+        "x": 4302.5,
+        "y": 3455,
+        "thickness": 359
+      },
+      {
+        "x": 4302.5,
+        "y": 3615,
+        "thickness": 109
+      },
+      {
+        "x": 415,
+        "y": 300,
+        "thickness": 0
+      },
+      {
+        "x": 425,
+        "y": 3250,
+        "thickness": 310
+      }
+    ],
+    "method": "Hoco A04, vormblad 74 en knopenblad 77. Rechte doorsnede met 250–220 mm loopvlak, voorrand met goot, schouder en buitensponning; VOCON gerealiseerd randdetail blad 16.",
+    "notes": "HWA Ø80 volgens vormblad. De rechte voor- en zijgoten gebruiken de gemiddelde bodemdikte van het afschot langs de goot. De buitenlip van 109 mm is afgeleid uit de 359 mm omhullende maat en het hoogteverschil onder twee metselwerkbladen. Zijwanden in de breedte en de schuine goothoeken zijn vereenvoudigd. Zie hoco.md.",
+    "drawing": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=74",
+    "domain": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=77",
+    "edgeDetail": "https://open.lisse.nl/wp/files/2026/04/028.-FW-539-.-BL-VDV-520576-v3-Notitie_beschouwing_constructieve_veiligheid_balkonconstructie_Lisse-geanonimiseerd.pdf#page=16",
+    "analyticalVolumeM3": 7.527161484
   },
   {
     "id": "P0612",
     "input": {
+      "thicknessMode": "custom",
+      "thickness": 250,
+      "freeThickness": 220,
+      "sectionProfile": [
+        [
+          0,
+          250
+        ],
+        [
+          3198,
+          250
+        ],
+        [
+          3198,
+          220
+        ],
+        [
+          3230,
+          195.0
+        ],
+        [
+          3335,
+          195.0
+        ],
+        [
+          3375,
+          359
+        ],
+        [
+          3560,
+          359
+        ],
+        [
+          3560,
+          109
+        ],
+        [
+          3675,
+          109
+        ]
+      ],
+      "slope": 0,
+      "channelProfile": "none",
       "openings": [
+        {
+          "kind": "rect",
+          "x": 7632.5,
+          "y": 857.5,
+          "width": 115,
+          "depth": 1715
+        },
         {
           "kind": "round",
           "x": 7275,
           "y": 300,
           "diameter": 80
         }
-      ]
+      ],
+      "localProfiles": [
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 363,
+          "endX": 7213,
+          "inset": 250,
+          "width": 2948,
+          "height": 30,
+          "operation": "remove",
+          "profile": "bevel",
+          "reverse": true
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 0,
+          "endX": 115,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 115,
+          "endX": 300,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 300,
+          "endX": 363,
+          "inset": 0,
+          "width": 3198,
+          "height": 47.0,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7575,
+          "endX": 7690,
+          "inset": 0,
+          "width": 3198,
+          "height": 141,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7390,
+          "endX": 7575,
+          "inset": 0,
+          "width": 3198,
+          "height": 109,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7350,
+          "endX": 7390,
+          "inset": 0,
+          "width": 3198,
+          "height": 13.25,
+          "operation": "add",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7245,
+          "endX": 7350,
+          "inset": 0,
+          "width": 3198,
+          "height": 82.5,
+          "operation": "remove",
+          "profile": "step"
+        },
+        {
+          "side": "facade",
+          "face": "top",
+          "startX": 7213,
+          "endX": 7245,
+          "inset": 0,
+          "width": 3198,
+          "height": 48.75,
+          "operation": "remove",
+          "profile": "step"
+        }
+      ],
+      "drain": false,
+      "finish": "waffle",
+      "density": 2500
     },
-    "method": "Hoco productietekening A06, pdf-blad 95, onderdelenlijst 06-080-TG en HWA-maatketen.",
-    "notes": "Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening."
+    "probeSections": [
+      {
+        "x": 3845.0,
+        "y": 250,
+        "thickness": 250
+      },
+      {
+        "x": 3845.0,
+        "y": 3198,
+        "thickness": 220
+      },
+      {
+        "x": 3845.0,
+        "y": 3455,
+        "thickness": 359
+      },
+      {
+        "x": 3845.0,
+        "y": 3615,
+        "thickness": 109
+      },
+      {
+        "x": 7275,
+        "y": 300,
+        "thickness": 0
+      },
+      {
+        "x": 7265,
+        "y": 3250,
+        "thickness": 310
+      }
+    ],
+    "method": "Hoco A06, vormblad 95 en knopenblad 98. Rechte doorsnede met 250–220 mm loopvlak, voorrand met goot, schouder en buitensponning; VOCON gerealiseerd randdetail blad 16.",
+    "notes": "HWA Ø80 volgens vormblad. De rechte voor- en zijgoten gebruiken de gemiddelde bodemdikte van het afschot langs de goot. De buitenlip van 109 mm is afgeleid uit de 359 mm omhullende maat en het hoogteverschil onder twee metselwerkbladen. Zijwanden in de breedte en de schuine goothoeken zijn vereenvoudigd. Zie hoco.md.",
+    "drawing": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=95",
+    "domain": "https://open.lisse.nl/wp/files/2026/04/008.-aanvullende-stukken-balkonbeglazing-BL-aanvullende-stukken-geanonimiseerd.pdf#page=98",
+    "edgeDetail": "https://open.lisse.nl/wp/files/2026/04/028.-FW-539-.-BL-VDV-520576-v3-Notitie_beschouwing_constructieve_veiligheid_balkonconstructie_Lisse-geanonimiseerd.pdf#page=16",
+    "analyticalVolumeM3": 6.727478202
   }
 ]

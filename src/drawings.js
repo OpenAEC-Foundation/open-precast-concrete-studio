@@ -115,6 +115,13 @@
       }
     }
     if (model.dripOutline?.length) drawing += polygon(model.dripOutline.map(map), 'pc-drip-edge', 'data-plan="drip"');
+    for (const [i,b] of state.sideBores.entries()) {
+      const start = b.side === 'left' ? 0 : length, end = start + (b.side === 'left' ? b.length : -b.length);
+      const lower = b.y - b.diameter/2, upper = b.y + b.diameter/2;
+      drawing += polygon([[start,lower],[end,lower],[end,upper],[start,upper]].map(map),'pc-hidden-edge','data-plan="side-bore"');
+      const [x,y] = map([end,b.y]);
+      drawing += label(x,y-6,'B'+(i+1),'pc-opening-tag',b.side === 'left' ? 'end' : 'start');
+    }
     if (state.thicknessMode==='custom') {
       const shoulders = new Set(state.sectionProfile.slice(1,-1).map(pair=>pair[0]));
       for (const y of shoulders) drawing += transverseLine(model.outline,y,map,'pc-edge-detail');
@@ -215,7 +222,10 @@
 
   // Section-space Y points down on the sheet. Both axes use one scale per view.
   function section(state, model, prefix, x) {
-    const loops = model.sectionAt(x).map(ring=>ring.map(([y,z]) => [y,-z]));
+    const groups = model.sectionGroupsAt(x);
+    const toSheet = ring => ring.map(([y,z]) => [y,-z]);
+    const loops = groups.map(group=>toSheet(group.outer));
+    const holes = groups.flatMap(group=>group.holes.map(toSheet));
     const points = loops.flat();
     const reference = state.thicknessMode === 'reference';
     const profiled = state.edgeProfile !== 'none' && Boolean(state.edgeProfile);
@@ -223,8 +233,8 @@
     const local = state.localProfiles.filter(p=>x>=p.startX && (x<p.endX || x===state.length && x===p.endX));
     const ends = points.length ? [sectionEnd(points,0),sectionEnd(points,state.depth)] : [];
     const complete = loops.length===1 && Math.abs(ends[0].top[0])<1e-6 && Math.abs(ends[1].top[0]-state.depth)<1e-6;
-    const originalDetail = complete && !local.length && (reference || profiled || cutDetails);
-    const detailed = originalDetail || local.length>0;
+    const originalDetail = complete && !local.length && !holes.length && (reference || profiled || cutDetails);
+    const detailed = originalDetail || local.length>0 || holes.length>0;
     const map = fit([...points,[0,0],[state.depth,0]], detailed ? {x:110,y:59,w:540,h:118} : {x:110,y:120,w:540,h:170});
     const deepest = points.length ? Math.max(...points.map(p => p[1])) : 0;
     const sectionSvg = document.getElementById('section-view');
@@ -233,11 +243,13 @@
     if (!points.length) return label(380,200,'Op deze snijpositie ligt geen beton.');
     const hatch = prefix + '-hatch';
     let drawing = '<defs><pattern id="' + hatch + '" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3l6 -6 M0 12l12 -12 M9 15l6 -6" class="pc-hatch"/></pattern></defs>' +
-      loops.map(loop => concreteSection(loop, map, hatch, 'whole')).join('');
+      loops.map(loop => concreteSection(loop, map, hatch, 'whole')).join('') +
+      holes.map(loop=>polygon(loop.map(map),'pc-bore-void','data-section="void"')).join('');
     for (const [i,end] of ends.entries()) {
       const a = map(end.top);
       drawing += dimension(a,map(end.bottom),i ? -52 : 38,number(end.bottom[1]-end.top[1]));
-      drawing += label(a[0],a[1]-14,i ? 'Richting vrije rand' : 'Richting gevel','pc-tag',i ? 'end':'start');
+      const nearby = points.map(map).filter(p=>Math.abs(p[0]-a[0])<130);
+      drawing += label(a[0],Math.min(...nearby.map(p=>p[1]))-14,i ? 'Richting vrije rand' : 'Richting gevel','pc-tag',i ? 'end':'start');
     }
     drawing += dimension(map([ends[0].top[0],deepest]),map([ends[1].top[0],deepest]),28,number(ends[1].top[0]-ends[0].top[0]));
     const fall = state.thicknessMode==='custom' ? 'Ingemeten bovenzijde · vlakke onderzijde' :
@@ -249,18 +261,30 @@
       if (reference) drawing += referenceDetails(state,model,loop,hatch);
       else if (cutDetails) drawing += recessDetails(state,model,loop,hatch,profiled);
       else drawing += edgeDetail(state,model,loop,hatch);
-    } else if (local.length) {
-      local.forEach((p,i) => {
-        const facade = p.side==='facade';
-        const from = facade ? (p.inset??0) : state.depth-(p.inset??0)-p.width;
-        const margin = p.width*.25;
-        const rings = loops.map(r=>clipAt(clipAt(r,0,from-margin,false),0,from+p.width+margin,true)).filter(r=>r.length>=3);
+    } else if (detailed) {
+      const details = local.map(p=>{
+        const from = p.side==='facade' ? (p.inset??0) : state.depth-(p.inset??0)-p.width;
+        return {min:from-p.width*.25,max:from+p.width*1.25,
+          title:'R'+(state.localProfiles.indexOf(p)+1)+' · '+sideNames[p.side],
+          size:number(p.width)+' × '+number(p.height)+' mm'};
+      });
+      for (const hole of holes) {
+        const ys = hole.map(p=>p[0]), left=Math.min(...ys), right=Math.max(...ys);
+        const zs = hole.map(p=>-p[1]), z=(Math.min(...zs)+Math.max(...zs))/2;
+        const idx=state.sideBores.findIndex(b=>Math.abs(b.y-(left+right)/2)<.01 && Math.abs(b.z-z)<.01 &&
+          (b.side==='left' ? x<=b.length : x>=state.length-b.length));
+        details.push({min:left-(right-left),max:right+(right-left),title:(idx<0?'':('B'+(idx+1)+' · '))+'Zijboring',
+          size:number(right-left)+' mm over de punten'});
+      }
+      details.forEach((detail,i) => {
+        const cropped = rings=>rings.map(r=>clipAt(clipAt(r,0,detail.min,false),0,detail.max,true)).filter(r=>r.length>=3);
+        const rings = cropped(loops);
         if (!rings.length) return;
-        const colWidth = 580 / local.length, left=90+i*colWidth;
+        const colWidth = 580 / details.length, left=90+i*colWidth;
         const zoom = fit(rings.flat(),{x:left+10,y:242,w:colWidth-24,h:93});
         drawing += rings.map(r=>concreteSection(r,zoom,hatch,'local')).join('') +
-          label(left+colWidth/2,221,'R'+(state.localProfiles.indexOf(p)+1)+' · '+sideNames[p.side]) +
-          label(left+colWidth/2,361,number(p.width)+' × '+number(p.height)+' mm');
+          cropped(holes).map(r=>polygon(r.map(zoom),'pc-bore-void','data-section="detail-void"')).join('') +
+          label(left+colWidth/2,221,detail.title) + label(left+colWidth/2,361,detail.size);
       });
     }
     return drawing;
@@ -490,7 +514,7 @@
     const towardIncreasingY = cosPitch * cosYaw;
     let visible = faces.filter(f => f.facing > 1e-8)
       .sort((a, b) => (a.bandCentreY - b.bandCentreY) * towardIncreasingY);
-    if (activeModel.openingRings.length || activeModel.localProfileRings.length) {
+    if (activeModel.openingRings.length || activeModel.localProfileRings.length || activeModel.state.sideBores.length) {
       const bands=new Map();
       for (const face of visible) {
         if (!bands.has(face.bandCentreY)) bands.set(face.bandCentreY,[]);
@@ -562,6 +586,7 @@
       (state.thicknessMode==='custom' ? 'Z = 0 op vlakke onderzijde' : 'Z = 0 op doorgetrokken loopvlak aan gevel') + '</span>';
     let items = '<span><i class="pc-key facade"></i>Gevelrand</span>';
     if (state.openings.length) items += '<span>S = doorgaande sparing</span>';
+    if (state.sideBores.length) items += '<span>B = horizontale zijboring</span>';
     if (state.localProfiles.length) items += '<span><i class="pc-key underside"></i>Plaatselijk randprofiel</span>';
     if (state.facadeRebate) items += '<span><i class="pc-key rebate"></i>Gevelsponning bovenzijde</span>';
     if (referenceDisplay(state) || state.edgeProfile && state.edgeProfile !== 'none') items += '<span><i class="pc-key underside"></i>Profiel onderzijde</span>';
@@ -602,6 +627,8 @@
       ['Dikte gevel / vrij bij midden', model.endThicknessMm.map(n=>number(n)).join(' / ') + ' mm']);
     state.openings.forEach((o,i) => fields.push(['S'+(i+1)+' · hart X / Y',number(o.x)+' / '+number(o.y)+' mm · '+
       (o.kind==='round' ? 'Ø '+number(o.diameter) : number(o.width)+' × '+number(o.depth))+' mm']));
+    state.sideBores.forEach((b,i)=>fields.push(['B'+(i+1)+' · kopkant '+(b.side==='left'?'links':'rechts'),
+      'Y '+number(b.y)+' · Z '+number(b.z)+' · '+number(b.length)+' mm diep · '+number(b.diameter)+' mm over de punten']));
     state.localProfiles.forEach((p,i)=>fields.push(['R'+(i+1)+' · '+sideNames[p.side],
       'X '+number(p.startX)+'–'+number(p.endX)+' · '+(p.operation==='add' ? 'verdikking':'uitsparing')+
       ' '+(p.face==='top'?'boven':'onder')+' · '+(p.profile==='step' ? 'recht':'verlopend')+' '+number(p.width)+' × '+number(p.height)+

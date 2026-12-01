@@ -10,8 +10,7 @@ import ifcopenshell
 import ifcopenshell.geom
 from ifcopenshell.util import element, shape, unit
 import numpy as np
-from shapely import LineString, Point, Polygon, box, union_all
-from shapely.ops import polygonize
+from shapely import LineString, Point, Polygon, box, build_area, union_all
 
 
 def read_json(path):
@@ -46,7 +45,9 @@ def section_from_body(triangles, x):
         pts = np.unique(np.round(yz, 6), axis=0)
         if len(pts) == 2:
             segments.append(LineString(pts))
-    return union_all(list(polygonize(union_all(segments, grid_size=.000001))))
+    # Build shells and their nested holes. Unioning polygonized faces would
+    # fill a side bore and make an incorrect solid section appear to pass.
+    return build_area(union_all(segments, grid_size=.000001))
 
 
 def signed_mesh_volume(triangles):
@@ -57,7 +58,10 @@ def signed_mesh_volume(triangles):
 
 def projected_footprint(triangles):
     projected = [Polygon(t[:,:2]) for t in triangles]
-    return union_all([p for p in projected if p.area > 1e-8], grid_size=.000001)
+    # Keep shared IFC vertices at their measured precision. Snap rounding the
+    # overlay of upper and lower triangles can introduce microscopic openings
+    # at near-parallel crossings even when their real union is watertight.
+    return union_all([p for p in projected if p.area > 1e-8])
 
 
 def svg_footprint(screen, length, origin):
@@ -93,7 +97,11 @@ def section_properties(design):
     count=int(design.get("Aantal doorsnedecontouren",1))
     for i in range(count):
         prefix = "Doorsnede A-A " + (f"{i+1} " if count>1 else "")
-        rings.append(Polygon([(y*1000,z*1000) for y,z in zip(design[prefix+"Y"],design[prefix+"Z"],strict=True)]))
+        def coords(key):
+            return [(y*1000,z*1000) for y,z in zip(design[key+"Y"],design[key+"Z"],strict=True)]
+        holes = [coords(f"Doorsnede A-A {i+1} gat {j+1} ")
+                 for j in range(int(design.get(f"Aantal gaten doorsnede {i+1}",0)))]
+        rings.append(Polygon(coords(prefix),holes))
     return union_all(rings)
 
 
@@ -223,6 +231,12 @@ def audit(sample, screen, path, settings):
         check(design["Aantal sparingen"] == len(holes), "IFC-aantal sparingen")
         check(design["Aantal plaatselijke randprofielen"] == len(state.get("localProfiles",[])), "IFC-aantal randprofielen")
         check(math.isclose(design["Doorsnede A-A X"]*1000,state["length"]/2,abs_tol=.00001), "IFC X van A–A")
+    if state.get("sideBores"):
+        check(design["Aantal horizontale zijboringen"] == len(state["sideBores"]), "IFC-aantal zijboringen")
+        known_cut = sample.get("boreVolumeM3")
+        if known_cut is not None:
+            check(math.isclose(design["Uitsparingsvolume zijboringen"],known_cut,abs_tol=1e-8),
+                  "IFC-uitsparing versus netto volume van de zijboringen uit de bron")
     # Compare each raw plan hole with the specified shape at its absolute coordinates.
     # Polygon approximation of an entered circle allows up to 0.1 mm chord sagitta.
     expected_plan = outer.difference(union_all(holes))
@@ -245,11 +259,13 @@ def audit(sample, screen, path, settings):
             # Use the SVG's actual projection origin to preserve absolute elevations.
             origin,scale = np.asarray(reading["origin"]),reading["scale"]
             pieces=[Polygon((np.asarray(ring)-origin)*[1/scale,-1/scale]) for ring in reading["rings"]]
-            drawn = union_all(pieces)
+            cuts=[Polygon((np.asarray(ring)-origin)*[1/scale,-1/scale]) for ring in reading.get("voids",[])]
+            drawn = union_all(pieces).difference(union_all(cuts))
             error = difference(drawn,measured)
             check(error < .015 and drawn.symmetric_difference(measured).area<=measured.length*.015,
                   f"Doorsnede SVG versus IFC op X={x:g} mm")
-            check(len(pieces) == (len(measured.geoms) if measured.geom_type=="MultiPolygon" else 1),
+            components=measured.geoms if measured.geom_type=="MultiPolygon" else ([] if measured.is_empty else [measured])
+            check(len(pieces) == len(components) and len(cuts)==sum(len(p.interiors) for p in components),
                   f"Aantal doorsnededelen op X={x:g} mm")
             result["sectionDeltaMm"]=max(result["sectionDeltaMm"],round(error,6))
         result["sectionStations"]=len(xs)
@@ -274,6 +290,17 @@ def audit(sample, screen, path, settings):
             dict(xMm=p["x"],yMm=p["y"],**measurement(material_at(triangles,p["x"],p["y"]),p["thickness"],.1))
             for p in probes if p.get("thickness") is not None
         ]
+    # A vertical material measurement alone cannot detect a bore at the wrong
+    # elevation. Compare complete independently sliced Y,Z void boundaries.
+    if sample.get("sourceBoreSections"):
+        distances=[]
+        for ref in sample["sourceBoreSections"]:
+            cut=section_from_body(triangles,ref["x"])
+            components=cut.geoms if cut.geom_type=="MultiPolygon" else ([] if cut.is_empty else [cut])
+            target=Polygon(ref["sectionYZ"]).boundary
+            nearest=min((target.hausdorff_distance(ring) for p in components for ring in p.interiors),default=None)
+            distances.append(dict(xMm=ref["x"],sourceSectionYZ=ref["sectionYZ"],**measurement(nearest,0,.1)))
+        result["sourceComparison"]["boreBoundaryMm"]=distances
     if result["internalErrors"]:
         result["internalStatus"]="fail"
     return result
@@ -303,9 +330,9 @@ def main():
     counts = dict(Counter(r["internalStatus"] for r in results))
     summary = {"total":len(results), **{label:counts.get(label,0) for label in ("pass","fail","refused")}}
     for key in ["volumeM3","planAreaM2","lengthMm","depthMm","envelopeHeightMm",
-                "thickEndMm","thinEndMm","sectionThicknessMm","probeThicknessMm"]:
+                "thickEndMm","thinEndMm","sectionThicknessMm","probeThicknessMm","boreBoundaryMm"]:
         checks = [r["sourceComparison"][key] for r in results if key in r["sourceComparison"]]
-        if key in ("sectionThicknessMm","probeThicknessMm"):
+        if key in ("sectionThicknessMm","probeThicknessMm","boreBoundaryMm"):
             checks=[v for samples in checks for v in samples]
         summary[key]={"compared":len(checks),"match":sum(1 for c in checks if c["match"])}
     report=args.report or args.output/"results.json"

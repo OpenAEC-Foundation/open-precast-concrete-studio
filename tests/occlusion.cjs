@@ -93,7 +93,9 @@ async function main() {
         localProfiles:[{operation:'remove',profile:'step',side:'free',startX:400,endX:2100,width:175,height:80}]},
       {...project.defaults,shape:'trapezoid',openings:[{kind:'round',x:750,y:1100,diameter:220}],
         localProfiles:[{operation:'remove',profile:'bevel',side:'facade',face:'top',inset:30,
-          startX:400,endX:2100,width:175,height:80,reverse:true}]}
+          startX:400,endX:2100,width:175,height:80,reverse:true}]},
+      {...project.defaults,openings:[{kind:'rect',x:200,y:800,width:60,depth:160}],
+        sideBores:[{side:'left',y:800,z:-95,diameter:80,length:400}]}
     ];
     let overlaps = 0;
     for (const state of scenarios) {

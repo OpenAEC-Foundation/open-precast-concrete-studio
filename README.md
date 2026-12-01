@@ -2,7 +2,7 @@
 
 Met Open Precast Concrete Studio teken je prefab balkon- en galerijplaten, maak je een elementblad en exporteer je het betonlichaam naar IFC4.
 
-![Doorsnede door de trekstangsparing op X = 100 mm in balkonplaat BP-T01, met de aangrenzende afschuining van 110 × 70,1 mm](docs/trekstang-sparing.png)
+![Doorsnede op X = 200 mm in balkonplaat BP-T01 met de zeskantige zijboring, 32 mm over de punten](docs/trekstang-zijboring.png)
 
 ## Installeren op Windows
 
@@ -30,7 +30,9 @@ De drie tekenweergaven gebruiken hetzelfde elementmodel. Zoom met het muiswiel r
 2. Kies **Randprofiel toevoegen**. Selecteer de gevelzijde of vrije rand, boven- of onderzijde en het traject tussen begin-X en eind-X. Geef de breedte, hoogte en afstand tot de rand op. Met een rechthoekig of schuin profiel kun je plaatselijk beton toevoegen of wegnemen. Bij een schuine vorm kun je aangeven aan welke kant de grootste hoogte ligt.
 3. Open **Doorsnede** en vul **Snede X (mm)** in. Op het bovenaanzicht van het elementblad staat waar die snede ligt. Een snede door een doorgaande sparing laat de afzonderlijke betondelen zien. De IFC bevat het volledige 3D-lichaam en de nettohoeveelheid beton.
 
-In het voorbeeld **BP-T01** loopt de snede op X = 100 mm door een trekstanguitsparing en de aangrenzende afschuining. Op X = 1.100 mm zie je de onbewerkte middensnede. De export meet 0,425353 m³. Het primaire betonlichaam van het leveranciersmodel meet 0,424826 m³. Twee horizontale boringen verklaren circa 0,494 liter van het verschil. [Open het bewerkbare voorbeeld](examples/BP-T01.opc.json) · [Elementblad op X = 100 mm](examples/BP-T01.pdf) · [IFC4-export](examples/BP-T01.ifc) · [Oorspronkelijk IFC van Hi-Con](https://www.hi-con.com/media/2oxh1j2q/hi-con-2000x2200x65-115-trekstang.ifc)
+Met **Zijboring toevoegen** teken je een horizontale zeskantige boring vanaf een rechte linker- of rechterkopkant. Geef de boordiepte, de maat over twee tegenoverliggende punten en de hartcoördinaten Y en Z op. In bovenaanzicht zie je de verborgen contour gestippeld. In doorsnede zie je de vorm en de ligging in het beton. Kruist de boring een verticale sparing, dan neemt het betonvolume alleen af waar nog beton zat.
+
+Open **BP-T01** en vergelijk drie sneden. Op X = 100 mm loopt de zijboring door de verticale trekstanguitsparing. Op X = 200 mm zie je de zeskant midden in het beton. Op X = 1.100 mm ligt de boring buiten de snede. De twee boringen zijn elk 400 mm diep en 32 mm over de punten. Samen nemen ze na aftrek van overlap 0,494 liter weg. De IFC-export meet 0,424860 m³, het grootste betonlichaam in de leveranciers-IFC 0,424826 m³. [Bewerkbaar voorbeeld](examples/BP-T01.opc.json) · [Elementblad op X = 200 mm](examples/BP-T01.pdf) · [IFC4-export](examples/BP-T01.ifc) · [Oorspronkelijk IFC van Hi-Con](https://www.hi-con.com/media/2oxh1j2q/hi-con-2000x2200x65-115-trekstang.ifc)
 
 Met **Ingemeten bovenzijde** voer je per profielpunt de afstand Y vanaf de gevel en de hoogte Z vanaf de vlakke onderzijde in. Gebruik millimeters en herhaal de Y-waarde voor een verticale sprong. Plaatselijke profielen en sparingen kun je daarna aan deze doorsnede toevoegen.
 
@@ -61,9 +63,9 @@ Voorbeeld GP-A01 is een galerijplaat van 3.600 × 1.800 mm met een langsgoot van
 
 **Exporteer IFC4** schrijft één gesloten betonlichaam als `IfcSlab/FLOOR`, in een bouwlaag met de ingevoerde naam. Het bestand bevat materiaal, lokale plaatsing, projectieoppervlak, betonvolume en indicatieve massa. Het peil is lokaal. Na heropenen van het ontwerp of een maatrevisie houdt het element dezelfde IFC-identiteit.
 
-**Werkversies** bij **Element ontwerpen** geeft toegang tot eerdere lokale ontwerpen. Als je een andere plaat opent of met **Nieuw** begint, kun je hier terug naar de vorige tekening. Versie 0.7.0 leest werkversies uit 0.4.1, 0.5.0, 0.5.1 en 0.6.0. Nieuwe bewerkingen hebben een eigen opslagplek en zijn ook na tussentijds gebruik van een oudere versie beschikbaar. Ze zijn gekoppeld aan het lokale app- of browserprofiel.
+**Werkversies** bij **Element ontwerpen** geeft toegang tot eerdere lokale ontwerpen. Als je een andere plaat opent of met **Nieuw** begint, kun je hier terug naar de vorige tekening. Versie 0.8.0 leest werkversies uit 0.4.1, 0.5.0, 0.5.1, 0.6.0 en 0.7.0. Nieuwe bewerkingen hebben een eigen opslagplek en zijn ook na tussentijds gebruik van een oudere versie beschikbaar. Ze zijn gekoppeld aan het lokale app- of browserprofiel.
 
-**Opslaan** bewaart het ontwerp als zelfstandig, bewerkbaar `.opc.json`-bestand in ontwerpformaat 0.6. Bestanden uit ontwerpformaten 0.2 tot en met 0.5 behouden hun doorsnede en IFC-identiteit. Concepten uit 0.1 krijgen bij migratie een identiteit.
+**Opslaan** bewaart het ontwerp als zelfstandig, bewerkbaar `.opc.json`-bestand in ontwerpformaat 0.7. Bestanden uit ontwerpformaten 0.2 tot en met 0.6 behouden hun details, doorsnede en IFC-identiteit. Concepten uit 0.1 krijgen bij migratie een identiteit.
 
 ## Feedback in de app
 
@@ -75,7 +77,9 @@ Overgenomen uit de lokale Open Stair Studio-distributie zijn de OpenAEC Blueprin
 
 ## Controles herhalen
 
-De praktijktoets bevat dezelfde 838 projecten, catalogustypen en BIM-elementen als bij versie 0.6.0. Voor 62 platen leverden de bronnen bruikbare maten voor extra details. Alle 837 exporteerbare platen zijn opnieuw getekend en onafhankelijk gemeten. Bij 242 van 254 diktemetingen in de middensnede is het verschil met de bron maximaal 0,1 mm (voorheen 153). Van de 254 bronvolumes vallen er 75 binnen 1% (voorheen 27). Eén gedocumenteerd balkon is met 18 m langer dan de maximale invoerlengte voor één plaat. [Onderzoek en meetresultaten](research/praktijktoets/README.md) · [Doorzoekbaar offline rapport](research/praktijktoets/rapport.html)
+Versies 0.7.0 en 0.8.0 zijn met dezelfde 838 projecten, catalogustypen en BIM-elementen vergeleken. Van 837 geëxporteerde platen zijn 2.743 sneden vergeleken tussen scherm, afdrukblad en IFC. Eén balkon van 18 m overschrijdt de invoergrens voor één plaat. Bij 242 van 254 diktemetingen in de middensnede en bij 387 van 400 aanvullende meetpunten is het verschil met de bron maximaal 0,1 mm. Alle twaalf gemeten binnencontouren van de Hi-Con-zijboringen komen overeen. Van 254 bronvolumes vallen er 56 binnen 0,51 liter en 78 binnen 1%. [Onderzoek en meetmethode](research/praktijktoets/README.md) · [Doorzoekbaar offline rapport](research/praktijktoets/rapport.html)
+
+Bij **Hoco A01, De Waterkanten in Lisse**, geeft de productietekening 8,045 m³ op. Het gereconstrueerde loopvlak, de randdoorsnede met goot en opleglip, de insprong en de HWA leveren samen 8,001279 m³. In versie 0.7.0 was dat 7,904505 m³. De bronnotitie laat per plaat het effect van de afzonderlijke wijzigingen zien en geeft aan welke hoeken zijn vereenvoudigd. [Bewerkbaar Hoco-voorbeeld](examples/Hoco-A01.opc.json) · [IFC4-export](examples/Hoco-A01.ifc) · [Productietekeningen en volumebalans](research/praktijktoets/hoco.md)
 
 Gebruik op de ontwikkelmachine Node.js, npm, Edge en uv.
 

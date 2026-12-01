@@ -253,6 +253,58 @@ def check_local_details(path):
     print(f"{path.name}: two through-openings, local step and bevel, IFC4 EXPRESS, net {mesh_volume:.9f} m³")
 
 
+def check_hanger(path):
+    """Intersect the published BP-T01 project's actual IFC4 with cuts from Hi-Con P0049."""
+    file=ifcopenshell.open(str(path))
+    logger=ifcopenshell.validate.json_logger()
+    ifcopenshell.validate.validate(str(path),logger,express_rules=True)
+    assert not logger.statements, logger.statements
+    check_serialized_shells(file)
+    slab,=file.by_type("IfcSlab")
+    assert slab.Tag=="BP-T01"
+    obj=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    vertices=shape.get_vertices(obj.geometry)*1000
+    triangles=vertices[shape.get_faces(obj.geometry)]
+    design=element.get_pset(slab,"OpenPrecast_Ontwerp")
+    quantities=element.get_pset(slab,"Qto_SlabBaseQuantities")
+    # Six YZ corners read from planar end faces of source solid #2329. Its
+    # manufacturer's Z datum lies 109.2 mm below the editor's facade datum.
+    corners=np.array([(1994,52.1),(2002,38.2436),(2018,38.2436),(2026,52.1),
+                      (2018,65.9564),(2002,65.9564)])
+    corners[:,1]-=109.2
+    for x in (0,400,1800,2200):
+        on_face=vertices[np.abs(vertices[:,0]-x)<.0001,1:]
+        assert all(np.linalg.norm(on_face-p,axis=1).min()<.0001 for p in corners),(x,corners)
+    # The slot and its top ramp were already present. The net hexagon length
+    # is 2 × (400 − 28.75), since each horizontal bore crosses the vertical slot.
+    reference={"thicknessMode":"reference","length":2200,"depth":2210,"shape":"rectangle","cut":0,"upstand":False}
+    gross=expected_volume(reference,station_intervals(reference))
+    bottom,top=section_dimensions(reference,2007.5)
+    slots=2*28.75*105*(top-bottom)/1e9
+    ramps=2*28.75*110*70.1/2e9
+    drilled=3*math.sqrt(3)/2*16**2*2*(400-28.75)/1e9
+    expected=gross-slots-ramps-drilled
+    volume=shape.get_volume(obj.geometry)
+    for value,target in ((volume,expected),(quantities["NetVolume"],expected),
+                         (design["Uitsparingsvolume zijboringen"],drilled),
+                         (quantities["NetArea"],(2200*2210-2*28.75*105)/1e6)):
+        assert math.isclose(value,target,abs_tol=1e-9,rel_tol=0),(value,target)
+    # Signed residual against the independently measured primary source body.
+    assert 0 < (volume-.424825731)*1000 < .034
+    for x in (1,84,99.701,115,399,401,1799,1801,2085,2100.299,2115,2199):
+        for y in (1993,1995,2001,2005,2010,2019,2025,2027):
+            low,high=section_dimensions(reference,y)
+            half=min(8*math.sqrt(3),(16-abs(y-2010))*math.sqrt(3))
+            heights=[low,high]
+            if x in (99.701,2100.299):
+                heights=[]
+            elif half>0 and (x<400 or x>1800):
+                heights=[low,-57.1-half,-57.1+half,high]
+            actual=ray_z(triangles,x,y)
+            assert len(actual)==len(heights) and np.allclose(actual,heights,rtol=0,atol=.00002),(x,y,actual,heights)
+    print(f"{path.name}: both six-sided bores, blind ends, slot overlap, source coordinates, EXPRESS and {volume:.9f} m³")
+
+
 def check_custom_notch(path):
     """A clipped edge opening intersects a finite soffit strip and a stepped custom section."""
     file=ifcopenshell.open(str(path))
@@ -403,6 +455,7 @@ if __name__ == "__main__":
         subprocess.run(["node","tests/plaatselijke-details.cjs","--write-fixture",folder],cwd=root,check=True)
         check_local_details(base/"localDetails.ifc")
         check_custom_notch(base/"customNotch.ifc")
+        check_hanger(base/"hanger.ifc")
         if options.source_reference:
             compare_source(options.source_reference, base / "reference.ifc")
         assert original == revision, "Stable identifiers across revisions"

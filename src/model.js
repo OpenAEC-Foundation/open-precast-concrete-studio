@@ -34,7 +34,7 @@
       edgeSide:'free', edgeWidth:120, edgeDrop:35, facadeRebate:false, rebateWidth:120, rebateDepth:30,
       channelProfile:'none', channelWidth:100, channelDepth:15, channelInset:50,
       dripGroove:false, dripWidth:15, dripDepth:8, dripInset:25, drainPosition:66,
-      openings:[], localProfiles:[], sectionProfile:[], ...input};
+      openings:[], localProfiles:[], sideBores:[], sectionProfile:[], ...input};
     for (const [key, values] of Object.entries(choices)) {
       if (!values.includes(state[key])) throw new Error('Onbekende waarde voor ' + names[key] + '.');
     }
@@ -76,8 +76,8 @@
     checkRange(state.density, 'Volumieke massa (kg/m³)', 1000, 3500);
     checkRange(state.upstandHeight, 'Opstandhoogte (mm)', 20, 500);
     checkRange(state.upstandWidth, 'Opstandbreedte (mm)', 20, 300);
-    if (!Array.isArray(state.openings) || !Array.isArray(state.localProfiles)) {
-      throw new Error('Sparingen en plaatselijke randprofielen moeten als lijsten zijn opgegeven.');
+    if (!Array.isArray(state.openings) || !Array.isArray(state.localProfiles) || !Array.isArray(state.sideBores)) {
+      throw new Error('Sparingen, plaatselijke randprofielen en zijboringen moeten als lijsten zijn opgegeven.');
     }
     const points=state.sectionProfile;
     if (!Array.isArray(points) || !points.every(p=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite))) {
@@ -435,7 +435,78 @@
     return hits.length?[Math.min(...hits),Math.max(...hits)]:null;
   }
 
-  function sectionAtX(state,outline,bands,openings,profiles,x) {
+  function sideBoreGeometry(state,outline) {
+    const bores=state.sideBores.map((b,i)=>{
+      const name='Zijboring '+(i+1);
+      if (!b || !['left','right'].includes(b.side)) throw new Error(name+' heeft een onbekende kopzijde.');
+      checkRange(b.length,name+' boordiepte (mm)',1,state.length);
+      checkRange(b.diameter,name+' maat over punten (mm)',1,state.depth);
+      const radius=b.diameter/2, halfFlat=radius*Math.sqrt(3)/2;
+      checkRange(b.y,name+' hart Y (mm)',radius,state.depth-radius);
+      if (!Number.isFinite(b.z)) throw new Error(name+' vraagt een geldige hoogte Z in mm.');
+      const ring=[[-radius,0],[-radius/2,-halfFlat],[radius/2,-halfFlat],[radius,0],
+        [radius/2,halfFlat],[-radius/2,halfFlat]].map(([dy,dz])=>[b.y+dy,b.z+dz]);
+      const face=b.side==='left'?0:state.length;
+      const end=face+(b.side==='left'?b.length:-b.length);
+      const head=sliceInterval(outline,0,face);
+      if (!head || b.y-radius<=head[0]+geometryTolerance || b.y+radius>=head[1]-geometryTolerance)
+        throw new Error(name+' moet geheel binnen de rechte kopzijde van de plaat beginnen.');
+      // Vertical extent of a regular hexagon with its points along Y.
+      const z=(y,key)=>{
+        const height=Math.max(0,Math.min(halfFlat,(radius-Math.abs(y-b.y))*Math.sqrt(3)));
+        return b.z+(key==='top'?height:-height);
+      };
+      return {ring,z,center:b.z,y0:b.y-radius,y1:b.y+radius,x0:Math.min(face,end),x1:Math.max(face,end)};
+    });
+    for (const [i,a] of bores.entries()) for (const b of bores.slice(i+1)) {
+      if (Math.min(a.x1,b.x1)<Math.max(a.x0,b.x0)-geometryTolerance) continue;
+      if (edgesOf(a.ring).some(([[y,z],[v,w]])=>b.ring.every(([p,q])=>
+        (v-y)*(q-z)-(w-z)*(p-y)<-geometryTolerance*Math.hypot(v-y,w-z)))) continue;
+      // All hexagons have the same six separating axes (opposite parallel sides).
+      throw new Error('Zijboringen raken of overlappen elkaar. Geef een doorlopende boring als één traject op.');
+    }
+    return bores;
+  }
+
+  function concreteLayers(z,bores) {
+    const limits=[(y)=>z(y,'bottom')];
+    for (const bore of [...bores].sort((a,b)=>a.center-b.center)) {
+      limits.push(y=>bore.z(y,'bottom'),y=>bore.z(y,'top'));
+    }
+    limits.push(y=>z(y,'top'));
+    const layers=[];
+    for (let i=0;i<limits.length;i+=2) layers.push({low:limits[i],high:limits[i+1]});
+    return layers;
+  }
+
+  // A bore that just grazes a vertical opening can meet it along a single
+  // edge or at a single point. Both give an invalid boundary for an IFC solid.
+  // Each vertex of a closed shell must have one oriented fan of incident faces.
+  function checkBoreJunctions(faces) {
+    const fans=new Map();
+    const invalid=()=>new Error('De zijboring raakt een sparing of plaatrand op een punt of lijn. Verplaats de boring of pas de maat aan.');
+    for (const face of faces) {
+      const loop=face.map(p=>p.join(','));
+      for (let i=0;i<loop.length;i++) {
+        const vertex=loop[i],prev=loop[(i+loop.length-1)%loop.length],next=loop[(i+1)%loop.length];
+        if (!fans.has(vertex)) fans.set(vertex,new Map());
+        const fan=fans.get(vertex);
+        if (fan.has(prev) || prev===next || vertex===prev) throw invalid();
+        fan.set(prev,next);
+      }
+    }
+    for (const fan of fans.values()) {
+      const first=fan.keys().next().value;
+      let next=first;
+      for (let i=0;i<fan.size;i++) {
+        next=fan.get(next);
+        if (next===undefined || next===first && i<fan.size-1) throw invalid();
+      }
+      if (next!==first) throw invalid();
+    }
+  }
+
+  function sectionBandsAtX(state,outline,bands,openings,profiles,x) {
     if (!Number.isFinite(x) || x<0 || x>state.length) return [];
     const range=sliceInterval(outline,0,x);
     if (!range) return [];
@@ -447,7 +518,7 @@
     for (let i=1;i<ys.length;i++) {
       const [y0,y1]=[ys[i-1],ys[i]], y=(y0+y1)/2;
       if (y<range[0] || y>range[1] || omitted.some(([low,high])=>y>low && y<high)) {
-        if (sections.length) rings.push(sectionPolygon(sections));
+        if (sections.length) rings.push(sections);
         sections=[]; continue;
       }
       const band=bands.find(({a,b})=>y>=a.y && y<=b.y);
@@ -459,17 +530,81 @@
       }
       sections.push({a:row(y0),b:row(y1)});
     }
-    if (sections.length) rings.push(sectionPolygon(sections));
+    if (sections.length) rings.push(sections);
     return rings;
+  }
+
+  // Join the material strips in a YZ section. A through-opening may expose
+  // part or all of a bore, so a hexagon can be an interior ring or a notch.
+  function boredSection(bands,bores) {
+    const min=bands[0].a.y,max=bands.at(-1).b.y;
+    const active=bores.filter(b=>b.y1>min && b.y0<max);
+    if (!active.length) return [{outer:sectionPolygon(bands),holes:[]}];
+    const ys=sortedStations([...bands.flatMap(({a,b})=>[a.y,b.y]),
+      ...active.flatMap(b=>b.ring.map(([y])=>y)).filter(y=>y>min && y<max)]);
+    const levels=ys.map(()=>[]), cells=[];
+    for (let i=1;i<ys.length;i++) {
+      const lo=ys[i-1],hi=ys[i],mid=(lo+hi)/2;
+      const {a,b}=bands.find(({a,b})=>a.y<mid && mid<b.y);
+      const plane=(y,key)=>a[key]+(y-a.y)*(b[key]-a[key])/(b.y-a.y);
+      const cuts=active.filter(b=>b.y0<mid && mid<b.y1);
+      for (const {low,high} of concreteLayers(plane,cuts)) {
+        levels[i-1].push(low(lo),high(lo)); levels[i].push(low(hi),high(hi));
+        cells.push({i,low,high});
+      }
+    }
+    const points=levels.map((zs,i)=>sortedStations(zs).map(z=>[ys[i],z]));
+    const boundary=new Map();
+    function add(p,q) {
+      if (p===q) return;
+      if (boundary.get(q)?.delete(p)) return;
+      if (!boundary.has(p)) boundary.set(p,new Set());
+      boundary.get(p).add(q);
+    }
+    for (const {i,low,high} of cells) {
+      const edge=k=>points[k].filter(([,z])=>z>=low(ys[k])-geometryTolerance && z<=high(ys[k])+geometryTolerance);
+      const path=[...edge(i-1),...edge(i).reverse()];
+      for (const [p,q] of edgesOf(path)) add(p,q);
+    }
+    const groups=[],holes=[];
+    for (const [start,next] of boundary) while (next.size) {
+      let prev=start,at=next.values().next().value;
+      const loop=[start];
+      next.delete(at);
+      while (at!==start) {
+        loop.push(at);
+        const options=boundary.get(at);
+        if (!options?.size) throw new Error('De doorsnede van de zijboring sluit niet.');
+        // At a point contact keep the concrete on the right of the boundary.
+        const reverse=Math.atan2(prev[1]-at[1],prev[0]-at[0]);
+        const turn=p=>(Math.atan2(p[1]-at[1],p[0]-at[0])-reverse+2*Math.PI)%(2*Math.PI);
+        const target=options.size===1 ? options.values().next().value :
+          Array.from(options).sort((a,b)=>turn(a)-turn(b))[0];
+        options.delete(target); prev=at; at=target;
+      }
+      const signedArea=edgesOf(loop).reduce((sum,[[y,z],[v,w]])=>sum+y*w-z*v,0);
+      if (signedArea<0) groups.push({outer:loop,holes:[]});
+      else if (signedArea>0) holes.push(loop);
+    }
+    for (const hole of holes) {
+      const [y,z]=hole.reduce(([y,z],p)=>[y+p[0]/hole.length,z+p[1]/hole.length],[0,0]);
+      const contains=ring=>edgesOf(ring).filter(([a,b])=>(a[1]>z)!==(b[1]>z) &&
+        a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])>y).length%2===1;
+      const owner=groups.find(g=>contains(g.outer));
+      if (!owner) throw new Error('Binnencontour van de zijboring valt buiten de doorsnede.');
+      owner.holes.push(hole);
+    }
+    return groups;
   }
 
   // Sweep in Y. Each tile has linear left/right edges in plan and linear
   // upper/lower ordinates. Shared horizontal edges are split at every vertex
   // of both adjoining rows before closing the exterior and opening walls.
-  function detailedSolid(state,outline,bands,openings,profiles) {
+  function detailedSolid(state,outline,bands,openings,profiles,bores) {
     const rings=[outline,...openings];
-    const xs=sortedStations(profiles.flatMap(p=>[p.startX,p.endX]));
-    const breaks=[...bands.flatMap(({a,b})=>[a.y,b.y]),...profiles.flatMap(p=>[p.y0,p.y1])];
+    const xs=sortedStations([...profiles.flatMap(p=>[p.startX,p.endX]),...bores.flatMap(b=>[b.x0,b.x1])]);
+    const breaks=[...bands.flatMap(({a,b})=>[a.y,b.y]),...profiles.flatMap(p=>[p.y0,p.y1]),
+      ...bores.flatMap(b=>b.ring.map(([y])=>y))];
     const segments=rings.map(ring=>edgesOf(ring));
     for (const lines of segments) for (const [[x,y],[u,v]] of lines) {
       breaks.push(y);
@@ -485,8 +620,28 @@
       const a=difference(lo),b=difference(hi);
       if (a*b<0) breaks.push(lo+(hi-lo)*a/(a-b));
     }
+    // At a blind end the neighbouring tile can have a different top or soffit.
+    // Partition a shared wall wherever that face crosses the hexagon.
+    if (bores.length) {
+      const base=sortedStations(breaks);
+      for (let i=1;i<base.length;i++) {
+        const lo=base[i-1],hi=base[i],mid=(lo+hi)/2;
+        const active=bores.filter(b=>mid>b.y0 && mid<b.y1);
+        if (!active.length) continue;
+        const band=bands.find(({a,b})=>mid>a.y && mid<b.y);
+        for (const key of ['bottom','top']) {
+          const plane=y=>band.a[key]+(y-band.a.y)*(band.b[key]-band.a[key])/(band.b.y-band.a.y);
+          const candidates=[null,...profiles.filter(p=>p.face===key && mid>p.y0 && mid<p.y1)];
+          for (const p of candidates) for (const bore of active) for (const side of ['bottom','top']) {
+            const gap=y=>plane(y)+(key==='top'?1:-1)*profileDrop(p,y,state.depth)-bore.z(y,side);
+            const a=gap(lo),b=gap(hi);
+            if (a*b<0) breaks.push(lo+(hi-lo)*a/(a-b));
+          }
+        }
+      }
+    }
     const ys=sortedStations(breaks), rows=ys.map(()=>[]), tiles=[];
-    let grossProfile=0, voidVolume=0, volume=0;
+    let grossProfile=0, voidVolume=0, boreVolume=0, volume=0, layerCount=0;
     for (let i=1;i<ys.length;i++) {
       const y0=ys[i-1],y1=ys[i],mid=(y0+y1)/2;
       const {a,b}=bands.find(band=>mid>band.a.y && mid<band.b.y);
@@ -516,9 +671,19 @@
         grossProfile+=integrate(h0-level(y0,'top')+level(y0,'bottom'),h1-level(y1,'top')+level(y1,'bottom'));
         if (spans.slice(1).some(([lo,hi])=>x>lo && x<hi)) { voidVolume+=amount; continue; }
         if (Math.min(h0,h1)<-geometryTolerance || Math.max(h0,h1)<=geometryTolerance) throw new Error('Bij het plaatselijke randprofiel blijft onvoldoende beton over.');
-        volume+=amount;
+        const active=bores.filter(b=>x>b.x0 && x<b.x1 && mid>b.y0 && mid<b.y1);
+        const layers=concreteLayers(z,active);
+        for (const layer of layers) {
+          if (active.length && [y0,y1].some(y=>layer.high(y)-layer.low(y)<=geometryTolerance))
+            throw new Error('Zijboring raakt een plaatoppervlak. Verplaats het hart of verklein de boring.');
+          layer.index=layerCount++;
+        }
+        const drilled=active.reduce((total,b)=>total+integrate(b.z(y0,'top')-b.z(y0,'bottom'),
+          b.z(y1,'top')-b.z(y1,'bottom')),0);
+        boreVolume+=drilled;
+        volume+=amount-drilled;
         rows[i-1].push(l0,r0); rows[i].push(l1,r1);
-        tiles.push({i,l0,r0,l1,r1,z,index:tiles.length});
+        tiles.push({i,l0,r0,l1,r1,layers});
       }
     }
     if (!tiles.length) throw new Error('Na de sparingen blijft geen plaat over.');
@@ -526,12 +691,12 @@
     const vertices=rowStations.map((row,i)=>row.map(x=>({x,y:ys[i],levels:[]})));
     const edgeMap=new Map(),faces=[];
     for (const tile of tiles) {
-      const {i,l0,r0,l1,r1,z}=tile;
+      const {i,l0,r0,l1,r1,layers}=tile;
       const between=(row,lo,hi)=>vertices[row].slice(nearestIndex(rowStations[row],lo),1+nearestIndex(rowStations[row],hi));
       const loop=[...between(i-1,l0,r0),...between(i,l1,r1).reverse()];
       tile.loop=loop;
       for (const [p,q] of edgesOf(loop)) {
-        p.levels.push(z(p.y,'top'),z(p.y,'bottom'));
+        for (const layer of layers) p.levels.push(layer.low(p.y),layer.high(p.y));
         const k1=p.x+','+p.y,k2=q.x+','+q.y,key=k1<k2?k1+'|'+k2:k2+'|'+k1;
         if (!edgeMap.has(key)) edgeMap.set(key,[]);
         edgeMap.get(key).push({p,q,tile});
@@ -539,10 +704,10 @@
     }
     for (const row of vertices) for (const point of row) point.levels=sortedStations(point.levels);
     const point3=(p,z)=>[p.x,p.y,p.levels[nearestIndex(p.levels,z)]];
-    for (const {loop,z} of tiles) {
-      faces.push(loop.map(p=>point3(p,z(p.y,'top'))),loop.map(p=>point3(p,z(p.y,'bottom'))).reverse());
+    for (const {loop,layers} of tiles) for (const layer of layers) {
+      faces.push(loop.map(p=>point3(p,layer.high(p.y))),loop.map(p=>point3(p,layer.low(p.y))).reverse());
     }
-    const neighbours=tiles.map(()=>[]);
+    const neighbours=Array.from({length:layerCount},()=>[]);
     function wall(edge,low,high) {
       const {p,q}=edge;
       const column=v=>{
@@ -554,24 +719,31 @@
     }
     for (const sides of edgeMap.values()) {
       const [a,b]=sides;
-      const surface=(edge,key)=>y=>edge.tile.z(y,key);
-      if (!b) { wall(a,surface(a,'bottom'),surface(a,'top')); continue; }
+      if (!b) {
+        for (const {low,high} of a.tile.layers) wall(a,low,high);
+        continue;
+      }
       if (sides.length!==2) throw new Error('De plaatselijke details vormen geen eenduidige plaatrand.');
       const mid=(a.p.y+a.q.y)/2;
-      if (Math.min(a.tile.z(mid,'top'),b.tile.z(mid,'top'))-
-          Math.max(a.tile.z(mid,'bottom'),b.tile.z(mid,'bottom'))<=geometryTolerance)
-        throw new Error('De randdetails onderbreken de betondoorsnede.');
-      neighbours[a.tile.index].push(b.tile.index); neighbours[b.tile.index].push(a.tile.index);
-      for (const key of ['top','bottom']) {
-        const [lower,upper]=a.tile.z(mid,key)<=b.tile.z(mid,key)?[a,b]:[b,a];
-        if ([a.p,a.q].every(v=>adjacent(lower.tile.z(v.y,key),upper.tile.z(v.y,key)))) continue;
-        wall(key==='top'?upper:lower,surface(lower,key),surface(upper,key));
+      const heights=[...a.tile.layers,...b.tile.layers].flatMap(layer=>[layer.low,layer.high])
+        .sort((l,r)=>l(mid)-r(mid));
+      for (let j=1;j<heights.length;j++) {
+        const low=heights[j-1],high=heights[j],z=(low(mid)+high(mid))/2;
+        if (high(mid)-low(mid)<1e-10) continue;
+        const filled=edge=>edge.tile.layers.find(c=>c.low(mid)<z && z<c.high(mid));
+        const left=filled(a),right=filled(b);
+        if (left && right) {
+          neighbours[left.index].push(right.index); neighbours[right.index].push(left.index);
+        } else if (left || right) {
+          wall(left?a:b,low,high);
+        }
       }
     }
     const seen=new Set([0]),stack=[0];
     while (stack.length) for (const next of neighbours[stack.pop()]) if (!seen.has(next)) {seen.add(next);stack.push(next);}
-    if (seen.size!==tiles.length) throw new Error('De sparingen verdelen de plaat in losstaande elementen.');
-    return {faces,volume,voidVolume,grossProfile};
+    if (seen.size!==layerCount) throw new Error('De sparingen of randdetails verdelen de plaat in losstaande elementen.');
+    if (bores.length) checkBoreJunctions(faces);
+    return {faces,volume,voidVolume,boreVolume,grossProfile};
   }
 
   function build(input) {
@@ -581,10 +753,18 @@
     const {bands, channelCentreRow} = sectionBands(state,outline);
     const near = bands[0].a, far = bands.at(-1).b;
     const {openings,profiles}=planFeatures(state,outline);
-    const detailed=openings.length || profiles.length ? detailedSolid(state,outline,bands,openings,profiles) : null;
+    const bores=sideBoreGeometry(state,outline);
+    const detailed=openings.length || profiles.length || bores.length ?
+      detailedSolid(state,outline,bands,openings,profiles,bores) : null;
     const volumeM3 = detailed?.volume ?? integratedVolume(bands,r => r.top-r.bottom);
-    const sectionAt=x=>sectionAtX(state,outline,bands,openings,profiles,x);
-    const sectionRings=detailed?sectionAt(state.length/2):[sectionPolygon(bands)];
+    const sectionGroupsAt=x=>{
+      const active=bores.filter(b=>(x>b.x0 || x===0 && b.x0===0) &&
+        (x<b.x1 || x===state.length && b.x1===x));
+      return sectionBandsAtX(state,outline,bands,openings,profiles,x).flatMap(rows=>boredSection(rows,active));
+    };
+    const sectionAt=x=>sectionGroupsAt(x).flatMap(g=>[g.outer,...g.holes]);
+    const sectionGroups=sectionGroupsAt(state.length/2);
+    const sectionRings=sectionGroups.map(g=>g.outer);
     const endThicknessMm=[0,depth].map(y=>{
       const levels=sectionRings.flat().filter(([v])=>adjacent(v,y)).map(([,z])=>z);
       return levels.length ? Math.max(...levels)-Math.min(...levels) : null;
@@ -639,8 +819,8 @@
       rebateOutline:footprint(bands.filter(b => b.recessed)),
       edgeOutline:footprint(bands.filter(b => b.edge)), edgeAtFacade:[near.left,near.right],
       channelOutline:footprint(channelBands), dripOutline:footprint(bands.filter(b => b.inDrip)),
-      sectionRing:sectionRings[0]??[], sectionRings, sectionAt,
-      openingRings:openings, localProfileRings:profiles.map(p=>p.ring),
+      sectionRing:sectionRings[0]??[], sectionRings, sectionAt, sectionGroupsAt,sectionGroups,
+      openingRings:openings, localProfileRings:profiles.map(p=>p.ring),sideBoreRings:bores.map(b=>b.ring),
       endThicknessMm,
       baseThicknessMm:measured ? [109.2,65] : thicknessMode==='custom'?[near.top,far.top]:
         [thickness,thicknessMode === 'linear' ? state.freeThickness : thickness],
@@ -649,6 +829,7 @@
       areaM2:planArea(outline)/1e6,
       openingAreaM2, netAreaM2:planArea(outline)/1e6-openingAreaM2,
       openingVolumeM3:detailed?.voidVolume??0, localProfileVolumeM3:detailed?.grossProfile??0,
+      sideBoreVolumeM3:detailed?.boreVolume??0,
       upstandVolumeM3:integratedVolume(bands,r => r.upstand),
       rebateVolumeM3:integratedVolume(bands,r => r.rebateCut),
       edgeVolumeM3:integratedVolume(bands,r => r.edgeDrop),

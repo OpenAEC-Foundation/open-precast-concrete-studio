@@ -1,8 +1,8 @@
 /* Repeatable detail controls. Unfinished numbers are kept as text in the local working copy. */
 (function () {
   'use strict';
-  const kinds = ['openings','localProfiles'];
-  const names = {openings:'Sparing', localProfiles:'Randprofiel'};
+  const kinds = ['openings','localProfiles','sideBores'];
+  const names = {openings:'Sparing', localProfiles:'Randprofiel', sideBores:'Zijboring'};
   const get = id => document.getElementById(id);
   const fields = {
     kind:['Vorm', {rect:'Rechthoek',round:'Rond'}],
@@ -12,10 +12,13 @@
     face:['Vlak',{bottom:'Onderzijde',top:'Bovenzijde'}], inset:['Afstand tot rand (mm)'],
     reverse:['Hoogste profielmaat',{false:'Aan randzijde',true:'Aan plaatzijde'}],
     profile:['Profiel',{step:'Recht',bevel:'Verlopend'}],
-    startX:['Begin X (mm)'], endX:['Einde X (mm)'], height:['Hoogte (mm)']
+    startX:['Begin X (mm)'], endX:['Einde X (mm)'], height:['Hoogte (mm)'],
+    z:['Hart Z (mm)'],length:['Boordiepte X (mm)']
   };
   function control(row, key, value) {
-    const [caption, choices] = fields[key];
+    const bore = row.dataset.detail === 'sideBores';
+    const [caption, choices] = bore && key === 'side' ? ['Kopkant',{left:'Links',right:'Rechts'}] :
+      bore && key === 'diameter' ? ['Maat over de punten (mm)'] : fields[key];
     const label = document.createElement('label');
     label.textContent = key === 'width' && row.dataset.detail === 'openings' ? 'Breedte X (mm)' : caption;
     const input = document.createElement(choices ? 'select' : 'input');
@@ -45,7 +48,7 @@
     remove.setAttribute('aria-label', title.textContent + ' verwijderen');
     heading.append(title,remove);
     row.append(heading);
-    const pairs = group === 'openings'
+    const pairs = group === 'sideBores' ? [['side'],['y','z'],['length','diameter']] : group === 'openings'
       ? [['kind'],['x','y'],['width','depth'],['diameter']]
       : [['side','face'],['profile','operation'],['startX','endX'],['width','height'],['inset'],['reverse']];
     for (const keys of pairs) {
@@ -56,7 +59,7 @@
       row.append(pair);
     }
     if (group === 'openings') openingShape(row);
-    else row.querySelector('[data-keys="reverse"]').hidden = item.profile !== 'bevel';
+    if (group === 'localProfiles') row.querySelector('[data-keys="reverse"]').hidden = item.profile !== 'bevel';
     return row;
   }
   function openingShape(row) {
@@ -79,10 +82,34 @@
   function write(group, items) {
     get(group).replaceChildren(...(items ?? []).map((item,i)=>makeRow(group,item,i)));
   }
-  function defaultItem(group) {
+  function defaultItem(group,model) {
     const length = get('length').valueAsNumber || 3200;
     const depth = get('depth').valueAsNumber || 1600;
     const existing = read(group,true);
+    if (group === 'sideBores') {
+      const side = existing.length % 2 ? 'right' : 'left';
+      const reference = get('thicknessMode').value === 'reference';
+      const boreLength = Math.min(400,length/3);
+      if (reference && !existing.some(b=>b.side===side && Math.abs(b.y-2010)<32)) {
+        return {side,y:2010,z:-57.1,length:boreLength,diameter:32};
+      }
+      const groups = model?.sectionGroupsAt(side==='left' ? 0 : length) || [];
+      for (const fraction of [.5,.25,.75,.125,.875]) {
+        const y = Math.round(depth*fraction);
+        if (existing.some(b=>b.side===side && Math.abs(b.y-y)<(b.diameter+32)/2)) continue;
+        for (const {outer} of groups) {
+          const heights = [];
+          outer.forEach(([u,h],i)=>{
+            const [v,k]=outer[(i+1)%outer.length];
+            if ((u>y)!==(v>y)) heights.push(h+(k-h)*(y-u)/(v-u));
+          });
+          if (heights.length!==2) continue;
+          const z = Math.round((heights[0]+heights[1])*5)/10;
+          return {side,y,z,length:boreLength,diameter:Math.min(32,Math.floor(Math.abs(heights[1]-heights[0])/2))};
+        }
+      }
+      return {side,y:Math.round(depth/2),z:0,length:boreLength,diameter:32};
+    }
     if (group === 'openings') {
       const size = Math.min(200, Math.floor(Math.min(length,depth) / 5));
       const fractions = [.5,.25,.75,.125,.875,.375,.625];
@@ -116,11 +143,11 @@
     }
     return {side, startX, endX, width:Math.min(120,Math.floor(depth/4)),height:30,profile:'step',operation:'add'};
   }
-  function bind(onChange) {
-    for (const [group,button] of [['openings','add-opening'],['localProfiles','add-local-profile']]) {
+  function bind(onChange,getModel) {
+    for (const [group,button] of [['openings','add-opening'],['localProfiles','add-local-profile'],['sideBores','add-side-bore']]) {
       get(button).addEventListener('click', event => {
         const list = get(group);
-        const row = makeRow(group,defaultItem(group),list.children.length);
+        const row = makeRow(group,defaultItem(group,getModel()),list.children.length);
         list.append(row);
         onChange(event);
         row.querySelector('[data-key]').focus();

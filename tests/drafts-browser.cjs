@@ -41,8 +41,41 @@ async function checkVersionSixDraft(browser, url) {
   } finally { await context.close(); }
 }
 
+async function checkUnfinishedDetailsFrom07(browser,url) {
+  const context=await browser.newContext();
+  try {
+    const page=await context.newPage();
+    await page.goto(url);
+    await page.click('#add-opening');
+    await page.fill('[data-detail="openings"] [data-key="width"]','');
+    const key='openaec.precast.drafts.v3.incomplete';
+    const previous=await page.evaluate(key=>{
+      const rec=JSON.parse(PrecastDrafts.entries().find(x=>x.key===PrecastDrafts.current()).content);
+      rec.schema='open-precast-concrete-studio/0.6';
+      delete rec.element.sideBores;
+      delete rec.unfinished.sideBores;
+      localStorage.clear(); sessionStorage.clear();
+      const content=JSON.stringify(rec);
+      localStorage.setItem(key,JSON.stringify({content,savedAt:1}));
+      localStorage.setItem('openaec.precast.activeDraft.v3',key);
+      return content;
+    },key);
+    await page.reload();
+    const width=page.locator('[data-detail="openings"] [data-key="width"]');
+    assert.equal(await width.inputValue(),'');
+    assert.ok(await page.locator('#export-ifc').isDisabled());
+    await width.fill('200');
+    await page.click('#add-side-bore');
+    await page.reload();
+    assert.equal(await width.inputValue(),'200');
+    assert.equal(await page.locator('[data-detail="sideBores"]').count(),1);
+    assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).content,key),previous);
+  } finally { await context.close(); }
+}
+
 module.exports = async function checkDrafts(browser, url, directory) {
   await checkVersionSixDraft(browser,url);
+  await checkUnfinishedDetailsFrom07(browser,url);
   const context = await browser.newContext();
   try {
     const page = await context.newPage();

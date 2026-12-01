@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {build} = require('../src/model.js');
+const project = require('../src/project.js');
 require('../src/ifc.js');
 
 const directory = process.argv[2];
@@ -59,3 +60,6 @@ for (const [name, state] of Object.entries(cases)) {
   fs.writeFileSync(path.join(directory, name + '.json'), JSON.stringify(state));
 }
 assert.throws(() => PrecastIFC.export(initial, build(initial), 'not-an-identity'), /identiteit/);
+
+const hanger=project.decode(fs.readFileSync(path.join(__dirname,'../examples/BP-T01.opc.json'),'utf8'));
+fs.writeFileSync(path.join(directory,'hanger.ifc'),PrecastIFC.export(hanger.state,build(hanger.state),hanger.identity));

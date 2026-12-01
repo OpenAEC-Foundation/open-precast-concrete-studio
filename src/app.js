@@ -151,7 +151,7 @@
   function handleInvalid(message) {
     currentModel = null;
     get('cutout-row').hidden = true;
-    get('opening-volume-row').hidden = get('local-volume-row').hidden = true;
+    get('opening-volume-row').hidden = get('local-volume-row').hidden = get('bore-volume-row').hidden = true;
     get('drain-coordinates').hidden = true;
     get('drain-warning').textContent = '';
     for (const id of ['area-value','volume-value','mass-value','drop-value','drawing-size','end-values']) get(id).textContent = '—';
@@ -198,6 +198,8 @@
     get('cutout-value').textContent = format((model.channelVolumeM3 + model.dripVolumeM3 + model.rebateVolumeM3) * 1000, 3) + ' L';
     get('opening-volume-row').hidden = !state.openings.length;
     get('opening-volume').textContent = format(model.openingVolumeM3*1000,3)+' L';
+    get('bore-volume-row').hidden = !state.sideBores.length;
+    get('bore-volume').textContent = format(model.sideBoreVolumeM3*1000,3)+' L';
     get('local-volume-row').hidden = !state.localProfiles.length;
     get('local-volume').textContent = format(model.localProfileVolumeM3*1000,3)+' L';
     const outlet = model.reservations.drain;
@@ -390,7 +392,7 @@
     }
   }
 
-  PrecastDetailEditor.bind(updateField);
+  PrecastDetailEditor.bind(updateField,()=>currentModel);
   get('parameters').addEventListener('input', updateField);
   get('parameters').addEventListener('submit', event => event.preventDefault());
   get('supplier').addEventListener('input', updateField);
@@ -477,8 +479,12 @@
     const record = JSON.parse(content);
     const backup = record.manualProfile;
     if (record.schema !== PrecastProject.schema && record.unfinished && typeof record.unfinished === 'object') {
-      for (const key of PrecastDetailEditor.kinds) record.unfinished[key] = [];
-      record.unfinished.sectionProfile = '';
+      record.unfinished.sideBores = [];
+      if (record.schema !== 'open-precast-concrete-studio/0.6') {
+        record.unfinished.openings = [];
+        record.unfinished.localProfiles = [];
+        record.unfinished.sectionProfile = '';
+      }
     }
     const migrationFields = [];
     if (record.schema === 'open-precast-concrete-studio/0.3') {

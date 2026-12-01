@@ -1,52 +1,65 @@
 {
   "versions": [
-    "0.6.0",
-    "0.7.0"
+    "0.7.0",
+    "0.8.0"
   ],
   "summary": {
     "total": 838,
     "volume": {
       "compared": 254,
-      "improved": 59,
-      "worse": 3,
-      "unchanged": 192,
+      "improved": 5,
+      "worse": 0,
+      "unchanged": 249,
       "no-volume": 584,
       "previous": {
-        "totalAbsoluteErrorLitres": 50522.716459,
-        "exactMatches": 0,
-        "matchesWithinSourceTolerance": 9,
-        "withinOnePercent": 27
-      },
-      "updated": {
         "totalAbsoluteErrorLitres": 25050.676162,
         "exactMatches": 0,
         "matchesWithinSourceTolerance": 54,
         "withinOnePercent": 75
       },
+      "updated": {
+        "totalAbsoluteErrorLitres": 24744.239451,
+        "exactMatches": 0,
+        "matchesWithinSourceTolerance": 56,
+        "withinOnePercent": 78
+      },
       "errorChangeNoiseM3": 1e-08
     },
     "sections": {
       "count": 254,
-      "previousMatches": 153,
+      "previousMatches": 242,
       "updatedMatches": 242,
-      "improved": 89,
+      "improved": 0,
       "worse": 0,
-      "unchanged": 165,
+      "unchanged": 254,
       "casesByMatchCount": {
-        "improved": 24,
+        "improved": 0,
         "worse": 0,
-        "unchanged": 32
+        "unchanged": 56
       }
     },
     "probes": {
-      "count": 324,
-      "previousMatches": 118,
-      "updatedMatches": 320,
-      "improved": 202,
+      "count": 400,
+      "previousMatches": 335,
+      "updatedMatches": 387,
+      "improved": 52,
       "worse": 0,
-      "unchanged": 122,
+      "unchanged": 348,
       "casesByMatchCount": {
-        "improved": 45,
+        "improved": 5,
+        "worse": 0,
+        "unchanged": 43
+      }
+    },
+    "boreSections": {
+      "count": 12,
+      "previousMatches": 0,
+      "updatedMatches": 12,
+      "improved": 12,
+      "worse": 0,
+      "unchanged": 0,
+      "casesByMatchCount": {
+        "improved": 2,
         "worse": 0,
         "unchanged": 0
       }
@@ -57,13 +70,13 @@
       "id": "P0001",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.96578215,
+      "previousVolume": 2.87992155,
       "updatedVolume": 2.87992155,
       "expectedVolume": 2.879921222,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 85.860928,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000328,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000328,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -108,7 +121,7 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
@@ -144,9 +157,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 962.5,
           "yMm": 2914.3
@@ -184,9 +197,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3265,
           "yMm": 334.65
@@ -220,9 +233,9 @@
         "planAreaM2": {
           "expected": 9.5997385,
           "tolerance": 1e-05,
-          "previous": 9.8859405,
+          "previous": 9.5997385,
           "updated": 9.5997385,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -231,13 +244,13 @@
       "id": "P0002",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.92075395,
+      "previousVolume": 2.857281918,
       "updatedVolume": 2.857281918,
       "expectedVolume": 2.857281824,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 63.472126,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 9.4e-05,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 9.4e-05,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -282,7 +295,7 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
@@ -318,9 +331,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 800.35,
           "yMm": 2942.5
@@ -358,9 +371,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3220.7,
           "yMm": 362.4995
@@ -394,9 +407,9 @@
         "planAreaM2": {
           "expected": 9.5242731,
           "tolerance": 1e-05,
-          "previous": 9.7358465,
+          "previous": 9.52427306,
           "updated": 9.52427306,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -405,13 +418,13 @@
       "id": "P0003",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.366683501,
+      "previousVolume": 3.159743656,
       "updatedVolume": 3.159743656,
       "expectedVolume": 3.159743191,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 206.94031,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000465,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000465,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -456,15 +469,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 200.0005,
           "yMm": 745
@@ -532,9 +545,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3030.001,
           "yMm": 69.9985
@@ -568,9 +581,9 @@
         "planAreaM2": {
           "expected": 10.5324789,
           "tolerance": 1e-05,
-          "previous": 11.222278335,
+          "previous": 10.532478855,
           "updated": 10.532478855,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -579,13 +592,13 @@
       "id": "P0004",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.9747952,
+      "previousVolume": 2.8106385,
       "updatedVolume": 2.8106385,
       "expectedVolume": 2.810638842,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 164.156358,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000342,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000342,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -630,15 +643,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 693.75,
           "yMm": 2935
@@ -676,9 +689,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2332.85,
           "yMm": 10
@@ -742,9 +755,9 @@
         "planAreaM2": {
           "expected": 9.368795,
           "tolerance": 1e-05,
-          "previous": 9.915984,
+          "previous": 9.368795,
           "updated": 9.368795,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -753,13 +766,13 @@
       "id": "P0005",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 5.09613,
+      "previousVolume": 5.084622915,
       "updatedVolume": 5.084622915,
       "expectedVolume": 5.084623221,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 11.506779,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000306,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000306,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -804,15 +817,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 47.518,
           "yMm": 1691.667
@@ -880,9 +893,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 9440,
           "yMm": 1691.667
@@ -916,9 +929,9 @@
         "planAreaM2": {
           "expected": 16.9487431,
           "tolerance": 1e-05,
-          "previous": 16.9871,
+          "previous": 16.94874305,
           "updated": 16.94874305,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -927,13 +940,13 @@
       "id": "P0006",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.59775,
+      "previousVolume": 3.2781,
       "updatedVolume": 3.2781,
       "expectedVolume": 3.278099855,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 319.650145,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000145,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000145,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -978,15 +991,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 350,
           "yMm": 730
@@ -1054,9 +1067,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3327.5,
           "yMm": 30
@@ -1090,9 +1103,9 @@
         "planAreaM2": {
           "expected": 10.927,
           "tolerance": 1e-05,
-          "previous": 11.9925,
+          "previous": 10.927,
           "updated": 10.927,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -1101,13 +1114,13 @@
       "id": "P0007",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.365983151,
+      "previousVolume": 3.159072103,
       "updatedVolume": 3.159072103,
       "expectedVolume": 3.159071449,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 206.911702,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000654,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000654,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -1152,15 +1165,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 200.0005,
           "yMm": 2590
@@ -1228,9 +1241,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3029.651,
           "yMm": 3265
@@ -1264,9 +1277,9 @@
         "planAreaM2": {
           "expected": 10.5302403,
           "tolerance": 1e-05,
-          "previous": 11.219943835,
+          "previous": 10.530240345,
           "updated": 10.530240345,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -1275,13 +1288,13 @@
       "id": "P0008",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.5985249,
+      "previousVolume": 3.281064918,
       "updatedVolume": 3.281064918,
       "expectedVolume": 3.281064691,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 317.460209,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000227,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000227,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -1326,15 +1339,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 362.4995,
           "yMm": 30
@@ -1372,9 +1385,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3088.53,
           "yMm": 367.3291
@@ -1382,9 +1395,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3088.53,
           "yMm": 1417.3052
@@ -1402,9 +1415,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3342.5,
           "yMm": 730
@@ -1438,9 +1451,9 @@
         "planAreaM2": {
           "expected": 10.9368831,
           "tolerance": 1e-05,
-          "previous": 11.995083,
+          "previous": 10.93688306,
           "updated": 10.93688306,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -1449,13 +1462,13 @@
       "id": "P0009",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.9664825,
+      "previousVolume": 2.880593681,
       "updatedVolume": 2.880593681,
       "expectedVolume": 2.880593424,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 85.889076,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000257,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000257,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -1500,15 +1513,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 69.9985,
           "yMm": 335
@@ -1546,9 +1559,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2372.5,
           "yMm": 2915.0005
@@ -1612,9 +1625,9 @@
         "planAreaM2": {
           "expected": 9.6019789,
           "tolerance": 1e-05,
-          "previous": 9.888275,
+          "previous": 9.601978935,
           "updated": 9.601978935,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -1623,13 +1636,13 @@
       "id": "P0010",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.0796758,
+      "previousVolume": 2.8100385,
       "updatedVolume": 2.8100385,
       "expectedVolume": 2.810038647,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 269.637153,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000147,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000147,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -1674,15 +1687,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 65,
           "yMm": 2282.85
@@ -1750,9 +1763,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2990,
           "yMm": 693.75
@@ -1786,9 +1799,9 @@
         "planAreaM2": {
           "expected": 9.366795,
           "tolerance": 1e-05,
-          "previous": 10.265586,
+          "previous": 9.366795,
           "updated": 9.366795,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -1797,13 +1810,13 @@
       "id": "P0011",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.91525,
+      "previousVolume": 2.8461,
       "updatedVolume": 2.8461,
       "expectedVolume": 2.846100047,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 69.149953,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 4.7e-05,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 4.7e-05,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -1848,7 +1861,7 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
@@ -1884,9 +1897,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 935,
           "yMm": 50
@@ -1924,9 +1937,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3220,
           "yMm": 2627.5
@@ -1960,9 +1973,9 @@
         "planAreaM2": {
           "expected": 9.487,
           "tolerance": 1e-05,
-          "previous": 9.7175,
+          "previous": 9.487,
           "updated": 9.487,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -1971,13 +1984,13 @@
       "id": "P0012",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 6.19563195,
+      "previousVolume": 6.17143095,
       "updatedVolume": 6.17143095,
       "expectedVolume": 6.171431153,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 24.200797,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000203,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000203,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -2022,15 +2035,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 295.35,
           "yMm": 50
@@ -2098,9 +2111,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5810.7,
           "yMm": 3185
@@ -2134,9 +2147,9 @@
         "planAreaM2": {
           "expected": 20.5714365,
           "tolerance": 1e-05,
-          "previous": 20.6521065,
+          "previous": 20.5714365,
           "updated": 20.5714365,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -2145,13 +2158,13 @@
       "id": "P0013",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.03107405,
+      "previousVolume": 5.09955405,
       "updatedVolume": 5.09955405,
       "expectedVolume": 5.099553882,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1931.520168,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000168,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000168,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -2196,15 +2209,15 @@
         }
       ],
       "probeCount": 7,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 7,
       "updatedProbeMatches": 7,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1280,
           "yMm": 3046.8
@@ -2222,9 +2235,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1290.465,
           "yMm": 1876.6748
@@ -2232,9 +2245,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1290.465,
           "yMm": 3365.9626
@@ -2298,9 +2311,9 @@
         "planAreaM2": {
           "expected": 16.9985135,
           "tolerance": 1e-05,
-          "previous": 23.4369135,
+          "previous": 16.9985135,
           "updated": 16.9985135,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -2309,13 +2322,13 @@
       "id": "P0014",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 5.414678968,
+      "previousVolume": 4.356132064,
       "updatedVolume": 4.356132064,
       "expectedVolume": 4.356131928,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1058.54704,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000136,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000136,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -2360,15 +2373,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 294.65,
           "yMm": 70
@@ -2406,9 +2419,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4297.8235,
           "yMm": 720
@@ -2416,9 +2429,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4598.7684,
           "yMm": 371.205
@@ -2426,9 +2439,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4598.7684,
           "yMm": 1432.26
@@ -2472,9 +2485,9 @@
         "planAreaM2": {
           "expected": 14.5204402,
           "tolerance": 1e-05,
-          "previous": 18.048929895,
+          "previous": 14.520440215,
           "updated": 14.520440215,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -2483,13 +2496,13 @@
       "id": "P0015",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.01702595,
+      "previousVolume": 5.09318595,
       "updatedVolume": 5.09318595,
       "expectedVolume": 5.093186548,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1923.839402,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000598,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000598,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -2534,7 +2547,7 @@
         }
       ],
       "probeCount": 7,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 7,
       "updatedProbeMatches": 7,
       "probeReadings": [
         {
@@ -2570,9 +2583,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4165,
           "yMm": 1252.5
@@ -2580,9 +2593,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4557.465,
           "yMm": 485.4141
@@ -2590,9 +2603,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4557.465,
           "yMm": 1872.9252
@@ -2636,9 +2649,9 @@
         "planAreaM2": {
           "expected": 16.9772865,
           "tolerance": 1e-05,
-          "previous": 23.3900865,
+          "previous": 16.9772865,
           "updated": 16.9772865,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -2647,13 +2660,13 @@
       "id": "P0016",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 6.1948875,
+      "previousVolume": 6.1707075,
       "updatedVolume": 6.1707075,
       "expectedVolume": 6.170707661,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 24.179839,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000161,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000161,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -2698,15 +2711,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 6,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 295,
           "yMm": 50
@@ -2774,9 +2787,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5810,
           "yMm": 3185
@@ -2810,9 +2823,9 @@
         "planAreaM2": {
           "expected": 20.569025,
           "tolerance": 1e-05,
-          "previous": 20.649625,
+          "previous": 20.569025,
           "updated": 20.569025,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -2821,13 +2834,13 @@
       "id": "P0017",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 5.415368819,
+      "previousVolume": 4.356792515,
       "updatedVolume": 4.356792515,
       "expectedVolume": 4.356792675,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1058.576144,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.00016,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.00016,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -2872,15 +2885,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1196.5235,
           "yMm": 720
@@ -2888,9 +2901,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1302.3261,
           "yMm": 371.205
@@ -2898,9 +2911,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1302.3261,
           "yMm": 1432.26
@@ -2948,9 +2961,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5200.047,
           "yMm": 70
@@ -2984,9 +2997,9 @@
         "planAreaM2": {
           "expected": 14.5226417,
           "tolerance": 1e-05,
-          "previous": 18.051229395,
+          "previous": 14.522641715,
           "updated": 14.522641715,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -2995,13 +3008,13 @@
       "id": "P0018",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 5.415617165,
+      "previousVolume": 4.356658606,
       "updatedVolume": 4.356658606,
       "expectedVolume": 4.356659235,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1058.95793,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000629,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000629,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -3046,15 +3059,15 @@
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1197,
           "yMm": 720
@@ -3062,9 +3075,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1302.3859,
           "yMm": 371.205
@@ -3072,9 +3085,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1302.3859,
           "yMm": 1432.26
@@ -3122,9 +3135,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5200.6495,
           "yMm": 70
@@ -3158,9 +3171,9 @@
         "planAreaM2": {
           "expected": 14.5221954,
           "tolerance": 1e-05,
-          "previous": 18.052057215,
+          "previous": 14.522195355,
           "updated": 14.522195355,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -3169,13 +3182,13 @@
       "id": "P0019",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.0322175,
+      "previousVolume": 5.1006975,
       "updatedVolume": 5.1006975,
       "expectedVolume": 5.100697674,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1931.519826,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000174,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000174,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
@@ -3220,7 +3233,7 @@
         }
       ],
       "probeCount": 7,
-      "previousProbeMatches": 4,
+      "previousProbeMatches": 7,
       "updatedProbeMatches": 7,
       "probeReadings": [
         {
@@ -3256,9 +3269,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4165,
           "yMm": 3047.5
@@ -3276,9 +3289,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4557.465,
           "yMm": 1876.98
@@ -3286,9 +3299,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 300.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4557.465,
           "yMm": 3366.51
@@ -3322,9 +3335,9 @@
         "planAreaM2": {
           "expected": 17.002325,
           "tolerance": 1e-05,
-          "previous": 23.440725,
+          "previous": 17.002325,
           "updated": 17.002325,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -3333,66 +3346,66 @@
       "id": "P0020",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.161536,
+      "previousVolume": 1.655591227,
       "updatedVolume": 1.655591227,
       "expectedVolume": 1.692093576,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 469.442424,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 36.502349,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 36.502349,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 253.358,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 253.35774635,
           "updated": 253.35774635,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 260
         },
         {
           "expected": 239.714,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 239.71395374,
           "updated": 239.71395374,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 740
         },
         {
           "expected": 220.385,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 220.385247542,
           "updated": 220.385247542,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1420
         },
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1780
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 254.3242,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 254.324182,
           "updated": 254.324182,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 226
@@ -3400,9 +3413,9 @@
         {
           "expected": 235.9619,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 235.961911,
           "updated": 235.961911,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 872
@@ -3410,9 +3423,9 @@
         {
           "expected": 216.2921,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 216.29211,
           "updated": 216.29211,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 1564
@@ -3420,9 +3433,9 @@
         {
           "expected": 254.3242,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 254.324182,
           "updated": 254.324182,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 226
@@ -3430,9 +3443,9 @@
         {
           "expected": 235.9619,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 235.961911,
           "updated": 235.961911,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 872
@@ -3440,9 +3453,9 @@
         {
           "expected": 216.2921,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 216.29211,
           "updated": 216.29211,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 1564
@@ -3487,66 +3500,66 @@
       "id": "P0021",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.68030464,
+      "previousVolume": 2.045193708,
       "updatedVolume": 2.045193708,
       "expectedVolume": 2.090988629,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 589.316011,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 45.794921,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 45.794921,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 212.814,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 212.814188996,
           "updated": 212.814188996,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 322.4
         },
         {
           "expected": 225.772,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 225.771549695,
           "updated": 225.771549695,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 917.6
         },
         {
           "expected": 244.128,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 244.127810685,
           "updated": 244.127810685,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1760.8
         },
         {
           "expected": 253.846,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 253.845831209,
           "updated": 253.845831209,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2207.2
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 197.72,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 197.72,
           "updated": 197.72,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 280.24
@@ -3554,9 +3567,9 @@
         {
           "expected": 229.3348,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 229.334824,
           "updated": 229.334824,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 1081.28
@@ -3564,9 +3577,9 @@
         {
           "expected": 248.015,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 248.015019,
           "updated": 248.015019,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 1939.36
@@ -3574,9 +3587,9 @@
         {
           "expected": 197.72,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 197.72,
           "updated": 197.72,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 280.24
@@ -3584,9 +3597,9 @@
         {
           "expected": 229.3348,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 229.334824,
           "updated": 229.334824,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 1081.28
@@ -3594,9 +3607,9 @@
         {
           "expected": 248.015,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 248.015019,
           "updated": 248.015019,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 1939.36
@@ -3641,17 +3654,17 @@
       "id": "P0022",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.3829,
+      "previousVolume": 1.898975868,
       "updatedVolume": 1.898975868,
       "expectedVolume": 1.909342839,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 473.557161,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 10.366971,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 10.366971,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 2,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
@@ -3666,18 +3679,18 @@
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 240.5
         },
         {
           "expected": 247.773,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 247.772540864,
           "updated": 247.772540864,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 461.5
         },
@@ -3692,7 +3705,7 @@
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 2,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
@@ -3708,9 +3721,9 @@
         {
           "expected": 207.2,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 207.2,
           "updated": 207.2,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2784.75,
           "yMm": 283.4
@@ -3718,9 +3731,9 @@
         {
           "expected": 265.107,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 265.10704,
           "updated": 265.10704,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2784.75,
           "yMm": 508.3
@@ -3738,9 +3751,9 @@
         {
           "expected": 207.2,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 207.2,
           "updated": 207.2,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 9834.75,
           "yMm": 283.4
@@ -3748,9 +3761,9 @@
         {
           "expected": 265.107,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 265.10704,
           "updated": 265.10704,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 9834.75,
           "yMm": 508.3
@@ -3795,66 +3808,66 @@
       "id": "P0023",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 4.5379575,
+      "previousVolume": 3.543235108,
       "updatedVolume": 3.543235108,
       "expectedVolume": 3.573185624,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 964.771876,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 29.950516,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 29.950516,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 327.425,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.425472246,
           "updated": 327.425472246,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 299
         },
         {
           "expected": 314.487,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 314.486724377,
           "updated": 314.486724377,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 851
         },
         {
           "expected": 296.157,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 296.156831562,
           "updated": 296.156831562,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1633
         },
         {
           "expected": 257,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 257.0,
           "updated": 257.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2047
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 328.3419,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 328.341967,
           "updated": 328.341967,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1183.815,
           "yMm": 259.9
@@ -3862,9 +3875,9 @@
         {
           "expected": 310.9286,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 310.928569,
           "updated": 310.928569,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1183.815,
           "yMm": 1002.8
@@ -3872,9 +3885,9 @@
         {
           "expected": 292.2752,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 292.275207,
           "updated": 292.275207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1183.815,
           "yMm": 1798.6
@@ -3882,9 +3895,9 @@
         {
           "expected": 328.3419,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 328.341967,
           "updated": 328.341967,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4180.815,
           "yMm": 259.9
@@ -3892,9 +3905,9 @@
         {
           "expected": 310.9286,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 310.928569,
           "updated": 310.928569,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4180.815,
           "yMm": 1002.8
@@ -3902,9 +3915,9 @@
         {
           "expected": 292.2752,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 292.275207,
           "updated": 292.275207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4180.815,
           "yMm": 1798.6
@@ -3949,66 +3962,66 @@
       "id": "P0024",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 4.0382825,
+      "previousVolume": 3.1530891,
       "updatedVolume": 3.1530891,
       "expectedVolume": 3.177656874,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 860.625626,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 24.567774,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 24.567774,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 327.425,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.425472246,
           "updated": 327.425472246,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 299
         },
         {
           "expected": 314.487,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 314.486724377,
           "updated": 314.486724377,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 851
         },
         {
           "expected": 296.157,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 296.156831562,
           "updated": 296.156831562,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1633
         },
         {
           "expected": 257,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 257.0,
           "updated": 257.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2047
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 328.3419,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 328.341967,
           "updated": 328.341967,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1053.465,
           "yMm": 259.9
@@ -4016,9 +4029,9 @@
         {
           "expected": 310.9286,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 310.928569,
           "updated": 310.928569,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1053.465,
           "yMm": 1002.8
@@ -4026,9 +4039,9 @@
         {
           "expected": 292.2752,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 292.275207,
           "updated": 292.275207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1053.465,
           "yMm": 1798.6
@@ -4036,9 +4049,9 @@
         {
           "expected": 328.3419,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 328.341967,
           "updated": 328.341967,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3720.465,
           "yMm": 259.9
@@ -4046,9 +4059,9 @@
         {
           "expected": 310.9286,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 310.928569,
           "updated": 310.928569,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3720.465,
           "yMm": 1002.8
@@ -4056,9 +4069,9 @@
         {
           "expected": 292.2752,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 292.275207,
           "updated": 292.275207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3720.465,
           "yMm": 1798.6
@@ -4103,43 +4116,43 @@
       "id": "P0025",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.0743267,
+      "previousVolume": 1.607861784,
       "updatedVolume": 1.607861784,
       "expectedVolume": 1.636807266,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 437.519434,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 28.945482,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 28.945482,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 1,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 312,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 312.0,
           "updated": 312.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 87.1
         },
         {
           "expected": 257,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 257.0,
           "updated": 257.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 247.9
         },
         {
           "expected": 319.277,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 319.277056836,
           "updated": 319.277056836,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 475.7
         },
@@ -4154,15 +4167,15 @@
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 312,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 312.0,
           "updated": 312.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1857.606,
           "yMm": 75.71
@@ -4170,9 +4183,9 @@
         {
           "expected": 289.5539,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 289.553911,
           "updated": 289.553911,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1857.606,
           "yMm": 292.12
@@ -4180,9 +4193,9 @@
         {
           "expected": 327.0875,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.087519,
           "updated": 327.087519,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1857.606,
           "yMm": 523.94
@@ -4190,9 +4203,9 @@
         {
           "expected": 312,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 312.0,
           "updated": 312.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6560.406,
           "yMm": 75.71
@@ -4200,9 +4213,9 @@
         {
           "expected": 289.5539,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 289.553911,
           "updated": 289.553911,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6560.406,
           "yMm": 292.12
@@ -4210,9 +4223,9 @@
         {
           "expected": 327.0875,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.087519,
           "updated": 327.087519,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6560.406,
           "yMm": 523.94
@@ -4257,43 +4270,43 @@
       "id": "P0026",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.080149,
+      "previousVolume": 1.612374792,
       "updatedVolume": 1.612374792,
       "expectedVolume": 1.612374759,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 467.774241,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 3.3e-05,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 3.3e-05,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 1,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 312,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 312.0,
           "updated": 312.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 87.1
         },
         {
           "expected": 257,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 257.0,
           "updated": 257.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 247.9
         },
         {
           "expected": 319.277,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 319.277056836,
           "updated": 319.277056836,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 475.7
         },
@@ -4308,15 +4321,15 @@
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 312,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 312.0,
           "updated": 312.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1862.82,
           "yMm": 75.71
@@ -4324,9 +4337,9 @@
         {
           "expected": 289.5539,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 289.553911,
           "updated": 289.553911,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1862.82,
           "yMm": 292.12
@@ -4334,9 +4347,9 @@
         {
           "expected": 327.0875,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.087519,
           "updated": 327.087519,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1862.82,
           "yMm": 523.94
@@ -4344,9 +4357,9 @@
         {
           "expected": 312,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 312.0,
           "updated": 312.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6578.82,
           "yMm": 75.71
@@ -4354,9 +4367,9 @@
         {
           "expected": 289.5539,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 289.553911,
           "updated": 289.553911,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6578.82,
           "yMm": 292.12
@@ -4364,9 +4377,9 @@
         {
           "expected": 327.0875,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.087519,
           "updated": 327.087519,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6578.82,
           "yMm": 523.94
@@ -4411,66 +4424,66 @@
       "id": "P0027",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.2285,
+      "previousVolume": 0.945893978,
       "updatedVolume": 0.945893978,
       "expectedVolume": 0.974168538,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 254.331462,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 28.27456,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 28.27456,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 254.296,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 254.295649548,
           "updated": 254.295649548,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 204.75
         },
         {
           "expected": 239.564,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 239.563785435,
           "updated": 239.563785435,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 582.75
         },
         {
           "expected": 218.694,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 218.693644607,
           "updated": 218.693644607,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1118.25
         },
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1401.75
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 255.3391,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 255.339157,
           "updated": 255.339157,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 592.5,
           "yMm": 177.975
@@ -4478,9 +4491,9 @@
         {
           "expected": 235.5125,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 235.512523,
           "updated": 235.512523,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 592.5,
           "yMm": 686.7
@@ -4488,9 +4501,9 @@
         {
           "expected": 214.2741,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 214.274085,
           "updated": 214.274085,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 592.5,
           "yMm": 1231.65
@@ -4498,9 +4511,9 @@
         {
           "expected": 255.3391,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 255.339157,
           "updated": 255.339157,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2092.5,
           "yMm": 177.975
@@ -4508,9 +4521,9 @@
         {
           "expected": 235.5125,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 235.512523,
           "updated": 235.512523,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2092.5,
           "yMm": 686.7
@@ -4518,9 +4531,9 @@
         {
           "expected": 214.2741,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 214.274085,
           "updated": 214.274085,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2092.5,
           "yMm": 1231.65
@@ -4565,66 +4578,66 @@
       "id": "P0028",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.6010504,
+      "previousVolume": 2.00285771,
       "updatedVolume": 2.00285771,
       "expectedVolume": 2.031035447,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 570.014953,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 28.177737,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 28.177737,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 204.1
         },
         {
           "expected": 223.583,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 223.582735695,
           "updated": 223.582735695,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 580.9
         },
         {
           "expected": 244.478,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 244.47784997,
           "updated": 244.47784997,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1114.7
         },
         {
           "expected": 255.54,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 255.539969292,
           "updated": 255.539969292,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1397.3
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1258.47,
           "yMm": 177.41
@@ -4632,9 +4645,9 @@
         {
           "expected": 227.6388,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 227.638846,
           "updated": 227.638846,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1258.47,
           "yMm": 684.52
@@ -4642,9 +4655,9 @@
         {
           "expected": 248.9027,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 248.902698,
           "updated": 248.902698,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1258.47,
           "yMm": 1227.74
@@ -4652,9 +4665,9 @@
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4444.47,
           "yMm": 177.41
@@ -4662,9 +4675,9 @@
         {
           "expected": 227.6388,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 227.638846,
           "updated": 227.638846,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4444.47,
           "yMm": 684.52
@@ -4672,9 +4685,9 @@
         {
           "expected": 248.9027,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 248.902698,
           "updated": 248.902698,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4444.47,
           "yMm": 1227.74
@@ -4719,17 +4732,17 @@
       "id": "P0029",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 0.60523008,
+      "previousVolume": 0.486783782,
       "updatedVolume": 0.486783782,
       "expectedVolume": 0.495408415,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 109.821665,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 8.624633,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 8.624633,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 2,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
@@ -4744,18 +4757,18 @@
         {
           "expected": 235.239,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 235.239128492,
           "updated": 235.239128492,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 207.2
         },
         {
           "expected": 182,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 182.0,
           "updated": 182.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 397.6
         },
@@ -4770,7 +4783,7 @@
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 2,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
@@ -4786,9 +4799,9 @@
         {
           "expected": 222.5707,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 222.570719,
           "updated": 222.570719,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 244.16
@@ -4796,9 +4809,9 @@
         {
           "expected": 293.9733,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 293.973333,
           "updated": 293.973333,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 820.968,
           "yMm": 437.92
@@ -4816,9 +4829,9 @@
         {
           "expected": 222.5707,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 222.570719,
           "updated": 222.570719,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 244.16
@@ -4826,9 +4839,9 @@
         {
           "expected": 293.9733,
           "tolerance": 0.1,
-          "previous": 312.0,
+          "previous": 293.973333,
           "updated": 293.973333,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2899.368,
           "yMm": 437.92
@@ -4873,66 +4886,66 @@
       "id": "P0030",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 6.165703125,
+      "previousVolume": 4.817975042,
       "updatedVolume": 4.817975042,
       "expectedVolume": 4.85774974,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1307.953385,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 39.774698,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 39.774698,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 289.125,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 289.125058967,
           "updated": 289.125058967,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 406.25
         },
         {
           "expected": 301.394,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 301.394093634,
           "updated": 301.394093634,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1156.25
         },
         {
           "expected": 318.775,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 318.775226077,
           "updated": 318.775226077,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2218.75
         },
         {
           "expected": 327.977,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.977002077,
           "updated": 327.977002077,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2781.25
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 288.256,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 288.256002,
           "updated": 288.256002,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1183.815,
           "yMm": 353.125
@@ -4940,9 +4953,9 @@
         {
           "expected": 304.7681,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 304.768078,
           "updated": 304.768078,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1183.815,
           "yMm": 1362.5
@@ -4950,9 +4963,9 @@
         {
           "expected": 322.4559,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 322.455936,
           "updated": 322.455936,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1183.815,
           "yMm": 2443.75
@@ -4960,9 +4973,9 @@
         {
           "expected": 288.256,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 288.256002,
           "updated": 288.256002,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4180.815,
           "yMm": 353.125
@@ -4970,9 +4983,9 @@
         {
           "expected": 304.7681,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 304.768078,
           "updated": 304.768078,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4180.815,
           "yMm": 1362.5
@@ -4980,9 +4993,9 @@
         {
           "expected": 322.4559,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 322.455936,
           "updated": 322.455936,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4180.815,
           "yMm": 2443.75
@@ -5027,66 +5040,66 @@
       "id": "P0031",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 5.486796875,
+      "previousVolume": 4.28746728,
       "updatedVolume": 4.28746728,
       "expectedVolume": 4.320733615,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 1166.06326,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 33.266335,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 33.266335,
       "updatedVolumeMatch": false,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 289.125,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 289.125058967,
           "updated": 289.125058967,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 406.25
         },
         {
           "expected": 301.394,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 301.394093634,
           "updated": 301.394093634,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1156.25
         },
         {
           "expected": 318.775,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 318.775226077,
           "updated": 318.775226077,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2218.75
         },
         {
           "expected": 327.977,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 327.977002077,
           "updated": 327.977002077,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2781.25
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 288.256,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 288.256002,
           "updated": 288.256002,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1053.465,
           "yMm": 353.125
@@ -5094,9 +5107,9 @@
         {
           "expected": 304.7681,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 304.768078,
           "updated": 304.768078,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1053.465,
           "yMm": 1362.5
@@ -5104,9 +5117,9 @@
         {
           "expected": 322.4559,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 322.455936,
           "updated": 322.455936,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1053.465,
           "yMm": 2443.75
@@ -5114,9 +5127,9 @@
         {
           "expected": 288.256,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 288.256002,
           "updated": 288.256002,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3720.465,
           "yMm": 353.125
@@ -5124,9 +5137,9 @@
         {
           "expected": 304.7681,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 304.768078,
           "updated": 304.768078,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3720.465,
           "yMm": 1362.5
@@ -5134,9 +5147,9 @@
         {
           "expected": 322.4559,
           "tolerance": 0.1,
-          "previous": 395.0,
+          "previous": 322.455936,
           "updated": 322.455936,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3720.465,
           "yMm": 2443.75
@@ -5181,66 +5194,66 @@
       "id": "P0032",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.4423928,
+      "previousVolume": 2.941493039,
       "updatedVolume": 2.941493039,
       "expectedVolume": 2.941493327,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 500.899473,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000288,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000288,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 290.908,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.908271898,
           "updated": 290.908271898,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 414.7
         },
         {
           "expected": 296.145,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 296.145071443,
           "updated": 296.145071443,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1180.3
         },
         {
           "expected": 303.564,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 303.563871555,
           "updated": 303.563871555,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2264.9
         },
         {
           "expected": 307.491,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.491471809,
           "updated": 307.491471809,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2839.1
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 40,
           "yMm": 2147.5
@@ -5248,9 +5261,9 @@
         {
           "expected": 290.5373,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.537332,
           "updated": 290.537332,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 777.36,
           "yMm": 360.47
@@ -5258,9 +5271,9 @@
         {
           "expected": 297.5852,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.585192,
           "updated": 297.585192,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 777.36,
           "yMm": 1390.84
@@ -5268,9 +5281,9 @@
         {
           "expected": 305.1349,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.134912,
           "updated": 305.134912,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 777.36,
           "yMm": 2494.58
@@ -5278,9 +5291,9 @@
         {
           "expected": 290.5373,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.537332,
           "updated": 290.537332,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2745.36,
           "yMm": 360.47
@@ -5288,9 +5301,9 @@
         {
           "expected": 297.5852,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.585192,
           "updated": 297.585192,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2745.36,
           "yMm": 1390.84
@@ -5298,9 +5311,9 @@
         {
           "expected": 305.1349,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.134912,
           "updated": 305.134912,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2745.36,
           "yMm": 2494.58
@@ -5308,9 +5321,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3152.5,
           "yMm": 2147.5
@@ -5344,9 +5357,9 @@
         "planAreaM2": {
           "expected": 9.764725,
           "tolerance": 1e-05,
-          "previous": 10.4632,
+          "previous": 9.764725,
           "updated": 9.764725,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -5355,66 +5368,66 @@
       "id": "P0033",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.2051,
+      "previousVolume": 6.529904441,
       "updatedVolume": 6.529904441,
       "expectedVolume": 6.529904595,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 675.195405,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000154,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000154,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 307.101,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.100597601,
           "updated": 307.100597601,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 390
         },
         {
           "expected": 301.833,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 301.833441419,
           "updated": 301.833441419,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1110
         },
         {
           "expected": 294.372,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 294.371636335,
           "updated": 294.371636335,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2130
         },
         {
           "expected": 290.421,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.421269009,
           "updated": 290.421269009,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2670
         }
       ],
       "probeCount": 7,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 7,
       "updatedProbeMatches": 7,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 107.5,
           "yMm": 562.5
@@ -5422,9 +5435,9 @@
         {
           "expected": 307.4737,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.473688,
           "updated": 307.473688,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1730.1,
           "yMm": 339
@@ -5432,9 +5445,9 @@
         {
           "expected": 300.385,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.384973,
           "updated": 300.384973,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1730.1,
           "yMm": 1308
@@ -5442,9 +5455,9 @@
         {
           "expected": 292.7915,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.791489,
           "updated": 292.791489,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1730.1,
           "yMm": 2346
@@ -5452,9 +5465,9 @@
         {
           "expected": 307.4737,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.473688,
           "updated": 307.473688,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6110.1,
           "yMm": 339
@@ -5462,9 +5475,9 @@
         {
           "expected": 300.385,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.384973,
           "updated": 300.384973,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6110.1,
           "yMm": 1308
@@ -5472,9 +5485,9 @@
         {
           "expected": 292.7915,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.791489,
           "updated": 292.791489,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6110.1,
           "yMm": 2346
@@ -5508,9 +5521,9 @@
         "planAreaM2": {
           "expected": 21.658125,
           "tolerance": 1e-05,
-          "previous": 21.9,
+          "previous": 21.658125,
           "updated": 21.658125,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -5519,66 +5532,66 @@
       "id": "P0034",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 5.05438752,
+      "previousVolume": 4.340780135,
       "updatedVolume": 4.340780135,
       "expectedVolume": 4.3407805,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 713.60702,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.000365,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.000365,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 306.959,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 306.958921155,
           "updated": 306.958921155,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 480.09
         },
         {
           "expected": 301.786,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 301.786234141,
           "updated": 301.786234141,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1366.41
         },
         {
           "expected": 294.458,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 294.458260545,
           "updated": 294.458260545,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2622.03
         },
         {
           "expected": 290.579,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.578745714,
           "updated": 290.578745714,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 3286.77
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 107.5,
           "yMm": 1324
@@ -5586,9 +5599,9 @@
         {
           "expected": 307.3253,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.32532,
           "updated": 307.32532,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 985.92,
           "yMm": 417.309
@@ -5596,9 +5609,9 @@
         {
           "expected": 300.3637,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.363745,
           "updated": 300.363745,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 985.92,
           "yMm": 1610.148
@@ -5606,9 +5619,9 @@
         {
           "expected": 292.9065,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.906455,
           "updated": 292.906455,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 985.92,
           "yMm": 2887.926
@@ -5616,9 +5629,9 @@
         {
           "expected": 307.3253,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.32532,
           "updated": 307.32532,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3481.92,
           "yMm": 417.309
@@ -5626,9 +5639,9 @@
         {
           "expected": 300.3637,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.363745,
           "updated": 300.363745,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3481.92,
           "yMm": 1610.148
@@ -5636,9 +5649,9 @@
         {
           "expected": 292.9065,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.906455,
           "updated": 292.906455,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3481.92,
           "yMm": 2887.926
@@ -5646,9 +5659,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4090,
           "yMm": 1324
@@ -5682,9 +5695,9 @@
         "planAreaM2": {
           "expected": 14.42284,
           "tolerance": 1e-05,
-          "previous": 15.36288,
+          "previous": 14.42284,
           "updated": 14.42284,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -5693,66 +5706,66 @@
       "id": "P0035",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 4.569481,
+      "previousVolume": 4.192432748,
       "updatedVolume": 4.192432748,
       "expectedVolume": 4.192432745,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 377.048255,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 3e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 3e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 290.436,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.435741439,
           "updated": 290.435741439,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 419.9
         },
         {
           "expected": 295.756,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.756403652,
           "updated": 295.756403652,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1195.1
         },
         {
           "expected": 303.294,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 303.294008455,
           "updated": 303.294008455,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2293.3
         },
         {
           "expected": 307.284,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.284505116,
           "updated": 307.284505116,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2874.7
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 290.0589,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.058861,
           "updated": 290.058861,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1019.1,
           "yMm": 364.99
@@ -5760,9 +5773,9 @@
         {
           "expected": 297.2196,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.219586,
           "updated": 297.219586,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1019.1,
           "yMm": 1408.28
@@ -5770,9 +5783,9 @@
         {
           "expected": 304.8902,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 304.890207,
           "updated": 304.890207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1019.1,
           "yMm": 2525.86
@@ -5780,9 +5793,9 @@
         {
           "expected": 290.0589,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.058861,
           "updated": 290.058861,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3599.1,
           "yMm": 364.99
@@ -5790,9 +5803,9 @@
         {
           "expected": 297.2196,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.219586,
           "updated": 297.219586,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3599.1,
           "yMm": 1408.28
@@ -5800,9 +5813,9 @@
         {
           "expected": 304.8902,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 304.890207,
           "updated": 304.890207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 3599.1,
           "yMm": 2525.86
@@ -5847,66 +5860,66 @@
       "id": "P0036",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.9487716,
+      "previousVolume": 5.939462656,
       "updatedVolume": 5.939462656,
       "expectedVolume": 5.939462652,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 2009.308948,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 4e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 4e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 290.436,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.435741357,
           "updated": 290.435741357,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 419.9
         },
         {
           "expected": 295.756,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.756403598,
           "updated": 295.756403598,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1195.1
         },
         {
           "expected": 303.294,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 303.294008675,
           "updated": 303.294008675,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2293.3
         },
         {
           "expected": 307.284,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.284505214,
           "updated": 307.284505214,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2874.7
         }
       ],
       "probeCount": 8,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 8,
       "updatedProbeMatches": 8,
       "probeReadings": [
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 97.5,
           "yMm": 950
@@ -5914,9 +5927,9 @@
         {
           "expected": 290.0589,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.058861,
           "updated": 290.058861,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1772.76,
           "yMm": 364.99
@@ -5924,9 +5937,9 @@
         {
           "expected": 297.2196,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.219586,
           "updated": 297.219586,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1772.76,
           "yMm": 1408.28
@@ -5934,9 +5947,9 @@
         {
           "expected": 304.8902,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 304.890207,
           "updated": 304.890207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1772.76,
           "yMm": 2525.86
@@ -5944,9 +5957,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6240,
           "yMm": 840
@@ -5954,9 +5967,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6260.76,
           "yMm": 364.99
@@ -5964,9 +5977,9 @@
         {
           "expected": 0,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6260.76,
           "yMm": 1408.28
@@ -5974,9 +5987,9 @@
         {
           "expected": 304.8902,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 304.890207,
           "updated": 304.890207,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6260.76,
           "yMm": 2525.86
@@ -6010,9 +6023,9 @@
         "planAreaM2": {
           "expected": 19.6235,
           "tolerance": 1e-05,
-          "previous": 24.1604,
+          "previous": 19.6235,
           "updated": 19.6235,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -6021,66 +6034,66 @@
       "id": "P0037",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.53775345,
+      "previousVolume": 3.273894301,
       "updatedVolume": 3.273894301,
       "expectedVolume": 3.273894295,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 263.859155,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 6e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 6e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 289.504,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.503872844,
           "updated": 289.503872844,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 172.9
         },
         {
           "expected": 295.421,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.42088453,
           "updated": 295.42088453,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 492.1
         },
         {
           "expected": 303.803,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 303.803317753,
           "updated": 303.803317753,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 944.3
         },
         {
           "expected": 308.241,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 308.241076518,
           "updated": 308.241076518,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1183.7
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 289.0848,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.084751,
           "updated": 289.084751,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1916.145,
           "yMm": 150.29
@@ -6088,9 +6101,9 @@
         {
           "expected": 297.0481,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.048063,
           "updated": 297.048063,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1916.145,
           "yMm": 579.88
@@ -6098,9 +6111,9 @@
         {
           "expected": 305.5784,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.578421,
           "updated": 305.578421,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1916.145,
           "yMm": 1040.06
@@ -6108,9 +6121,9 @@
         {
           "expected": 289.0848,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.084751,
           "updated": 289.084751,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6767.145,
           "yMm": 150.29
@@ -6118,9 +6131,9 @@
         {
           "expected": 297.0481,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.048063,
           "updated": 297.048063,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6767.145,
           "yMm": 579.88
@@ -6128,9 +6141,9 @@
         {
           "expected": 305.5784,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.578421,
           "updated": 305.578421,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6767.145,
           "yMm": 1040.06
@@ -6175,66 +6188,66 @@
       "id": "P0038",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.2730236,
+      "previousVolume": 3.028909013,
       "updatedVolume": 3.028909013,
       "expectedVolume": 3.028909008,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 244.114592,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 5e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 5e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 289.504,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.503872844,
           "updated": 289.503872844,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 172.9
         },
         {
           "expected": 295.421,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.42088453,
           "updated": 295.42088453,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 492.1
         },
         {
           "expected": 303.803,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 303.803317753,
           "updated": 303.803317753,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 944.3
         },
         {
           "expected": 308.241,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 308.241076518,
           "updated": 308.241076518,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1183.7
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 289.0848,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.084751,
           "updated": 289.084751,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1772.76,
           "yMm": 150.29
@@ -6242,9 +6255,9 @@
         {
           "expected": 297.0481,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.048063,
           "updated": 297.048063,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1772.76,
           "yMm": 579.88
@@ -6252,9 +6265,9 @@
         {
           "expected": 305.5784,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.578421,
           "updated": 305.578421,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1772.76,
           "yMm": 1040.06
@@ -6262,9 +6275,9 @@
         {
           "expected": 289.0848,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.084751,
           "updated": 289.084751,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6260.76,
           "yMm": 150.29
@@ -6272,9 +6285,9 @@
         {
           "expected": 297.0481,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.048063,
           "updated": 297.048063,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6260.76,
           "yMm": 579.88
@@ -6282,9 +6295,9 @@
         {
           "expected": 305.5784,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.578421,
           "updated": 305.578421,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6260.76,
           "yMm": 1040.06
@@ -6329,66 +6342,66 @@
       "id": "P0039",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.396436,
+      "previousVolume": 2.215637165,
       "updatedVolume": 2.215637165,
       "expectedVolume": 2.215637161,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 180.798839,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 4e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 4e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 289.92,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.92043788,
           "updated": 289.92043788,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 156
         },
         {
           "expected": 295.775,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.774554513,
           "updated": 295.774554513,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 444
         },
         {
           "expected": 304.068,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 304.06788641,
           "updated": 304.06788641,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 852
         },
         {
           "expected": 308.458,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 308.458473885,
           "updated": 308.458473885,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1068
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 289.5058,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.505771,
           "updated": 289.505771,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1438.59,
           "yMm": 135.6
@@ -6396,9 +6409,9 @@
         {
           "expected": 297.3844,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.384437,
           "updated": 297.384437,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1438.59,
           "yMm": 523.2
@@ -6406,9 +6419,9 @@
         {
           "expected": 305.8241,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.824121,
           "updated": 305.824121,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1438.59,
           "yMm": 938.4
@@ -6416,9 +6429,9 @@
         {
           "expected": 289.5058,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.505771,
           "updated": 289.505771,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5080.59,
           "yMm": 135.6
@@ -6426,9 +6439,9 @@
         {
           "expected": 297.3844,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 297.384437,
           "updated": 297.384437,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5080.59,
           "yMm": 523.2
@@ -6436,9 +6449,9 @@
         {
           "expected": 305.8241,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.824121,
           "updated": 305.824121,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 5080.59,
           "yMm": 938.4
@@ -6483,17 +6496,17 @@
       "id": "P0040",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.74233344,
+      "previousVolume": 2.555995116,
       "updatedVolume": 2.555995116,
       "expectedVolume": 2.555995112,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 186.338328,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 4e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 4e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 1,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
@@ -6508,33 +6521,33 @@
         {
           "expected": 293.879,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 293.879356225,
           "updated": 293.879356225,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 547.6
         },
         {
           "expected": 303.079,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 303.07927249,
           "updated": 303.07927249,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1050.8
         },
         {
           "expected": 307.95,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.949816395,
           "updated": 307.949816395,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1317.2
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 2,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
@@ -6550,9 +6563,9 @@
         {
           "expected": 295.6652,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.665222,
           "updated": 295.665222,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1334.784,
           "yMm": 645.28
@@ -6560,9 +6573,9 @@
         {
           "expected": 305.0275,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.02749,
           "updated": 305.02749,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1334.784,
           "yMm": 1157.36
@@ -6580,9 +6593,9 @@
         {
           "expected": 295.6652,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 295.665222,
           "updated": 295.665222,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4713.984,
           "yMm": 645.28
@@ -6590,9 +6603,9 @@
         {
           "expected": 305.0275,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 305.02749,
           "updated": 305.02749,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4713.984,
           "yMm": 1157.36
@@ -6637,66 +6650,66 @@
       "id": "P0041",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.62373223,
+      "previousVolume": 2.408612019,
       "updatedVolume": 2.408612019,
       "expectedVolume": 2.408612017,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 215.120213,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 2e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 2e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 307.239,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.238635891,
           "updated": 307.238635891,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 331.5
         },
         {
           "expected": 301.879,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 301.879435953,
           "updated": 301.879435953,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 943.5
         },
         {
           "expected": 294.287,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 294.287236041,
           "updated": 294.287236041,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1810.5
         },
         {
           "expected": 290.268,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.267836087,
           "updated": 290.267836087,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2269.5
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 307.6182,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.618246,
           "updated": 307.618246,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 741.1938,
           "yMm": 288.15
@@ -6704,9 +6717,9 @@
         {
           "expected": 300.4057,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.405656,
           "updated": 300.405656,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 741.1938,
           "yMm": 1111.8
@@ -6714,9 +6727,9 @@
         {
           "expected": 292.6795,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.679476,
           "updated": 292.679476,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 741.1938,
           "yMm": 1994.1
@@ -6724,9 +6737,9 @@
         {
           "expected": 307.6182,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.618246,
           "updated": 307.618246,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2617.6338,
           "yMm": 288.15
@@ -6734,9 +6747,9 @@
         {
           "expected": 300.4057,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.405656,
           "updated": 300.405656,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2617.6338,
           "yMm": 1111.8
@@ -6744,9 +6757,9 @@
         {
           "expected": 292.6795,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.679476,
           "updated": 292.679476,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2617.6338,
           "yMm": 1994.1
@@ -6791,66 +6804,66 @@
       "id": "P0042",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 3.98775636,
+      "previousVolume": 3.681850002,
       "updatedVolume": 3.681850002,
       "expectedVolume": 3.681849997,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 305.906363,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 5e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 5e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 307.815,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.814688871,
           "updated": 307.814688871,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 210.6
         },
         {
           "expected": 302.071,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 302.071378505,
           "updated": 302.071378505,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 599.4
         },
         {
           "expected": 293.935,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 293.935022154,
           "updated": 293.935022154,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1150.2
         },
         {
           "expected": 289.627,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 289.62753938,
           "updated": 289.62753938,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1441.8
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 308.2215,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 308.221507,
           "updated": 308.221507,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1773.234,
           "yMm": 183.06
@@ -6858,9 +6871,9 @@
         {
           "expected": 300.492,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.491968,
           "updated": 300.491968,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1773.234,
           "yMm": 706.32
@@ -6868,9 +6881,9 @@
         {
           "expected": 292.212,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.212029,
           "updated": 292.212029,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1773.234,
           "yMm": 1266.84
@@ -6878,9 +6891,9 @@
         {
           "expected": 308.2215,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 308.221507,
           "updated": 308.221507,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6262.434,
           "yMm": 183.06
@@ -6888,9 +6901,9 @@
         {
           "expected": 300.492,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.491968,
           "updated": 300.491968,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6262.434,
           "yMm": 706.32
@@ -6898,9 +6911,9 @@
         {
           "expected": 292.212,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.212029,
           "updated": 292.212029,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 6262.434,
           "yMm": 1266.84
@@ -6945,66 +6958,66 @@
       "id": "P0043",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 6.20979275,
+      "previousVolume": 5.683279204,
       "updatedVolume": 5.683279204,
       "expectedVolume": 5.683279201,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 526.513549,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 3e-06,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 3e-06,
       "updatedVolumeMatch": true,
       "sectionCount": 4,
-      "previousSectionMatches": 0,
+      "previousSectionMatches": 4,
       "updatedSectionMatches": 4,
       "sectionReadings": [
         {
           "expected": 306.964,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 306.963525505,
           "updated": 306.963525505,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 476.45
         },
         {
           "expected": 301.788,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 301.787768361,
           "updated": 301.787768361,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 1356.05
         },
         {
           "expected": 294.455,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 294.45544574,
           "updated": 294.45544574,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 2602.15
         },
         {
           "expected": 290.574,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 290.573627882,
           "updated": 290.573627882,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "stationMm": 3261.85
         }
       ],
       "probeCount": 6,
-      "previousProbeMatches": 0,
+      "previousProbeMatches": 6,
       "updatedProbeMatches": 6,
       "probeReadings": [
         {
           "expected": 307.3301,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.330142,
           "updated": 307.330142,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1220.55,
           "yMm": 414.145
@@ -7012,9 +7025,9 @@
         {
           "expected": 300.3644,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.364435,
           "updated": 300.364435,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1220.55,
           "yMm": 1597.94
@@ -7022,9 +7035,9 @@
         {
           "expected": 292.9027,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.902719,
           "updated": 292.902719,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 1220.55,
           "yMm": 2866.03
@@ -7032,9 +7045,9 @@
         {
           "expected": 307.3301,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 307.330142,
           "updated": 307.330142,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4310.55,
           "yMm": 414.145
@@ -7042,9 +7055,9 @@
         {
           "expected": 300.3644,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 300.364435,
           "updated": 300.364435,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4310.55,
           "yMm": 1597.94
@@ -7052,9 +7065,9 @@
         {
           "expected": 292.9027,
           "tolerance": 0.1,
-          "previous": 329.0,
+          "previous": 292.902719,
           "updated": 292.902719,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 4310.55,
           "yMm": 2866.03
@@ -7613,15 +7626,15 @@
       "id": "P0049",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 0.425991962,
-      "updatedVolume": 0.425353381,
+      "previousVolume": 0.425353381,
+      "updatedVolume": 0.424859539,
       "expectedVolume": 0.424825731,
       "volumeTolerance": 0.00051,
       "change": "improved",
-      "previousAbsoluteErrorLitres": 1.166231,
+      "previousAbsoluteErrorLitres": 0.52765,
       "previousVolumeMatch": false,
-      "updatedAbsoluteErrorLitres": 0.52765,
-      "updatedVolumeMatch": false,
+      "updatedAbsoluteErrorLitres": 0.033808,
+      "updatedVolumeMatch": true,
       "sectionCount": 7,
       "previousSectionMatches": 7,
       "updatedSectionMatches": 7,
@@ -7647,7 +7660,7 @@
         {
           "expected": 107.2,
           "tolerance": 0.1,
-          "previous": 107.199997096,
+          "previous": 107.199997094,
           "updated": 107.199997094,
           "previousMatch": true,
           "updatedMatch": true,
@@ -7656,7 +7669,7 @@
         {
           "expected": 92.846,
           "tolerance": 0.1,
-          "previous": 92.845999148,
+          "previous": 92.845999112,
           "updated": 92.845999112,
           "previousMatch": true,
           "updatedMatch": true,
@@ -7665,7 +7678,7 @@
         {
           "expected": 77.818,
           "tolerance": 0.1,
-          "previous": 77.818000864,
+          "previous": 77.818000535,
           "updated": 77.818000535,
           "previousMatch": true,
           "updatedMatch": true,
@@ -7690,10 +7703,60 @@
           "stationMm": 2190
         }
       ],
-      "probeCount": 12,
-      "previousProbeMatches": 6,
-      "updatedProbeMatches": 10,
+      "probeCount": 40,
+      "previousProbeMatches": 16,
+      "updatedProbeMatches": 36,
       "probeReadings": [
+        {
+          "expected": 66.71,
+          "tolerance": 0.1,
+          "previous": 106.799997,
+          "updated": 106.799997,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 60.0,
+          "yMm": 120.0
+        },
+        {
+          "expected": 27.01,
+          "tolerance": 0.1,
+          "previous": 67.100002,
+          "updated": 67.100002,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 60.0,
+          "yMm": 2105.0
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 69.2,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 69.2,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 69.2,
+          "yMm": 2024.048
+        },
         {
           "expected": 72.3474,
           "tolerance": 0.1,
@@ -7707,9 +7770,9 @@
         {
           "expected": 36.15,
           "tolerance": 0.1,
-          "previous": 71.200001,
+          "previous": 36.150001,
           "updated": 36.150001,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 99.701,
           "yMm": 1900.0
@@ -7717,9 +7780,9 @@
         {
           "expected": 0.0,
           "tolerance": 0.1,
-          "previous": 69.050002,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 99.701,
           "yMm": 2007.5
@@ -7738,11 +7801,101 @@
           "expected": 41.2872,
           "tolerance": 0.1,
           "previous": 69.000002,
-          "updated": 69.000002,
+          "updated": 41.28719,
           "previousMatch": false,
-          "updatedMatch": false,
+          "updatedMatch": true,
           "xMm": 168.4,
           "yMm": 2010.0
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 326.8,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 326.8,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 326.8,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 399.877,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 399.877,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 399.877,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 69.2444,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 69.244482,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 400.123,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 68.9546,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 68.954562,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 400.123,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 68.719,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 68.719042,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 400.123,
+          "yMm": 2024.048
         },
         {
           "expected": 69.0,
@@ -7765,12 +7918,102 @@
           "yMm": 2010.0
         },
         {
+          "expected": 69.2444,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 69.244482,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 1799.877,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 68.9546,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 68.954562,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 1799.877,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 68.719,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 68.719042,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 1799.877,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 1800.123,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 1800.123,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 1800.123,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 1873.2,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 1873.2,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 1873.2,
+          "yMm": 2024.048
+        },
+        {
           "expected": 41.2872,
           "tolerance": 0.1,
           "previous": 69.000002,
-          "updated": 69.000002,
+          "updated": 41.28719,
           "previousMatch": false,
-          "updatedMatch": false,
+          "updatedMatch": true,
           "xMm": 2031.6,
           "yMm": 2010.0
         },
@@ -7787,9 +8030,9 @@
         {
           "expected": 36.15,
           "tolerance": 0.1,
-          "previous": 71.200001,
+          "previous": 36.150001,
           "updated": 36.150001,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2100.299,
           "yMm": 1900.0
@@ -7797,9 +8040,9 @@
         {
           "expected": 0.0,
           "tolerance": 0.1,
-          "previous": 69.050002,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2100.299,
           "yMm": 2007.5
@@ -7813,6 +8056,319 @@
           "updatedMatch": true,
           "xMm": 2100.299,
           "yMm": 2062.37
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2130.8,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2130.8,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2130.8,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 66.71,
+          "tolerance": 0.1,
+          "previous": 106.799997,
+          "updated": 106.799997,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 2140.0,
+          "yMm": 120.0
+        },
+        {
+          "expected": 27.01,
+          "tolerance": 0.1,
+          "previous": 67.100002,
+          "updated": 67.100002,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 2140.0,
+          "yMm": 2105.0
+        }
+      ],
+      "boreCount": 6,
+      "previousBoreMatches": 0,
+      "updatedBoreMatches": 6,
+      "boreReadings": [
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 6e-06,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2018.378,
+              -43.8983
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              2001.622,
+              -70.3017
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 69.2
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 4.3967e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2021.0994,
+              -48.612
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.9623,
+              -62.2309
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 326.8
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 4.769e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2019.395,
+              -45.6599
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.605,
+              -61.6119
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 399.877
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 1.0556e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2023.9997,
+              -53.6354
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.0003,
+              -60.5646
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 1800.123
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 4.315e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2021.488,
+              -49.2849
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1998.512,
+              -64.9151
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 1873.2
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 2.8512e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2023.9655,
+              -53.5762
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.0345,
+              -60.6238
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 2130.8
         }
       ],
       "otherMeasurements": {
@@ -7843,9 +8399,9 @@
         "planAreaM2": {
           "expected": 4.8559625,
           "tolerance": 1e-05,
-          "previous": 4.862,
+          "previous": 4.8559625,
           "updated": 4.8559625,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -8568,15 +9124,15 @@
       "id": "P0056",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 0.503445046,
-      "updatedVolume": 0.502806465,
+      "previousVolume": 0.502806465,
+      "updatedVolume": 0.502312623,
       "expectedVolume": 0.502262102,
       "volumeTolerance": 0.00051,
       "change": "improved",
-      "previousAbsoluteErrorLitres": 1.182944,
+      "previousAbsoluteErrorLitres": 0.544363,
       "previousVolumeMatch": false,
-      "updatedAbsoluteErrorLitres": 0.544363,
-      "updatedVolumeMatch": false,
+      "updatedAbsoluteErrorLitres": 0.050521,
+      "updatedVolumeMatch": true,
       "sectionCount": 7,
       "previousSectionMatches": 7,
       "updatedSectionMatches": 7,
@@ -8602,7 +9158,7 @@
         {
           "expected": 107.2,
           "tolerance": 0.1,
-          "previous": 107.199997096,
+          "previous": 107.199997094,
           "updated": 107.199997094,
           "previousMatch": true,
           "updatedMatch": true,
@@ -8611,7 +9167,7 @@
         {
           "expected": 92.846,
           "tolerance": 0.1,
-          "previous": 92.845999148,
+          "previous": 92.845999112,
           "updated": 92.845999112,
           "previousMatch": true,
           "updatedMatch": true,
@@ -8620,7 +9176,7 @@
         {
           "expected": 77.818,
           "tolerance": 0.1,
-          "previous": 77.818000864,
+          "previous": 77.818000535,
           "updated": 77.818000535,
           "previousMatch": true,
           "updatedMatch": true,
@@ -8645,10 +9201,60 @@
           "stationMm": 2190
         }
       ],
-      "probeCount": 12,
-      "previousProbeMatches": 6,
-      "updatedProbeMatches": 10,
+      "probeCount": 42,
+      "previousProbeMatches": 16,
+      "updatedProbeMatches": 36,
       "probeReadings": [
+        {
+          "expected": 66.71,
+          "tolerance": 0.1,
+          "previous": 106.799997,
+          "updated": 106.799997,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 60.0,
+          "yMm": 120.0
+        },
+        {
+          "expected": 27.01,
+          "tolerance": 0.1,
+          "previous": 67.100002,
+          "updated": 67.100002,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 60.0,
+          "yMm": 2105.0
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 69.2,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 69.2,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 69.2,
+          "yMm": 2024.048
+        },
         {
           "expected": 72.3474,
           "tolerance": 0.1,
@@ -8662,9 +9268,9 @@
         {
           "expected": 36.15,
           "tolerance": 0.1,
-          "previous": 71.200001,
+          "previous": 36.150001,
           "updated": 36.150001,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 99.701,
           "yMm": 1900.0
@@ -8672,9 +9278,9 @@
         {
           "expected": 0.0,
           "tolerance": 0.1,
-          "previous": 69.050002,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 99.701,
           "yMm": 2007.5
@@ -8693,11 +9299,101 @@
           "expected": 41.2872,
           "tolerance": 0.1,
           "previous": 69.000002,
-          "updated": 69.000002,
+          "updated": 41.28719,
           "previousMatch": false,
-          "updatedMatch": false,
+          "updatedMatch": true,
           "xMm": 168.4,
           "yMm": 2010.0
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 326.8,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 326.8,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 326.8,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 399.877,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 399.877,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 399.877,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 69.2444,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 69.244482,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 400.123,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 68.9546,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 68.954562,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 400.123,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 68.719,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 68.719042,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 400.123,
+          "yMm": 2024.048
         },
         {
           "expected": 69.0,
@@ -8710,6 +9406,26 @@
           "yMm": 2010.0
         },
         {
+          "expected": 26.553,
+          "tolerance": 0.1,
+          "previous": 66.186002,
+          "updated": 66.186002,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 1250.0,
+          "yMm": 2150.7
+        },
+        {
+          "expected": 26.553,
+          "tolerance": 0.1,
+          "previous": 66.186002,
+          "updated": 66.186002,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 1350.0,
+          "yMm": 2150.7
+        },
+        {
           "expected": 69.0,
           "tolerance": 0.1,
           "previous": 69.000002,
@@ -8720,12 +9436,102 @@
           "yMm": 2010.0
         },
         {
+          "expected": 69.2444,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 69.244482,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 2199.877,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 68.9546,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 68.954562,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 2199.877,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 68.719,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 68.719042,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 2199.877,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2200.123,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2200.123,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2200.123,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2273.2,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2273.2,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2273.2,
+          "yMm": 2024.048
+        },
+        {
           "expected": 41.2872,
           "tolerance": 0.1,
           "previous": 69.000002,
-          "updated": 69.000002,
+          "updated": 41.28719,
           "previousMatch": false,
-          "updatedMatch": false,
+          "updatedMatch": true,
           "xMm": 2431.6,
           "yMm": 2010.0
         },
@@ -8742,9 +9548,9 @@
         {
           "expected": 36.15,
           "tolerance": 0.1,
-          "previous": 71.200001,
+          "previous": 36.150001,
           "updated": 36.150001,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2500.299,
           "yMm": 1900.0
@@ -8752,9 +9558,9 @@
         {
           "expected": 0.0,
           "tolerance": 0.1,
-          "previous": 69.050002,
+          "previous": 0.0,
           "updated": 0.0,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true,
           "xMm": 2500.299,
           "yMm": 2007.5
@@ -8768,6 +9574,319 @@
           "updatedMatch": true,
           "xMm": 2500.299,
           "yMm": 2062.37
+        },
+        {
+          "expected": 56.164,
+          "tolerance": 0.1,
+          "previous": 69.244482,
+          "updated": 56.164034,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2530.8,
+          "yMm": 1997.776
+        },
+        {
+          "expected": 41.2418,
+          "tolerance": 0.1,
+          "previous": 68.954562,
+          "updated": 41.24175,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2530.8,
+          "yMm": 2012.272
+        },
+        {
+          "expected": 61.957,
+          "tolerance": 0.1,
+          "previous": 68.719042,
+          "updated": 61.957116,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 2530.8,
+          "yMm": 2024.048
+        },
+        {
+          "expected": 66.71,
+          "tolerance": 0.1,
+          "previous": 106.799997,
+          "updated": 106.799997,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 2540.0,
+          "yMm": 120.0
+        },
+        {
+          "expected": 27.01,
+          "tolerance": 0.1,
+          "previous": 67.100002,
+          "updated": 67.100002,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 2540.0,
+          "yMm": 2105.0
+        }
+      ],
+      "boreCount": 6,
+      "previousBoreMatches": 0,
+      "updatedBoreMatches": 6,
+      "boreReadings": [
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 6e-06,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2018.378,
+              -43.8983
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              2001.622,
+              -70.3017
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 69.2
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 4.3967e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2021.0994,
+              -48.612
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.9623,
+              -62.2309
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 326.8
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 4.769e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2019.395,
+              -45.6599
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.605,
+              -61.6119
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 399.877
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 1.0556e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2023.9997,
+              -53.6354
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.0003,
+              -60.5646
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 2200.123
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 4.315e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2021.488,
+              -49.2849
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1998.512,
+              -64.9151
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 2273.2
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": null,
+          "updated": 2.8512e-05,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "sourceSectionYZ": [
+            [
+              2018.0,
+              -70.9564
+            ],
+            [
+              2026.0,
+              -57.1
+            ],
+            [
+              2023.9655,
+              -53.5762
+            ],
+            [
+              2018.0,
+              -43.2436
+            ],
+            [
+              2002.0,
+              -43.2436
+            ],
+            [
+              1994.0,
+              -57.1
+            ],
+            [
+              1996.0345,
+              -60.6238
+            ],
+            [
+              2002.0,
+              -70.9564
+            ]
+          ],
+          "xMm": 2530.8
         }
       ],
       "otherMeasurements": {
@@ -8798,9 +9917,9 @@
         "planAreaM2": {
           "expected": 5.7399625,
           "tolerance": 1e-05,
-          "previous": 5.746,
+          "previous": 5.7399625,
           "updated": 5.7399625,
-          "previousMatch": false,
+          "previousMatch": true,
           "updatedMatch": true
         }
       }
@@ -18805,13 +19924,13 @@
       "id": "P0265",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 0.780164,
+      "previousVolume": 0.700964,
       "updatedVolume": 0.700964,
       "expectedVolume": 0.701,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.164,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.036,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.036,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -18851,13 +19970,13 @@
       "id": "P0266",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 0.878504,
+      "previousVolume": 0.799304,
       "updatedVolume": 0.799304,
       "expectedVolume": 0.799,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.504,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.304,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.304,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -18897,13 +20016,13 @@
       "id": "P0267",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 0.976844,
+      "previousVolume": 0.897644,
       "updatedVolume": 0.897644,
       "expectedVolume": 0.898,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 78.844,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.356,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.356,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -18943,13 +20062,13 @@
       "id": "P0268",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.075184,
+      "previousVolume": 0.995984,
       "updatedVolume": 0.995984,
       "expectedVolume": 0.996,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.184,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.016,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.016,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -18989,13 +20108,13 @@
       "id": "P0269",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.173524,
+      "previousVolume": 1.094324,
       "updatedVolume": 1.094324,
       "expectedVolume": 1.094,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.524,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.324,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.324,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19035,13 +20154,13 @@
       "id": "P0270",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.271864,
+      "previousVolume": 1.192664,
       "updatedVolume": 1.192664,
       "expectedVolume": 1.193,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 78.864,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.336,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.336,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19081,13 +20200,13 @@
       "id": "P0271",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.370204,
+      "previousVolume": 1.291004,
       "updatedVolume": 1.291004,
       "expectedVolume": 1.291,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.204,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.004,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.004,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19127,13 +20246,13 @@
       "id": "P0272",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.468544,
+      "previousVolume": 1.389344,
       "updatedVolume": 1.389344,
       "expectedVolume": 1.389,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.544,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.344,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.344,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19173,13 +20292,13 @@
       "id": "P0273",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.566884,
+      "previousVolume": 1.487684,
       "updatedVolume": 1.487684,
       "expectedVolume": 1.488,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 78.884,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.316,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.316,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19219,13 +20338,13 @@
       "id": "P0274",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.665224,
+      "previousVolume": 1.586024,
       "updatedVolume": 1.586024,
       "expectedVolume": 1.586,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.224,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.024,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.024,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19265,13 +20384,13 @@
       "id": "P0275",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.763564,
+      "previousVolume": 1.684364,
       "updatedVolume": 1.684364,
       "expectedVolume": 1.684,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.564,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.364,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.364,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19311,12 +20430,12 @@
       "id": "P0276",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.861904,
+      "previousVolume": 1.782704,
       "updatedVolume": 1.782704,
       "expectedVolume": 1.782,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.904,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.704,
       "previousVolumeMatch": false,
       "updatedAbsoluteErrorLitres": 0.704,
       "updatedVolumeMatch": false,
@@ -19357,13 +20476,13 @@
       "id": "P0277",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 1.960244,
+      "previousVolume": 1.881044,
       "updatedVolume": 1.881044,
       "expectedVolume": 1.881,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.244,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.044,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.044,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -19403,13 +20522,13 @@
       "id": "P0278",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 2.058584,
+      "previousVolume": 1.979384,
       "updatedVolume": 1.979384,
       "expectedVolume": 1.979,
       "volumeTolerance": 0.00051,
-      "change": "improved",
-      "previousAbsoluteErrorLitres": 79.584,
-      "previousVolumeMatch": false,
+      "change": "unchanged",
+      "previousAbsoluteErrorLitres": 0.384,
+      "previousVolumeMatch": true,
       "updatedAbsoluteErrorLitres": 0.384,
       "updatedVolumeMatch": true,
       "sectionCount": 0,
@@ -30203,21 +31322,83 @@
       "id": "P0610",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.90568625,
-      "updatedVolume": 7.904505485,
+      "previousVolume": 7.904505485,
+      "updatedVolume": 8.001279463,
       "expectedVolume": 8.045,
       "volumeTolerance": 0.00051,
-      "change": "worse",
-      "previousAbsoluteErrorLitres": 139.31375,
+      "change": "improved",
+      "previousAbsoluteErrorLitres": 140.494515,
       "previousVolumeMatch": false,
-      "updatedAbsoluteErrorLitres": 140.494515,
+      "updatedAbsoluteErrorLitres": 43.720537,
       "updatedVolumeMatch": false,
       "sectionCount": 0,
       "previousSectionMatches": 0,
       "updatedSectionMatches": 0,
-      "probeCount": 0,
-      "previousProbeMatches": 0,
-      "updatedProbeMatches": 0,
+      "probeCount": 6,
+      "previousProbeMatches": 1,
+      "updatedProbeMatches": 5,
+      "probeReadings": [
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": 0.0,
+          "updated": 0.0,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 415,
+          "yMm": 300
+        },
+        {
+          "expected": 310,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 195.0,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 425,
+          "yMm": 3250
+        },
+        {
+          "expected": 250,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 250.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4585.0,
+          "yMm": 250
+        },
+        {
+          "expected": 220,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 220.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4585.0,
+          "yMm": 3198
+        },
+        {
+          "expected": 359,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 359.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4585.0,
+          "yMm": 3455
+        },
+        {
+          "expected": 109,
+          "tolerance": 0.1,
+          "previous": 220.0,
+          "updated": 109.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4585.0,
+          "yMm": 3615
+        }
+      ],
       "otherMeasurements": {
         "depthMm": {
           "expected": 3675,
@@ -30241,21 +31422,83 @@
       "id": "P0611",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 7.418585625,
-      "updatedVolume": 7.41740486,
+      "previousVolume": 7.41740486,
+      "updatedVolume": 7.527161838,
       "expectedVolume": 7.593,
       "volumeTolerance": 0.00051,
-      "change": "worse",
-      "previousAbsoluteErrorLitres": 174.414375,
+      "change": "improved",
+      "previousAbsoluteErrorLitres": 175.59514,
       "previousVolumeMatch": false,
-      "updatedAbsoluteErrorLitres": 175.59514,
+      "updatedAbsoluteErrorLitres": 65.838162,
       "updatedVolumeMatch": false,
       "sectionCount": 0,
       "previousSectionMatches": 0,
       "updatedSectionMatches": 0,
-      "probeCount": 0,
-      "previousProbeMatches": 0,
-      "updatedProbeMatches": 0,
+      "probeCount": 6,
+      "previousProbeMatches": 1,
+      "updatedProbeMatches": 5,
+      "probeReadings": [
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": 0.0,
+          "updated": 0.0,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 415,
+          "yMm": 300
+        },
+        {
+          "expected": 310,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 195.0,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 425,
+          "yMm": 3250
+        },
+        {
+          "expected": 250,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 250.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4302.5,
+          "yMm": 250
+        },
+        {
+          "expected": 220,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 220.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4302.5,
+          "yMm": 3198
+        },
+        {
+          "expected": 359,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 359.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4302.5,
+          "yMm": 3455
+        },
+        {
+          "expected": 109,
+          "tolerance": 0.1,
+          "previous": 220.0,
+          "updated": 109.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 4302.5,
+          "yMm": 3615
+        }
+      ],
       "otherMeasurements": {
         "depthMm": {
           "expected": 3675,
@@ -30279,21 +31522,83 @@
       "id": "P0612",
       "previousStatus": "pass",
       "updatedStatus": "pass",
-      "previousVolume": 6.62974125,
-      "updatedVolume": 6.628560485,
+      "previousVolume": 6.628560485,
+      "updatedVolume": 6.727478556,
       "expectedVolume": 6.76,
       "volumeTolerance": 0.00051,
-      "change": "worse",
-      "previousAbsoluteErrorLitres": 130.25875,
+      "change": "improved",
+      "previousAbsoluteErrorLitres": 131.439515,
       "previousVolumeMatch": false,
-      "updatedAbsoluteErrorLitres": 131.439515,
+      "updatedAbsoluteErrorLitres": 32.521444,
       "updatedVolumeMatch": false,
       "sectionCount": 0,
       "previousSectionMatches": 0,
       "updatedSectionMatches": 0,
-      "probeCount": 0,
-      "previousProbeMatches": 0,
-      "updatedProbeMatches": 0,
+      "probeCount": 6,
+      "previousProbeMatches": 1,
+      "updatedProbeMatches": 5,
+      "probeReadings": [
+        {
+          "expected": 250,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 250.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 3845.0,
+          "yMm": 250
+        },
+        {
+          "expected": 220,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 220.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 3845.0,
+          "yMm": 3198
+        },
+        {
+          "expected": 359,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 359.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 3845.0,
+          "yMm": 3455
+        },
+        {
+          "expected": 109,
+          "tolerance": 0.1,
+          "previous": 220.0,
+          "updated": 109.0,
+          "previousMatch": false,
+          "updatedMatch": true,
+          "xMm": 3845.0,
+          "yMm": 3615
+        },
+        {
+          "expected": 310,
+          "tolerance": 0.1,
+          "previous": 235.0,
+          "updated": 195.0,
+          "previousMatch": false,
+          "updatedMatch": false,
+          "xMm": 7265,
+          "yMm": 3250
+        },
+        {
+          "expected": 0,
+          "tolerance": 0.1,
+          "previous": 0.0,
+          "updated": 0.0,
+          "previousMatch": true,
+          "updatedMatch": true,
+          "xMm": 7275,
+          "yMm": 300
+        }
+      ],
       "otherMeasurements": {
         "depthMm": {
           "expected": 3675,

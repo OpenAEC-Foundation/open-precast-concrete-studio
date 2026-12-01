@@ -164,6 +164,33 @@ def building_details(s, triangles):
     return data
 
 
+def blind_pockets(triangles, datum, slope):
+    """Measure the small blind top recesses separately from the axial bores."""
+    normals=np.cross(triangles[:,1]-triangles[:,0],triangles[:,2]-triangles[:,0])
+    # In the reflected manufacturer coordinates the upward inner bottom has
+    # negative winding. Its small horizontal triangles form one floor per hole.
+    floors=(np.ptp(triangles[:,:,2],axis=1)<.001) & (normals[:,2]<-.01)
+    floors &= (np.ptp(triangles[:,:,0],axis=1)<20) & (np.ptp(triangles[:,:,1],axis=1)<20)
+    footprint=union_all([Polygon(t[:,:2]) for t in triangles[floors]],grid_size=.00001)
+    result=[]
+    for floor in sorted(footprint.geoms,key=lambda f:f.bounds):
+        x0,y0,x1,y1=floor.bounds
+        x,y=floor.centroid.coords[0]
+        assert abs(x1-x0-18)<.001 and 210.43<floor.area<210.46
+        xy=triangles[:,:,:2]
+        local=np.all((xy>=[x0-.001,y0-.001]) & (xy<=[x1+.001,y1+.001]),axis=(1,2))
+        facets=triangles[local]
+        assert len(facets)==16
+        depths=datum+slope*facets[:,:,1]-facets[:,:,2]
+        # Integrate the missing volume against the uninterrupted walking plane
+        # over the XY projection of every real pocket facet (inclined walls).
+        delta=-np.sum(depths.mean(axis=1)*normals[local,2])/2
+        result.append(dict(x=mm(x),y=mm(y),floorWidthMm=mm(x1-x0),
+                           centreDepthMm=mm(datum+slope*y-facets[:,:,2].min()),
+                           volumeCm3=round(float(delta)/1000,6)))
+    return result
+
+
 def hanger_details(s, triangles):
     length, depth = s["length"], s["depth"]
     footprint = projection(triangles)
@@ -208,18 +235,46 @@ def hanger_details(s, triangles):
     stations = window[(np.abs(window[:, 1] - ymin) < .001) & (np.abs(window[:, 2] - cz) < .001), 0]
     bore_depth = mm(max(stations[stations < length/2]))
     assert abs(min(stations[stations > length/2]) - (length-bore_depth)) < .001
-    cap = bore_cap(bore_depth)
-    assert end.hausdorff_distance(cap) < .001
+    for stop in (bore_depth, length-bore_depth, length):
+        assert end.hausdorff_distance(bore_cap(stop)) < .001
+    # Determine the model elevation reference from two points on the walking
+    # surface. Input Hi-Con vertices use a bottom datum specific to that file.
+    mid = audit.section_from_body(triangles,length/2)
+    def surface(y):
+        return mid.intersection(LineString([(y,-1),(y,s["envelopeHeight"]+1)])).bounds[3]
+    ya,yb=depth*.31,depth*.62
+    slope = (surface(yb)-surface(ya))/(yb-ya)
+    assert abs(slope+.01)<1e-5
+    datum = surface(ya)-slope*ya
+    diameter = mm(end.bounds[2]-ymin)
+    side_bores = [dict(side=side, y=mm(cy), z=mm(cz-datum), length=bore_depth, diameter=diameter)
+                  for side in ("left","right")]
     overlap = sum(op["width"] for op in openings)
-    omitted = dict(sectionYZ=[[mm(y), mm(z)] for y, z in list(end.exterior.coords)[:-1]],
-                   xIntervals=[[0, bore_depth], [mm(length-bore_depth), length]],
-                   sectionAreaMm2=mm(end.area), netVolumeM3=round(end.area*(2*bore_depth-overlap)/1e9, 9))
+    net_volume = round(end.area*(2*bore_depth-overlap)/1e9, 9)
     for x in [bore_depth*.421, bore_depth+7.13, length-bore_depth*.421, length-bore_depth-7.13]:
         checks.append(probe(triangles, x, cy))
-    return dict(input=dict(openings=openings, localProfiles=profiles), probeSections=checks,
-                method="Vrije projectie én schuine snijwand van beide doorvoeren uit het grootste primaire betonlichaam van het trekstangmodel.",
-                omittedSideBores=omitted,
-                notes="De lokale afschuining sluit aan op de rechthoekige doorgang. Twee horizontale zeskantige boringen lopen elk 400 mm vanaf een koprand naar binnen. Na aftrek van de overlap met de doorvoeren verklaren ze circa 0,494 liter ontbrekende uitsparing. Deze boringen en de kleinere blinde gaten zijn buiten de modelinvoer gelaten.")
+    source_sections = []
+    for sign,origin in [(1,0),(-1,length)]:
+        for offset in [bore_depth*.173,bore_depth*.817,bore_depth-.123,bore_depth+.123]:
+            x = mm(origin+sign*offset)
+            for dy in [-diameter*.382,diameter*.071,diameter*.439]:
+                checks.append(probe(triangles,x,mm(cy+dy)))
+            if offset < bore_depth:
+                # Slice the triangulated supplier body at an independent X (not
+                # an end face used for parameter fitting); retain its real loop.
+                solid = audit.section_from_body(triangles,x)
+                inner, = [Polygon(ring).simplify(.001) for ring in solid.interiors if Polygon(ring).contains(Point(cy,cz))]
+                assert inner.hausdorff_distance(end)<.001, (x,inner.wkt,end.wkt)
+                source_sections.append(dict(x=x,sectionYZ=[[mm(y),mm(z-datum)] for y,z in list(inner.exterior.coords)[:-1]]))
+    pockets=blind_pockets(triangles,datum,slope)
+    # These separate recesses are kept as negative controls. The 0.8 input
+    # models horizontal drilling, so a failed point here remains visible.
+    checks.extend(probe(triangles,p["x"],p["y"]) for p in pockets)
+    return dict(input=dict(openings=openings, localProfiles=profiles,sideBores=side_bores), probeSections=checks,
+                method="Doorvoeren, schuine snijwanden en zeskantige boringen uit het primaire betonlichaam van het trekstangmodel. Boordiameter over de hoekpunten en insteeklengte komen uit de randcontouren en beide eindvlakken.",
+                sourceBoreSections=source_sections, boreVolumeM3=net_volume, sourceWalkDatumMm=mm(datum),
+                omittedTopPockets=pockets,
+                notes="Aan weerszijden snijdt de zijboring door de verticale sparing. De overlappende uitsparing telt één keer. De bron bevat ook "+str(len(pockets))+" afzonderlijke blinde gaten in het loopvlak; hun bronvolume en afwijkende dikten staan in de meting.")
 
 
 def catalogue(s):
@@ -233,15 +288,6 @@ def catalogue(s):
                 notes=("Linkse plaatsing bemaat op de getekende plaat van 3580 mm." if exact else
                        "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm."),
                 positionSource="dimensioned" if exact else "assumed")
-
-
-def hoco(s):
-    marks = {"A01": (51, 415), "A04": (74, 415), "A06": (95, s["length"]-415)}
-    mark = s["title"].split()[-1]
-    page, x = marks[mark]
-    return dict(input=dict(openings=[dict(kind="round", x=x, y=300, diameter=80)]),
-                method=f"Hoco productietekening {mark}, pdf-blad {page}, onderdelenlijst 06-080-TG en HWA-maatketen.",
-                notes="Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening.")
 
 
 def update_inventory(path, details):
@@ -265,8 +311,9 @@ def update_inventory(path, details):
             original = json.loads(text[i:stop])
             row["input"].update(detail["input"])
             row["modelBasis"] = " ".join(v for v in (detail["method"], detail.get("notes")) if v)
-            if "probeSections" in detail:
-                row["probeSections"] = detail["probeSections"]
+            for field in ("probeSections","sourceBoreSections","boreVolumeM3"):
+                if field in detail:
+                    row[field] = detail[field]
             if row != original:
                 chunks.extend([text[cursor:i], json.dumps(row, ensure_ascii=False, separators=(",", ":"))])
                 cursor = stop
@@ -287,8 +334,15 @@ def main():
     parser.add_argument("inventory", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--update-inventory", action="store_true", help="apply the detailed inputs and independent probes to the given inventory")
+    parser.add_argument("--hoco-details",type=Path,
+                        default=Path(__file__).resolve().parents[1]/"research/praktijktoets/hoco-details.json",
+                        help="Hoco drawing measurements, keyed by the original inventory identifiers")
     args = parser.parse_args()
     rows = json.loads(args.inventory.read_text(encoding="utf-8-sig"))
+    drawings=json.loads(args.hoco_details.read_text(encoding="utf-8-sig"))
+    by_id={row["id"]:row for row in drawings}
+    if len(drawings)!=3 or set(by_id)!={"P0610","P0611","P0612"}:
+        raise ValueError("De Hoco-meetstaat moet de drie oorspronkelijke elementmerken A01, A04 en A06 bevatten")
     files, hashes = {}, {}
     settings = ifcopenshell.geom.settings()
     details = []
@@ -315,7 +369,7 @@ def main():
                 data["sourceHash"] = hashes[name]
                 data["orientation"] = "Hi-Con gevel als y=0" if maker else "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
         elif "Hoco" in s["source"] and "De Waterkanten" in s["title"]:
-            data = hoco(s)
+            data = {k:v for k,v in by_id[row["id"]].items() if k!="id"}
         else:
             data = catalogue(s)
         if data:

@@ -11,6 +11,7 @@
 .pc-drawing .pc-concrete { fill: var(--pc-top); stroke: var(--pc-edge); stroke-width: 1.7; stroke-linejoin: round; }
 .pc-drawing .pc-surface { stroke: none; }
 .pc-drawing .pc-void{fill:none;stroke:none}
+.pc-drawing .pc-bore-void { fill: var(--pc-paper); stroke: var(--pc-edge); stroke-width: 1.1; }
 .pc-drawing .pc-opening-edge{stroke:var(--pc-edge);stroke-width:1.6;fill:none}
 .pc-drawing .pc-local-profile{fill:none;stroke:var(--pc-edge);stroke-width:1.4;stroke-dasharray:3 2}
 .pc-drawing .pc-opening-tag{font-size:10px;fill:var(--ink);paint-order:stroke;stroke:var(--pc-paper);stroke-width:2px}

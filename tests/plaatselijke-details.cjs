@@ -115,6 +115,35 @@ async function run() {
     const customProject=JSON.parse(await fs.readFile(await download(page,'save-project',folder),'utf8'));
     assert.deepEqual(customProject.element.sectionProfile,[[0,220],[200,220],[200,160],[1490,160]]);
     assert.deepEqual(['top',30,true],['face','inset','reverse'].map(k=>customProject.element.localProfiles[1][k]));
+    // Load the preceding format, then drill both ends using the normal editor controls.
+    const example=JSON.parse(await fs.readFile(path.join(__dirname,'../examples/BP-T01.opc.json'),'utf8'));
+    delete example.element.sideBores;
+    example.schema='open-precast-concrete-studio/0.6';
+    await page.locator('#file-input').setInputFiles({name:'vorige.opc.json',mimeType:'application/json',
+      buffer:Buffer.from(JSON.stringify(example))});
+    await page.getByText('Geopend · vorige.opc.json',{exact:true}).waitFor();
+    assert.equal(await page.locator('[data-detail="openings"]').count(),2);
+    await page.locator('#add-side-bore').click();
+    await page.locator('#add-side-bore').click();
+    const boreRows=page.locator('[data-detail="sideBores"]');
+    assert.equal(await boreRows.count(),2);
+    assert.equal(await page.locator('#bore-volume').innerText(),'0,494 L');
+    await page.locator('[data-view="section"]').click();
+    for (const [station,holes] of [[50,1],[100,0],[150,1],[401,0],[1100,0],[2100,0],[2150,1]]) {
+      await page.locator('#section-x').fill(String(station));
+      for (const root of ['#section-view','#print-sheet']) {
+        assert.equal(await page.locator(root+' polygon[data-section="void"]').count(),holes);
+      }
+    }
+    await boreRows.first().locator('[data-key="z"]').fill('90');
+    assert.ok(await page.locator('#export-ifc').isDisabled());
+    await page.locator('#undo-edit').click();
+    assert.equal(await boreRows.first().locator('[data-key="z"]').inputValue(),'-57.1');
+    const bored=JSON.parse(await fs.readFile(await download(page,'save-project',folder),'utf8'));
+    assert.equal(bored.identity,example.identity);
+    assert.deepEqual(bored.element.sideBores.map(b=>b.side),['left','right']);
+    await boreRows.first().locator('button[data-remove]').click();
+    assert.equal(await page.locator('#bore-volume').innerText(),'0,247 L');
     assert.deepEqual(errors,[]);
     console.log('Rechthoekige en ronde sparing, afgebakende randverdikking en afschuining, doorsnede op '+screen.stations.length+' posities, projectbestand en IFC gecontroleerd.');
   }finally{await browser.close();await fs.rm(folder,{recursive:true,force:true})}

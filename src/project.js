@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
   const modelApi = typeof module === 'undefined' ? root.PrecastModel : require('./model.js');
-  const schema = 'open-precast-concrete-studio/0.6';
+  const schema = 'open-precast-concrete-studio/0.7';
+  const localDetailsSchema = 'open-precast-concrete-studio/0.6';
   const rebateSchema = 'open-precast-concrete-studio/0.5';
   const drainageSchema = 'open-precast-concrete-studio/0.4';
   const profileSchema = 'open-precast-concrete-studio/0.3';
@@ -17,7 +18,7 @@
     density:2450, upstandWidth:80, upstandHeight:100,
     thicknessMode:'constant', freeThickness:180,
     edgeProfile:'none', edgeSide:'free', edgeWidth:120, edgeDrop:35, ...drainageDefaults, ...rebateDefaults,
-    openings:Object.freeze([]), localProfiles:Object.freeze([]), sectionProfile:Object.freeze([])
+    openings:Object.freeze([]), localProfiles:Object.freeze([]), sectionProfile:Object.freeze([]), sideBores:Object.freeze([])
   });
   const geometryFields = Object.keys(defaults);
   function validText(value, label) {
@@ -63,13 +64,14 @@
     } else if (data.schema === profileSchema) {
       identity = checkIdentity(data.identity);
       state = {...data.element, ...drainageDefaults};
-    } else if ([drainageSchema, rebateSchema, schema].includes(data.schema)) {
+    } else if ([drainageSchema, rebateSchema, localDetailsSchema, schema].includes(data.schema)) {
       identity = checkIdentity(data.identity);
     } else {
       throw new Error('Deze versie van het ontwerpbestand wordt niet ondersteund.');
     }
-    if (![schema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
-    if (data.schema !== schema) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
+    if (![schema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
+    if (![schema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
+    if (data.schema !== schema) state = {...state, sideBores:[]};
     const model = validate(state);
     return {state:model.state, identity, name:typeof data.name === 'string' ? data.name.slice(0,200) : ''};
   }

@@ -12,6 +12,12 @@ function close(actual, expected, label) {
   assert.ok(Math.abs(actual - expected) <= Math.max(1e-9, Math.abs(expected) * 1e-10),
     label + ': ' + actual + ' vs ' + expected);
 }
+function polygonArea(ring) {
+  return Math.abs(ring.reduce((sum,[y,z],i)=>{
+    const [v,w]=ring[(i+1)%ring.length];
+    return sum+y*w-z*v;
+  },0))/2;
+}
 
 // Independent solid audit. Edge count and opposite winding detect open shells
 // and internal faces. Signed tetrahedra also detect inside-out shells.
@@ -545,6 +551,51 @@ test('Hi-Con trekstangdoorvoeren met bovenreces sluiten ook waar de wig op nul u
     close(result.localProfileVolumeM3,-2*28.75*110*70.1/2e9,'Gemeten wigvolume');
     const difference=result.volumeM3-source;
     assert.ok(difference>.00050 && difference<.00056,'Resterend verschil met origineel bronbeton in m³');
+    const sideBores=['left','right'].map(side=>({side,length:400,y:2010,z:-57.1,diameter:32}));
+    const drilled=build({...state,openings,localProfiles,sideBores});
+    const area=3*Math.sqrt(3)/2*16**2;
+    close(drilled.sideBoreVolumeM3,area*(800-2*28.75)/1e9,'Gemeten boorlengten minus de twee bestaande doorvoeren');
+    close(drilled.volumeM3,result.volumeM3-drilled.sideBoreVolumeM3,'Bruto volume met samenlopende bewerkingen');
+    close(auditMesh(drilled.parts[0].faces,4),drilled.volumeM3,'Gesloten primaire plaat inclusief boorwanden en blinde einden');
+    close(drilled.netAreaM2,result.netAreaM2,'Planprojectie met boorgaten op de kop blijft gelijk');
+    assert.ok(Math.abs(drilled.volumeM3-source)<.000051);
+    for (const x of [0,51.25,163.5,length-163.5,length-51.25,length]) {
+      const groups=drilled.sectionGroupsAt(x);
+      assert.equal(groups.length,1);
+      assert.equal(groups[0].holes.length,1);
+      assert.equal(groups[0].holes[0].length,6);
+      close(polygonArea(groups[0].holes[0]),area,'Oppervlak van de zes meetbare vlakken');
+    }
+    for (const x of [400,length-400,length/2]) assert.equal(drilled.sectionGroupsAt(x)[0].holes.length,0);
+    for (const x of [99.701,length-99.701]) {
+      assert.deepEqual(drilled.sectionGroupsAt(x).map(g=>g.holes.length),[0,0]);
+      assert.deepEqual(sampleMesh(drilled.parts[0].faces,x,2010),[]);
+    }
+    const hits=sampleMesh(drilled.parts[0].faces,168.4,2010).sort((a,b)=>a-b);
+    assert.equal(hits.length,4);
+    assert.ok(Math.abs((hits[2]-hits[1])-16*Math.sqrt(3))<1e-7);
+    assert.ok(Math.abs((hits[3]-hits[0]-(hits[2]-hits[1]))-41.2872)<.0001);
+  }
+});
+
+test('zijboringen snijden gedeeltelijk open gaten aan en schrijven de binnenringen van de IFC-middensnede',()=>{
+  const bore={side:'left',length:1800,y:800,z:-90,diameter:40};
+  const through={kind:'rect',x:1100,y:720,width:100,depth:160};
+  const s={...base,slope:0,openings:[through],sideBores:[bore]};
+  const slab=build(s),hex=3*Math.sqrt(3)*20**2/2;
+  close(slab.sideBoreVolumeM3,hex*(1800-100/2)/1e9,'Doorvoeroverlap over de halve boordoorsnede');
+  close(auditMesh(slab.parts[0].faces,2),slab.volumeM3,'Opengesneden boring');
+  const across=slab.sectionGroupsAt(1100);
+  assert.deepEqual(across.map(g=>g.holes.length),[0,0]);
+  close(across.reduce((sum,g)=>sum+polygonArea(g.outer),0),(1600-160)*180-hex/2,'Snede met open halve zeskant');
+  const ifc=PrecastIFC.export(s,slab,'c27020f4-b0d2-4e7e-aa0d-01b790adc137');
+  assert.match(ifc,/'Doorsnede A-A 1 gat 1 Y'/);
+  assert.match(ifc,/'Aantal gaten doorsnede 1',\$,IFCINTEGER\(1\)/);
+  for (const invalid of [{...bore,z:1},{...bore,z:-165},{...bore,diameter:0},{...bore,side:'top'},
+    {...bore,y:10},{...bore,length:base.length+1}]) assert.throws(()=>build({...s,sideBores:[invalid]}),Error);
+  assert.throws(()=>build({...s,sideBores:[bore,{...bore,z:-89}]}),/overlappen/);
+  for (const hole of [{kind:'rect',x:200,y:920,width:100,depth:200},{kind:'round',x:200,y:920,diameter:200}]) {
+    assert.throws(()=>build({...s,openings:[hole]}),/punt of lijn/);
   }
 });
 
