@@ -483,10 +483,12 @@ def check_rebar_isokorb_grate(page, pid, folder):
     bars=model.by_type("IfcReinforcingBar")
     accessories=model.by_type("IfcDiscreteAccessory")
     assert len(bars)==78 and len(accessories)==4
+    assert len([part for part in accessories if part.Name.startswith("Isokorf")])==3
+    assert len([part for part in accessories if part.Name.startswith("Inlegrooster")])==1
     volume=shape.get_volume(ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab).geometry)
     assert math.isclose(volume,.898752,abs_tol=1e-9)
     assert math.isclose(element.get_pset(slab,"Qto_SlabBaseQuantities")["NetVolume"],volume,abs_tol=1e-9)
-    print(f"Installed Windows app: {len(bars)} rebar, {len(thermal)} thermal modules, grate rebate and {volume:.6f} m3 concrete exported",flush=True)
+    print(f"Installed Windows app: {len(bars)} rebar, 3 thermal modules, 1 grate and {volume:.6f} m3 concrete exported",flush=True)
 
 
 def check_vebo_feature_export(page, pid, folder):

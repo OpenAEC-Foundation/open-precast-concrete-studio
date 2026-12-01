@@ -1,4 +1,4 @@
-# Open Precast Concrete Studio 0.13.1 voor Windows
+# Open Precast Concrete Studio 0.13.2 voor Windows
 
 Bij een rechthoekige sparing met roostersponning kun je nu **Rooster tekenen** inschakelen. De app tekent een stalen spijlenrooster in plan, doorsnede en de Rust 3D-weergave. Hoogte, spijlafstand en spijldikte zijn instelbaar. Het rooster volgt het afschot, krijgt 3 mm inlegspeling en vereist minimaal 30 mm resterende oplegging.
 
