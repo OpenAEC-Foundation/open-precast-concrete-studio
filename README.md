@@ -65,6 +65,8 @@ Overgenomen uit de lokale Open Stair Studio-distributie zijn de OpenAEC Blueprin
 
 ## Controles herhalen
 
+De praktijktoets bevat 838 projecten, catalogustypen en BIM-elementen. Bij 837 exports kwamen tekening, betonvolume en IFC-geometrie overeen. De vergelijking met 254 onafhankelijke bronvolumes laat zien welke productvormen nog onvoldoende worden weergegeven. [Onderzoek, meetresultaten en doorzoekbaar rapport](research/praktijktoets/README.md)
+
 Gebruik op de ontwikkelmachine Node.js, npm, Edge en uv.
 
 ```powershell
