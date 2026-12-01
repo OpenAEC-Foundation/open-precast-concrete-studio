@@ -65,13 +65,21 @@ async function run(webgl) {
     await opening.locator('[data-key="width"]').fill('400');
     await opening.locator('[data-key="depth"]').fill('300');
     await opening.locator('[data-key="rebate"]').selectOption('grate');
+    await opening.locator('[data-key="placeGrate"]').selectOption('true');
     await page.waitForFunction(()=>Math.abs(window.PrecastCurrentModel?.volumeM3-.898752)<1e-8);
     const detail=await page.evaluate(()=>({bars:PrecastCurrentModel.reinforcementBars.length,
       modules:PrecastCurrentModel.isokorbModules.length,rebates:PrecastCurrentModel.grateRebateRings.length,
+      grates:PrecastCurrentModel.grates.length,
       ifc:PrecastIFC.export(PrecastCurrentModel.state,PrecastCurrentModel,'00000000-0000-4000-8000-000000000123')}));
     assert.ok(detail.bars>0);
     assert.equal(detail.modules,3);
     assert.equal(detail.rebates,4);
+    assert.equal(detail.grates,1);
+    await page.locator('[data-view="plan"]').click();
+    assert.ok(await page.locator('#plan-view [data-plan="grate"]').count()>4);
+    await page.locator('[data-view="section"]').click();
+    assert.ok(await page.locator('#section-view [data-section="grate"]').count()>0);
+    await page.locator('[data-view="iso"]').click();
     assert.ok(detail.ifc.includes('IFCREINFORCINGBAR('));
     assert.ok(detail.ifc.includes('IFCDISCRETEACCESSORY('));
     await page.locator('#gpu-surface[data-camera]').waitFor();

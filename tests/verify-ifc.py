@@ -486,8 +486,18 @@ def check_grate_accessories(path):
     file=ifcopenshell.open(str(path))
     slab,=file.by_type('IfcSlab')
     bars=file.by_type('IfcReinforcingBar')
-    thermal=file.by_type('IfcDiscreteAccessory')
-    assert len(bars)==78 and len(thermal)==3
+    accessories=file.by_type('IfcDiscreteAccessory')
+    thermal=[part for part in accessories if part.Name.startswith('Isokorf')]
+    grates=[part for part in accessories if part.Name.startswith('Inlegrooster')]
+    assert len(bars)==78 and len(thermal)==3 and len(grates)==1
+    grate=grates[0]
+    data=element.get_psets(grate)['OpenPrecast_Inlegrooster']
+    assert math.isclose(data['Oplegging'],.037,abs_tol=1e-12)
+    assert math.isclose(data['Inlegspeling'],.003,abs_tol=1e-12)
+    assert math.isclose(data['Spijlafstand'],.033,abs_tol=1e-12)
+    grate_shape=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),grate)
+    expected_grate=(2*3*374+9*468*3)*20/1e9
+    assert math.isclose(shape.get_volume(grate_shape.geometry),expected_grate,abs_tol=1e-9)
     design=element.get_psets(slab)['OpenPrecast_Ontwerp']
     assert design['Aantal sparingen met roostersponning']==1
     assert math.isclose(design['Uitsparingsvolume roostersponningen'],.001248,abs_tol=1e-10)
@@ -501,7 +511,7 @@ def check_grate_accessories(path):
     assert math.isclose(bars[0].NominalDiameter,.01,abs_tol=1e-12)
     assert math.isclose(bars[0].BarLength,3.13,abs_tol=1e-12)
     assert math.isclose(shape.get_volume(ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),thermal[0]).geometry),.0216,abs_tol=1e-9)
-    print(f'{path.name}: roostersponning, {len(bars)} staven en {len(thermal)} Isokorf-modules, IFC4 EXPRESS, beton {expected:.6f} m3',flush=True)
+    print(f'{path.name}: roostersponning, inlegrooster, {len(bars)} staven en {len(thermal)} Isokorf-modules, IFC4 EXPRESS, beton {expected:.6f} m3',flush=True)
 
 
 if __name__ == "__main__":

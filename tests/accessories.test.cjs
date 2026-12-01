@@ -39,3 +39,25 @@ test('sponning en thermische verbinding weigeren onmogelijke liggingen',()=>{
   assert.throws(()=>project.validate({...project.defaults,isokorbType:'XT-K-E',isokorbCount:4}),/buiten de plaatlengte/);
   assert.throws(()=>project.validate({...project.defaults,isokorbType:'XT-K-E',support:'console'}),/koudebrugonderbreking/);
 });
+
+test('stalen inlegrooster past in de sponning en verandert het betonvolume niet',()=>{
+  const withGrate={...opening,placeGrate:true,grateHeight:20,grateSpacing:33,grateBarWidth:3};
+  const plain=project.validate({...project.defaults,openings:[opening]});
+  const model=project.validate({...project.defaults,openings:[withGrate]});
+  assert.equal(model.grates.length,1);
+  assert.equal(model.grates[0].support,37);
+  assert.equal(model.grates[0].faces.length,66);
+  const firstTop=model.grates[0].faces[1];
+  assert.ok(Math.abs(firstTop[0][2]+project.defaults.slope*firstTop[0][1]/100)<1e-8);
+  assert.ok(Math.abs(firstTop[2][2]+project.defaults.slope*firstTop[2][1]/100)<1e-8);
+  assert.equal(model.volumeM3,plain.volumeM3);
+  assert.equal(model.accessories.length,1);
+  const saved=project.encode({...project.defaults,openings:[withGrate]},'00000000-0000-4000-8000-000000000123','');
+  assert.deepEqual(project.decode(saved).state.openings[0],withGrate);
+  const previous=JSON.parse(saved);
+  previous.schema='open-precast-concrete-studio/0.10';
+  previous.element.openings=[opening];
+  assert.deepEqual(project.decode(JSON.stringify(previous)).state.openings[0],opening);
+  for(const patch of [{rebateWidth:30},{grateHeight:21},{grateSpacing:150},{grateBarWidth:18}])
+    assert.throws(()=>project.validate({...project.defaults,openings:[{...withGrate,...patch}]}));
+});

@@ -42,7 +42,7 @@ const {chromium}=require('playwright');
     for await (const chunk of await (await save).createReadStream()) json+=chunk;
     const project=JSON.parse(json);
     assert.equal(project.element.edgeDetails.length,2);
-    assert.equal(project.schema,'open-precast-concrete-studio/0.10');
+    assert.equal(project.schema,'open-precast-concrete-studio/0.11');
     assert.deepEqual(errors,[]);
     console.log('Edge: gekoppelde randdetails, passende en strijdige hoeken, plan, volume, project en IFC OK.');
   } finally {await browser.close();}

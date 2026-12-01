@@ -1,9 +1,9 @@
-# Open Precast Concrete Studio 0.13.0 voor Windows
+# Open Precast Concrete Studio 0.13.1 voor Windows
 
-Rechthoekige sparingen kunnen nu een instelbare roostersponning krijgen. De vier oplegstroken zijn onderdeel van de plaatgeometrie; hun aftrek verschijnt in de doorsnede, het betonvolume en de IFC4-export.
+Bij een rechthoekige sparing met roostersponning kun je nu **Rooster tekenen** inschakelen. De app tekent een stalen spijlenrooster in plan, doorsnede en de Rust 3D-weergave. Hoogte, spijlafstand en spijldikte zijn instelbaar. Het rooster volgt het afschot, krijgt 3 mm inlegspeling en vereist minimaal 30 mm resterende oplegging.
 
-Je kunt een indicatief raster van langs- en dwarswapening en schematische Schöck Isokorf T/XT K-E of Q-E modules toevoegen. De 3D-knop **Toon inbouwdelen** laat de staven en thermische modules vrij zien; de snijbox werkt ook op die weergave. IFC4 exporteert de plaat als `IfcSlab`, de staven als `IfcReinforcingBar` en de modules als `IfcDiscreteAccessory`. Het betonvolume blijft afzonderlijk.
+Het rooster is een afzonderlijk `IfcDiscreteAccessory` met maat- en opleggeigenschappen. Het betonvolume blijft ongewijzigd wanneer je een rooster toevoegt; alleen de betonuitsparing van de sponning wordt afgetrokken. Wapening en Isokorf-elementen uit 0.13.0 blijven beschikbaar.
 
-Deze objecten dienen voor coördinatie. De constructeur en producent moeten de draagkracht, verankering, bijlegwapening, dekking en productkeuze uitwerken. De app modelleert geen rooster; roosterafmeting, oplegging en belasting moeten projectspecifiek worden gekozen. Zie [modelgrenzen en bronnen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/main/docs/wapening-isokorf-rooster.md).
+Het rooster is een coördinatiemodel. Laat leverancier en constructeur de draagkracht, doorbuiging, maaswijdte, slipweerstand en bevestiging voor het project beoordelen. Zie [modelgrenzen en bronnen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/main/docs/wapening-isokorf-rooster.md).
 
-De Windows-installatietest tekent en exporteert deze combinatie, leest de afzonderlijke IFC-objecten terug en meet het betonvolume onafhankelijk. Upgrades vanaf 0.12.1 en oudere releases bewaren ook de lokale werkversies. In de geïnstalleerde app kies je **Updates controleren → Bijwerken**.
+De Windows-installatietest tekent en exporteert de plaat met rooster, wapening en Isokorf, leest de IFC-objecten terug en meet het beton- en roostervolume onafhankelijk. De upgradeproeven omvatten 0.13.0 en eerdere releases. In de geïnstalleerde app kies je **Updates controleren → Bijwerken**.

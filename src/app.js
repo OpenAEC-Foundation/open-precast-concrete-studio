@@ -210,8 +210,10 @@
     get('reinforcement-count').textContent=String(model.reinforcementBars.length);
     get('isokorb-row').hidden=!model.isokorbModules.length;
     get('isokorb-count').textContent=String(model.isokorbModules.length);
+    get('grate-row').hidden=!model.grates.length;
+    get('grate-count').textContent=String(model.grates.length);
     get('bim-elements').textContent=['IfcSlab',model.reinforcementBars.length?'IfcReinforcingBar':'',
-      model.isokorbModules.length?'IfcDiscreteAccessory':''].filter(Boolean).join(' · ');
+      model.isokorbModules.length||model.grates.length?'IfcDiscreteAccessory':''].filter(Boolean).join(' · ');
     get('bore-volume-row').hidden = !state.sideBores.length;
     get('bore-volume').textContent = format(model.sideBoreVolumeM3*1000,3)+' L';
     get('local-volume-row').hidden = !state.localProfiles.length;
@@ -499,11 +501,14 @@
     const record = JSON.parse(content);
     const backup = record.manualProfile;
     if (record.schema !== PrecastProject.schema && record.unfinished && typeof record.unfinished === 'object') {
-      record.unfinished.edgeDetails = [];
-      if (!['open-precast-concrete-studio/0.7','open-precast-concrete-studio/0.8'].includes(record.schema))
+      if (!['open-precast-concrete-studio/0.9','open-precast-concrete-studio/0.10'].includes(record.schema))
+        record.unfinished.edgeDetails = [];
+      if (!['open-precast-concrete-studio/0.7','open-precast-concrete-studio/0.8',
+        'open-precast-concrete-studio/0.9','open-precast-concrete-studio/0.10'].includes(record.schema))
         record.unfinished.sideBores = [];
       if (!['open-precast-concrete-studio/0.6','open-precast-concrete-studio/0.7',
-        'open-precast-concrete-studio/0.8'].includes(record.schema)) {
+        'open-precast-concrete-studio/0.8','open-precast-concrete-studio/0.9',
+        'open-precast-concrete-studio/0.10'].includes(record.schema)) {
         record.unfinished.openings = [];
         record.unfinished.localProfiles = [];
         record.unfinished.sectionProfile = '';
@@ -515,7 +520,8 @@
       if (record.unfinished && typeof record.unfinished === 'object') record.unfinished.drainPosition = String(loaded.state.drainPosition);
     }
     if (['open-precast-concrete-studio/0.3','open-precast-concrete-studio/0.4'].includes(record.schema)) migrationFields.push(...rebateFields);
-    if (record.schema !== PrecastProject.schema && record.schema !== 'open-precast-concrete-studio/0.8')
+    if (record.schema !== PrecastProject.schema && !['open-precast-concrete-studio/0.8',
+      'open-precast-concrete-studio/0.9','open-precast-concrete-studio/0.10'].includes(record.schema))
       migrationFields.push('ringGutter','ringWidth','ringDepth','ringInset');
     for (const key of migrationFields) {
       const value = get(key).type === 'checkbox' ? loaded.state[key] : String(loaded.state[key]);

@@ -464,9 +464,11 @@ def check_rebar_isokorb_grate(page, pid, folder):
     opening.locator('[data-key="width"]').fill("400")
     opening.locator('[data-key="depth"]').fill("300")
     opening.locator('[data-key="rebate"]').select_option("grate")
+    opening.locator('[data-key="placeGrate"]').select_option("true")
     assert page.locator("#volume-value").inner_text()=="0,899 m³"
     assert page.locator('#plan-view [data-plan="grate-rebate"]').count()==4
     assert page.locator("#isokorb-count").inner_text()=="3"
+    assert page.locator("#grate-count").inner_text()=="1"
     page.locator('[data-view="iso"]').click()
     assert page.locator("#gpu-view").is_visible()
     page.locator("#gpu-accessories-only").click()
@@ -479,8 +481,8 @@ def check_rebar_isokorb_grate(page, pid, folder):
     model=ifcopenshell.open(str(target))
     slab,=model.by_type("IfcSlab")
     bars=model.by_type("IfcReinforcingBar")
-    thermal=model.by_type("IfcDiscreteAccessory")
-    assert len(bars)==78 and len(thermal)==3
+    accessories=model.by_type("IfcDiscreteAccessory")
+    assert len(bars)==78 and len(accessories)==4
     volume=shape.get_volume(ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab).geometry)
     assert math.isclose(volume,.898752,abs_tol=1e-9)
     assert math.isclose(element.get_pset(slab,"Qto_SlabBaseQuantities")["NetVolume"],volume,abs_tol=1e-9)

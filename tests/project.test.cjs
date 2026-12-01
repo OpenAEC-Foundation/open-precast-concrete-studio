@@ -85,7 +85,7 @@ test('the 0.4.1 Windows example retains its measured waterhol and identity on up
   assert.equal(restored.state.drainPosition,66);
   assert.ok(Math.abs(project.validate(restored.state).volumeM3 - 0.42599196163) < 1e-10);
   const encoded = project.encode(restored.state,restored.identity,restored.name);
-  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.10');
+  assert.equal(JSON.parse(encoded).schema,project.schema);
   assert.deepEqual(project.decode(encoded),restored);
 });
 

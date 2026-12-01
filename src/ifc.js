@@ -286,7 +286,7 @@
       [volume,weight,grossArea,netArea].join(',')+'))');
     relateProperties(13, quantities);
 
-    const bars=[],thermal=[];
+    const bars=[],thermal=[],grates=[];
     for(const accessory of model.accessories??[]) {
       const mesh=closedMesh(accessory);
       const representation=add('IFCSHAPEREPRESENTATION('+body+",'Body','Tessellation',("+mesh+'))');
@@ -305,6 +305,13 @@
           quote('Thermische balkonverbinding')+','+place(storeyLocation)+','+geometry+','+
           quote('IK'+accessory.index)+',.USERDEFINED.)');
         thermal.push(element);
+      } else if(accessory.kind==='grate') {
+        const element=add('IFCDISCRETEACCESSORY('+id(5000+accessory.index)+',$,'+
+          quote('Inlegrooster sparing '+accessory.opening)+','+
+          quote('Schematisch stalen spijlenrooster; belasting en bevestiging door leverancier te toetsen')+','+
+          quote('Rooster in roostersponning')+','+place(storeyLocation)+','+geometry+','+
+          quote('RG'+accessory.index)+',.USERDEFINED.)');
+        grates.push(element);
       }
     }
     if(bars.length) {
@@ -326,8 +333,22 @@
         length('Modulelengte',state.isokorbLength)]);
       add('IFCRELDEFINESBYPROPERTIES('+id(4202)+',$,$,$,'+list(thermal)+','+pset+')');
     }
-    if(bars.length||thermal.length)
-      add('IFCRELCONTAINEDINSPATIALSTRUCTURE('+id(4300)+',$,$,$,'+list([...bars,...thermal])+','+storey+')');
+    if(grates.length) {
+      const steel=add("IFCMATERIAL('Roosterstaal',$,'steel')");
+      add('IFCRELASSOCIATESMATERIAL('+id(5100)+',$,$,$,'+list(grates)+','+steel+')');
+      for(const [index,element] of grates.entries()) {
+        const grate=model.grates[index];
+        const pset=propertySet(5200+index,'OpenPrecast_Inlegrooster',[
+          label('Status','Schematisch; leverancier toetst belasting, slipweerstand en bevestiging'),
+          length('Roosterbreedte',grate.width),length('Roosterdiepte',grate.depth),
+          length('Roosterhoogte',grate.height),length('Spijlafstand',grate.spacing),
+          length('Spijldikte',grate.barWidth),length('Oplegging',grate.support),
+          length('Inlegspeling',grate.clearance)]);
+        add('IFCRELDEFINESBYPROPERTIES('+id(5300+index)+',$,$,$,('+element+'),'+pset+')');
+      }
+    }
+    if(bars.length||thermal.length||grates.length)
+      add('IFCRELCONTAINEDINSPATIALSTRUCTURE('+id(4300)+',$,$,$,'+list([...bars,...thermal,...grates])+','+storey+')');
 
     const timestamp = new Date().toISOString().slice(0, 19);
     return [

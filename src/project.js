@@ -1,8 +1,9 @@
 (function (root) {
   'use strict';
   const modelApi = typeof module === 'undefined' ? root.PrecastModel : require('./model.js');
-  const schema = 'open-precast-concrete-studio/0.10';
-  const previousSchema = 'open-precast-concrete-studio/0.9';
+  const schema = 'open-precast-concrete-studio/0.11';
+  const previousSchema = 'open-precast-concrete-studio/0.10';
+  const olderPreviousSchema = 'open-precast-concrete-studio/0.9';
   const olderSchema = 'open-precast-concrete-studio/0.8';
   const earlierSchema = 'open-precast-concrete-studio/0.7';
   const localDetailsSchema = 'open-precast-concrete-studio/0.6';
@@ -71,16 +72,16 @@
     } else if (data.schema === profileSchema) {
       identity = checkIdentity(data.identity);
       state = {...data.element, ...drainageDefaults};
-    } else if ([drainageSchema, rebateSchema, localDetailsSchema, earlierSchema, olderSchema, previousSchema, schema].includes(data.schema)) {
+    } else if ([drainageSchema, rebateSchema, localDetailsSchema, earlierSchema, olderSchema, olderPreviousSchema, previousSchema, schema].includes(data.schema)) {
       identity = checkIdentity(data.identity);
     } else {
       throw new Error('Deze versie van het ontwerpbestand wordt niet ondersteund.');
     }
-    if (![schema,previousSchema,olderSchema,earlierSchema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
-    if (![schema,previousSchema,olderSchema,earlierSchema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
-    if (![schema,previousSchema,olderSchema,earlierSchema].includes(data.schema)) state = {...state, sideBores:[]};
-    if (![schema,previousSchema,olderSchema].includes(data.schema)) state = {...state, ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50};
-    if (![schema,previousSchema].includes(data.schema)) state = {...state, edgeDetails:[]};
+    if (![schema,previousSchema,olderPreviousSchema,olderSchema,earlierSchema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
+    if (![schema,previousSchema,olderPreviousSchema,olderSchema,earlierSchema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
+    if (![schema,previousSchema,olderPreviousSchema,olderSchema,earlierSchema].includes(data.schema)) state = {...state, sideBores:[]};
+    if (![schema,previousSchema,olderPreviousSchema,olderSchema].includes(data.schema)) state = {...state, ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50};
+    if (![schema,previousSchema,olderPreviousSchema].includes(data.schema)) state = {...state, edgeDetails:[]};
     const model = validate(state);
     return {state:model.state, identity, name:typeof data.name === 'string' ? data.name.slice(0,200) : ''};
   }

@@ -152,6 +152,8 @@
       }
     }
     for (const bar of model.reinforcementBars) drawing += line(map(bar.start),map(bar.end),'pc-rebar-plan');
+    for (const grate of model.grates)for(let i=1;i<grate.faces.length;i+=6)
+      drawing+=polygon(grate.faces[i].map(map),'pc-grate-plan','data-plan="grate"');
     for (const module of model.isokorbModules) drawing += polygon(
       [[module.x0,-module.depth],[module.x1,-module.depth],[module.x1,0],[module.x0,0]].map(map),
       'pc-isokorb-plan','data-plan="isokorb"');
@@ -266,6 +268,12 @@
     for(const module of model.isokorbModules)if(x>=module.x0&&x<=module.x1)
       drawing+=polygon([[0,0],[-module.depth,0],[-module.depth,module.height],[0,module.height]].map(map),
         'pc-isokorb-section','data-section="isokorb"');
+    for(const grate of model.grates)for(let i=0;i<grate.faces.length;i+=6) {
+      const bottom=grate.faces[i],top=grate.faces[i+1];
+      const lo=top[0][0],hi=top[1][0];
+      if(x>=lo&&x<=hi)drawing+=polygon([bottom[3],bottom[0],top[2],top[0]].map(([,y,z])=>map([y,-z])),
+        'pc-grate-section','data-section="grate"');
+    }
     for (const [i,end] of ends.entries()) {
       const a = map(end.top);
       drawing += dimension(a,map(end.bottom),i ? -52 : 38,number(end.bottom[1]-end.top[1]));
@@ -613,6 +621,7 @@
     let items = '<span><i class="pc-key facade"></i>Gevelrand</span>';
     if (state.openings.length) items += '<span>S = doorgaande sparing</span>';
     if(model.grateRebateRings.length) items += '<span><i class="pc-key rebate"></i>Roostersponning</span>';
+    if(model.grates.length)items+='<span>Grijze spijlen = inlegrooster</span>';
     if(model.reinforcementBars.length) items += '<span>Rode lijnen = indicatieve wapening</span>';
     if(model.isokorbModules.length) items += '<span>Blauwe strook = thermische onderbreking</span>';
     if (state.sideBores.length) items += '<span>B = horizontale zijboring</span>';
@@ -657,7 +666,8 @@
       ['Dikte gevel / vrij bij midden', model.endThicknessMm.map(n=>number(n)).join(' / ') + ' mm']);
     state.openings.forEach((o,i) => fields.push(['S'+(i+1)+' · hart X / Y',number(o.x)+' / '+number(o.y)+' mm · '+
       (o.kind==='round' ? 'Ø '+number(o.diameter) : number(o.width)+' × '+number(o.depth))+' mm'+
-      (o.rebate==='grate'?' · roostersponning '+number(o.rebateWidth)+' × '+number(o.rebateDepth)+' mm':'' )]));
+      (o.rebate==='grate'?' · roostersponning '+number(o.rebateWidth)+' × '+number(o.rebateDepth)+' mm':'' )+
+      (o.placeGrate?' · stalen inlegrooster '+number(o.grateHeight)+' mm hoog, h.o.h. '+number(o.grateSpacing)+' mm':'' )]));
     if(model.reinforcementBars.length)fields.push(['Indicatieve wapening',model.reinforcementBars.length+' rechte staven · Ø '+number(state.barDiameter)+' / h.o.h. '+number(state.barSpacing)+' / dekking '+number(state.barCover)+' mm']);
     if(model.isokorbModules.length)fields.push(['Thermische verbinding',state.isokorbType+' · '+model.isokorbModules.length+' × '+number(state.isokorbLength)+' mm']);
     state.sideBores.forEach((b,i)=>fields.push(['B'+(i+1)+' · kopkant '+(b.side==='left'?'links':'rechts'),
@@ -678,6 +688,7 @@
     const planKeys = [hasChannel(state) ? 'ingekleurde strook = langsgoot' : '',
       (state.edgeDetails??[]).length ? 'gestreepte strook = getypeerd randdetail' : '',
       model.grateRebateRings.length ? 'grijze rand om sparing = roostersponning' : '',
+      model.grates.length ? 'grijze spijlen = stalen inlegrooster' : '',
       model.reinforcementBars.length ? 'rode lijnen = indicatieve wapening' : '',
       model.isokorbModules.length ? 'blauwe strook aan gevel = thermische verbinding' : '',
       state.ringGutter ? 'ingekleurde stroken = ringgoot' : '',

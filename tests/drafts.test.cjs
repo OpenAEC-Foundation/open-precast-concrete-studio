@@ -29,7 +29,7 @@ test('a 0.12 rollback cannot replace the selected 0.13 draft', () => {
   assert.equal(first.initial().content,'BP-LOKAAL');
   first.write('BP-LOKAAL-updated');
   const newKey = first.current();
-  assert.match(newKey,/\.v9\./);
+  assert.match(newKey,/\.v10\./);
 
   // An older installed app can change its v8 pointer, but not the v9 pointer.
   const rollback = 'openaec.precast.drafts.v8.rollback';

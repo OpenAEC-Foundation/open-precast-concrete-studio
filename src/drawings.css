@@ -16,6 +16,7 @@
 .pc-drawing .pc-rebar-plan,.pc-drawing .pc-rebar-section{stroke:#a74b36;stroke-width:1.15;fill:none;stroke-dasharray:3 2}
 .pc-drawing .pc-rebar-section{fill:#a74b36;stroke:none}
 .pc-drawing .pc-isokorb-plan,.pc-drawing .pc-isokorb-section{fill:#91b5cd;stroke:#41759a;stroke-width:1.2}
+.pc-drawing .pc-grate-plan,.pc-drawing .pc-grate-section{fill:#70818a;stroke:#40515b;stroke-width:.7}
 .pc-drawing .pc-local-profile{fill:none;stroke:var(--pc-edge);stroke-width:1.4;stroke-dasharray:3 2}
 .pc-drawing .pc-opening-tag{font-size:10px;fill:var(--ink);paint-order:stroke;stroke:var(--pc-paper);stroke-width:2px}
 .pc-drawing .pc-texture { color: var(--line-strong); fill: var(--line-strong); }

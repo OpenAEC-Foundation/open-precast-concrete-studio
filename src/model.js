@@ -904,6 +904,52 @@
     return [[d,c,b,a],[e,f,g,h],[a,b,f,e],[c,d,h,g],[d,a,e,h],[b,c,g,f]];
   }
 
+  function pitchedBoxFaces(x0,x1,y0,y1,bottom0,bottom1,top0,top1) {
+    const a=[x0,y0,bottom0],b=[x1,y0,bottom0],c=[x1,y1,bottom1],d=[x0,y1,bottom1];
+    const e=[x0,y0,top0],f=[x1,y0,top0],g=[x1,y1,top1],h=[x0,y1,top1];
+    return [[d,c,b,a],[e,f,g,h],[a,b,f,e],[c,d,h,g],[d,a,e,h],[b,c,g,f]];
+  }
+
+  function grateParts(state,sectionGroupsAt) {
+    const grates=[];
+    for(const [index,o] of state.openings.entries()) {
+      if(o.placeGrate===undefined||o.placeGrate===false)continue;
+      if(o.placeGrate!==true||o.kind!=='rect'||o.rebate!=='grate')
+        throw new Error('Een rooster vraagt een rechthoekige sparing met roostersponning.');
+      checkRange(o.grateHeight,'Roosterhoogte (mm)',8,80);
+      checkRange(o.grateSpacing,'Spijlafstand h.o.h. (mm)',20,100);
+      checkRange(o.grateBarWidth,'Spijldikte (mm)',2,12);
+      if(o.grateHeight>o.rebateDepth)throw new Error('Het rooster is hoger dan de roostersponning diep is.');
+      if(o.grateBarWidth>=o.grateSpacing/2)throw new Error('De spijldikte moet kleiner zijn dan de halve spijlafstand.');
+      const clearance=3,support=o.rebateWidth-clearance;
+      if(support<30)throw new Error('Het rooster vraagt minimaal 30 mm oplegging na 3 mm inlegspeling.');
+      const x0=o.x-o.width/2-support,x1=o.x+o.width/2+support;
+      const y0=o.y-o.depth/2-support,y1=o.y+o.depth/2+support;
+      const topAt=y=>{
+        const x=o.x-o.width/2-o.rebateWidth/2;
+        const levels=[];
+        for(const group of sectionGroupsAt(x))for(const [[a,z],[b,w]] of edgesOf(group.outer))
+          if((a<=y&&y<b)||(b<=y&&y<a))levels.push(z+(w-z)*(y-a)/(b-a));
+        if(!levels.length)throw new Error('Het rooster heeft geen doorlopende oplegrand.');
+        return Math.max(...levels)+o.rebateDepth;
+      };
+      const rail=o.grateBarWidth,faces=[];
+      const box=(a,b,c,d)=>{
+        const z0=topAt(c),z1=topAt(d);
+        faces.push(...pitchedBoxFaces(a,b,c,d,z0-o.grateHeight,z1-o.grateHeight,z0,z1));
+      };
+      box(x0,x0+rail,y0,y1);box(x1-rail,x1,y0,y1);
+      const first=o.y-o.depth/2+o.grateSpacing/2;
+      for(let y=first;y<=o.y+o.depth/2-o.grateSpacing/2+geometryTolerance;y+=o.grateSpacing)
+        box(x0+rail,x1-rail,y-rail/2,y+rail/2);
+      if(faces.length<=12)throw new Error('De sparing is te klein voor deze spijlafstand.');
+      grates.push({kind:'grate',index:index+1,opening:index+1,faces,color:[111,126,133,255],
+        width:x1-x0,depth:y1-y0,height:o.grateHeight,spacing:o.grateSpacing,barWidth:rail,
+        support,clearance});
+    }
+    return grates;
+  }
+
   function rodFaces(start,end,diameter) {
     const alongX=Math.abs(end[0]-start[0])>Math.abs(end[1]-start[1]);
     const length=Math.hypot(...start.map((c,j)=>end[j]-c));
@@ -1027,6 +1073,8 @@
     };
     const sectionAt=x=>sectionGroupsAt(x).flatMap(g=>[g.outer,...g.holes]);
     const coordination=coordinationParts(state,outline,bands,openings,profiles,bores,sectionGroupsAt);
+    const grates=grateParts(state,sectionGroupsAt);
+    coordination.accessories.push(...grates);
     const sectionGroups=sectionGroupsAt(state.length/2);
     const sectionRings=sectionGroups.map(g=>g.outer);
     const endThicknessMm=[0,depth].map(y=>{
@@ -1113,6 +1161,7 @@
       referenceFeatures:measured ? referenceFeatures.map(feature => ({...feature})) : [],
       parts:[{id:'slab', faces:detailed?.faces??meshOf(bands)}], reservations, reservationWarnings, lowLipWarningMm,
       ...coordination,
+      grates,
       areaM2:planArea(outline)/1e6,
       openingAreaM2, netAreaM2:planArea(outline)/1e6-openingAreaM2,
       openingVolumeM3:detailed?.voidVolume??0,

@@ -7,8 +7,11 @@
   const fields = {
     kind:['Vorm', {rect:'Rechthoek',round:'Rond'}],
     x:['Hart X (mm)'], y:['Hart Y (mm)'], width:['Breedte (mm)'], depth:['Diepte Y (mm)'], diameter:['Diameter (mm)'],
-    rebate:['Roostersponning',{none:'Geen',grate:'Beloopbaar rooster (reservering)'}],
+    rebate:['Roostersponning',{none:'Geen',grate:'Oplegrand voor rooster'}],
     rebateWidth:['Oplegbreedte rooster (mm)'], rebateDepth:['Verdieping bovenzijde (mm)'],
+    placeGrate:['Rooster tekenen',{false:'Nee',true:'Ja, stalen spijlenrooster'}],
+    grateHeight:['Roosterhoogte (mm)'],grateSpacing:['Spijlafstand h.o.h. (mm)'],
+    grateBarWidth:['Spijldikte (mm)'],
     side:['Rand',{facade:'Gevelzijde',free:'Vrije rand',left:'Linker kopkant',right:'Rechter kopkant'}],
     operation:['Bewerking',{add:'Beton toevoegen',remove:'Beton wegnemen'}],
     face:['Vlak',{bottom:'Onderzijde',top:'Bovenzijde'}], inset:['Afstand tot rand (mm)'],
@@ -55,14 +58,14 @@
     heading.append(title,remove);
     row.append(heading);
     const pairs = group === 'sideBores' ? [['side'],['y','z'],['length','diameter']] : group === 'openings'
-      ? [['kind'],['x','y'],['width','depth'],['diameter'],['rebate'],['rebateWidth','rebateDepth']]
+      ? [['kind'],['x','y'],['width','depth'],['diameter'],['rebate'],['rebateWidth','rebateDepth'],['placeGrate'],['grateHeight','grateSpacing','grateBarWidth']]
       : group === 'edgeDetails' ? [['side'],['type'],['start','end'],['width','height'],['underWidth','underHeight']]
       : [['side','face'],['profile','operation'],['startX','endX'],['width','height'],['inset'],['reverse']];
     for (const keys of pairs) {
       const pair = document.createElement('div');
       if (keys.length > 1) pair.className = 'field-pair';
       pair.dataset.keys = keys.join(' ');
-      for (const key of keys) pair.append(control(row,key,item[key] ?? ({face:'bottom',inset:0,reverse:false,rebate:'none'})[key]));
+      for (const key of keys) pair.append(control(row,key,item[key] ?? ({face:'bottom',inset:0,reverse:false,rebate:'none',placeGrate:false,grateHeight:20,grateSpacing:33,grateBarWidth:3})[key]));
       row.append(pair);
     }
     if (group === 'openings') openingShape(row);
@@ -78,6 +81,10 @@
     rebate.querySelector('[value="grate"]').disabled=round;
     if(round) rebate.value='none';
     row.querySelector('[data-keys="rebateWidth rebateDepth"]').hidden=rebate.value!=='grate';
+    row.querySelector('[data-keys="placeGrate"]').hidden=rebate.value!=='grate';
+    if(rebate.value!=='grate')row.querySelector('[data-key="placeGrate"]').value='false';
+    row.querySelector('[data-keys="grateHeight grateSpacing grateBarWidth"]').hidden=
+      rebate.value!=='grate'||row.querySelector('[data-key="placeGrate"]').value!=='true';
   }
   function profileShape(row) {
     const head=['left','right'].includes(row.querySelector('[data-key="side"]').value);
@@ -103,7 +110,7 @@
       for (const input of row.querySelectorAll('[data-key]')) {
         if (input.closest('[data-keys]').hidden) continue;
         const key = input.dataset.key;
-        if (numeric && key==='reverse') item[key] = input.value==='true';
+        if (numeric && ['reverse','placeGrate'].includes(key)) item[key] = input.value==='true';
         else item[key] = numeric && input.type === 'number' ? input.valueAsNumber : input.value;
       }
       return item;
@@ -211,7 +218,7 @@
       });
     }
     get('openings').addEventListener('input', event => {
-      if (!['kind','rebate'].includes(event.target.dataset.key)) return;
+      if (!['kind','rebate','placeGrate'].includes(event.target.dataset.key)) return;
       const row = event.target.closest('[data-detail]');
       const diameter = row.querySelector('[data-key="diameter"]');
       const width = row.querySelector('[data-key="width"]');

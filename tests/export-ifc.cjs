@@ -66,7 +66,8 @@ const cases = {
     isokorbStart:100,isokorbLength:1000,isokorbCount:3,
     reinforcement:true,barDiameter:10,barSpacing:150,barCover:30,
     openings:[{kind:'rect',x:1600,y:800,width:400,depth:300,
-      rebate:'grate',rebateWidth:40,rebateDepth:20}]}
+      rebate:'grate',rebateWidth:40,rebateDepth:20,
+      placeGrate:true,grateHeight:20,grateSpacing:33,grateBarWidth:3}]}
 };
 for (const [name, state] of Object.entries(cases)) {
   const identity = name === 'gallery' ? PrecastIFC.newIdentity() : projectId;
