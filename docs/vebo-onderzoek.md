@@ -1,0 +1,30 @@
+# VEBO-balkonconcept en Open Precast Concrete Studio
+
+Onderzocht op 1 december 2026 aan de hand van de actuele productpagina, de handleiding van de Revit-family (versie 09/2024), de productpagina voor balkons en de openbare download.
+
+## Wat VEBO daadwerkelijk beschrijft
+
+VEBO biedt een standaardbalkonconcept met vrije lengte, diepte en dikte. Hun Revit-tool kent drie basisvormen: standaard, eenzijdig inpandig en tweezijdig inpandig. Het loopvlak is vlak en de plaat krijgt een gevormde **ringgoot**. De aansluiting per zijde kan een standaardrand, kozijnsponning of metselwerkopstand bevatten. Volgens de handleiding bestaat ook een opstand of sponning met sprong aan de onderzijde. De start en lengte van elk randdetail zijn parameters. VEBO schrijft voor dat de details op hoeken op elkaar aansluiten. [VEBO balkonconcept](https://www.vebo.nl/balkonconcept) · [VEBO Revit-handleiding, pagina 1–3](https://www.vebo.nl/hubfs/8.%20Vebo/Vebo%20-%20Downloads/Revit-Handleiding-Balkonconcept.pdf)
+
+De Revit-handleiding noemt `NLRS_C_breedte`, `NLRS_diepte` en `NLRS_C_dikte` als hoofdmaten. De opgegeven `det_R02_start` en `det_R02_lengte` zijn voorbeelden van de segmentparameters. De handleiding onderscheidt de geometrische weergave op Fine/Medium en Coarse. Dat maakt een inspectie van een werkelijke geëxporteerde IFC nodig voordat we de inhoud of details als referentievolume kunnen gebruiken. [VEBO Revit-handleiding, pagina 1](https://www.vebo.nl/hubfs/8.%20Vebo/Vebo%20-%20Downloads/Revit-Handleiding-Balkonconcept.pdf#page=1)
+
+VEBO noemt voor balkons onder meer ophanging via Isokorf, achterafmontage en oplegging op staal of kolommen. Voor de uitvoering geeft VEBO aan dat engineering op projectniveau nodig is. Dit zijn afzonderlijke constructieve keuzes naast de vorm van het betonlichaam. [VEBO balkons](https://www.vebo.nl/balkons)
+
+## Vergelijking met de huidige editor
+
+| Onderdeel | VEBO-concept | Huidige editor 0.8.0 |
+|---|---|---|
+| Hoofdmaten | Parametrische breedte, diepte, dikte | Aanwezig, inclusief variabele dikte en ingemeten bovendoorsnede |
+| Basisvorm | Standaard, eenzijdig en tweezijdig inpandig | Rechthoek, afgeschuinde hoek en trapezium. Geen parametrische inpandige U- of L-contour |
+| Afwatering | Ringgoot rond het loopvlak | Rechthoekige of V-vormige **langsgoot** langs de vrije rand, met HWA-reservering en optionele fysieke sparing |
+| Randdetails | Meerdere afzonderlijke trajecten op elk van vier zijden, met hoekstukken | Plaatselijke toevoegingen en uitsparingen langs de gevel en vrije rand. Kopse trajecten en hoekovergangen ontbreken |
+| Kozijn- en metselwerkdetail | Sponning, opstand en onderzijde-sprong in combinaties | Doorlopende gevelsponning en gevelopstand; enkele plaatselijke boven- en onderprofielen; geen gekoppelde detailtypen |
+| BIM | Revit-family met verschillende detailniveaus | Eén IFC4-betonlichaam met eigenschappen en hoeveelheden |
+
+De editor toont al een VEBO-referentieprofiel, maar dat profiel controleert de ringgoot en randsegmenten nog niet geometrisch. Het mag dus geen VEBO-conforme doorsnede of identiek IFC-volume suggereren. In de praktijktoets zitten twaalf VEBO-projectpagina's (P0562–P0573). Die pagina's geven onvoldoende individuele maatvoering om een van de twaalf betonlichamen of volumes onafhankelijk na te rekenen. De bestaande test opent en exporteert voor deze gevallen een generiek ontwerp.
+
+## Openbare BIM-bestanden en meetbasis
+
+De VEBO-downloadpagina verwijst naar de *Revit Handleiding Balkonconcept 2024* en de *Revit Plugin Balkonconcept 2024*. Het ZIP-bestand van de plugin bevat een BouwConnect-installatiepakket met componenten. Bij inspectie van de ZIP-inhoud is geen afzonderlijke `.rfa` of `.ifc` aangetroffen. VEBO vermeldt wel dat IFC-, CAD- en PDF-informatie beschikbaar is. Er is in deze onderzoeksronde geen vrij downloadbaar, maatvast VEBO-balkon-IFC met een controleerbaar bronvolume verkregen. Een volumeclaim tegenover VEBO zou daarmee ongefundeerd zijn. [VEBO downloads](https://www.vebo.nl/service/revit-plugin) · [VEBO balkonconcept](https://www.vebo.nl/balkonconcept)
+
+Voor een bronvergelijking zijn per uitvoering nodig: een VEBO-IFC of productietekening, de drie hoofdmaten, de doorsnede van de ringgoot en HWA, het segmentregister voor alle vier randen, de vorm van de hoekovergangen en de betekenis van het opgegeven volume. Daarmee kunnen de plattegrond, sneden en de IFC-hoeveelheid onafhankelijk op dezelfde manier worden getoetst als bij Hi-Con en Hoco.
