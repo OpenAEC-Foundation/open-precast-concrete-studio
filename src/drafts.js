@@ -1,10 +1,10 @@
 // Each open editor writes to its own slot. Older apps still use the single legacy key.
 (() => {
   'use strict';
-  const prefix = 'openaec.precast.drafts.v6.';
-  const readablePrefixes = [prefix, 'openaec.precast.drafts.v5.', 'openaec.precast.drafts.v4.', 'openaec.precast.drafts.v3.', 'openaec.precast.drafts.v2.', 'openaec.precast.drafts.v1.'];
-  const active = 'openaec.precast.activeDraft.v6';
-  const previousPointers = ['openaec.precast.activeDraft.v5', 'openaec.precast.activeDraft.v4', 'openaec.precast.activeDraft.v3', 'openaec.precast.activeDraft.v2', 'openaec.precast.activeDraft.v1'];
+  const prefix = 'openaec.precast.drafts.v7.';
+  const readablePrefixes = [prefix, 'openaec.precast.drafts.v6.', 'openaec.precast.drafts.v5.', 'openaec.precast.drafts.v4.', 'openaec.precast.drafts.v3.', 'openaec.precast.drafts.v2.', 'openaec.precast.drafts.v1.'];
+  const active = 'openaec.precast.activeDraft.v7';
+  const previousPointers = ['openaec.precast.activeDraft.v6', 'openaec.precast.activeDraft.v5', 'openaec.precast.activeDraft.v4', 'openaec.precast.activeDraft.v3', 'openaec.precast.activeDraft.v2', 'openaec.precast.activeDraft.v1'];
   const legacy = 'openaec.precast.design.v2';
   let selected = null;
   let writable = null;
