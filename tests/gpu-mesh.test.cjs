@@ -9,10 +9,10 @@ const mesh=import('../src/gpu-mesh.mjs');
 const sections=import('../src/section-box.mjs');
 const caps=import('../src/section-caps.mjs');
 
-function gpuVolume(data) {
+function gpuVolume(data,count=data.triangles) {
   const f=new Float32Array(data.bytes.buffer);
   let volume=0;
-  for(let i=0;i<data.triangles;i+=3) {
+  for(let i=0;i<count;i+=3) {
     const a=f.subarray(i*8,i*8+3),b=f.subarray((i+1)*8,(i+1)*8+3),c=f.subarray((i+2)*8,(i+2)*8+3);
     volume+=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;
   }
@@ -27,6 +27,15 @@ test('Rust GPU vertex mesh preserves volumes of representative IFC solids',async
     assert.ok(data.triangles>0 && data.triangles%3===0,name);
     assert.ok(Math.abs(gpuVolume(data)-model.volumeM3)<1e-6,name+' volume');
   }
+});
+test('accessory triangles are separate from the concrete volume',async()=>{
+  const {buildGpuMesh}=await mesh;
+  const state={...project.defaults,reinforcement:true,isokorbType:'XT-K-E',
+    openings:[{kind:'rect',x:1600,y:800,width:400,depth:300,
+      rebate:'grate',rebateWidth:40,rebateDepth:20}]};
+  const model=project.validate(state),data=buildGpuMesh(model);
+  assert.ok(data.triangles>data.concreteTriangles);
+  assert.ok(Math.abs(gpuVolume(data,data.concreteTriangles)-model.volumeM3)<1e-6);
 });
 test('section box closes the concrete cut without changing project volume',async()=>{
   const {buildGpuMesh}=await mesh;

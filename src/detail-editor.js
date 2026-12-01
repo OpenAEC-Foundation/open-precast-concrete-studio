@@ -7,6 +7,8 @@
   const fields = {
     kind:['Vorm', {rect:'Rechthoek',round:'Rond'}],
     x:['Hart X (mm)'], y:['Hart Y (mm)'], width:['Breedte (mm)'], depth:['Diepte Y (mm)'], diameter:['Diameter (mm)'],
+    rebate:['Roostersponning',{none:'Geen',grate:'Beloopbaar rooster (reservering)'}],
+    rebateWidth:['Oplegbreedte rooster (mm)'], rebateDepth:['Verdieping bovenzijde (mm)'],
     side:['Rand',{facade:'Gevelzijde',free:'Vrije rand',left:'Linker kopkant',right:'Rechter kopkant'}],
     operation:['Bewerking',{add:'Beton toevoegen',remove:'Beton wegnemen'}],
     face:['Vlak',{bottom:'Onderzijde',top:'Bovenzijde'}], inset:['Afstand tot rand (mm)'],
@@ -53,14 +55,14 @@
     heading.append(title,remove);
     row.append(heading);
     const pairs = group === 'sideBores' ? [['side'],['y','z'],['length','diameter']] : group === 'openings'
-      ? [['kind'],['x','y'],['width','depth'],['diameter']]
+      ? [['kind'],['x','y'],['width','depth'],['diameter'],['rebate'],['rebateWidth','rebateDepth']]
       : group === 'edgeDetails' ? [['side'],['type'],['start','end'],['width','height'],['underWidth','underHeight']]
       : [['side','face'],['profile','operation'],['startX','endX'],['width','height'],['inset'],['reverse']];
     for (const keys of pairs) {
       const pair = document.createElement('div');
       if (keys.length > 1) pair.className = 'field-pair';
       pair.dataset.keys = keys.join(' ');
-      for (const key of keys) pair.append(control(row,key,item[key] ?? ({face:'bottom',inset:0,reverse:false})[key]));
+      for (const key of keys) pair.append(control(row,key,item[key] ?? ({face:'bottom',inset:0,reverse:false,rebate:'none'})[key]));
       row.append(pair);
     }
     if (group === 'openings') openingShape(row);
@@ -72,6 +74,10 @@
     const round = row.querySelector('[data-key="kind"]').value === 'round';
     row.querySelector('[data-keys="width depth"]').hidden = round;
     row.querySelector('[data-keys="diameter"]').hidden = !round;
+    const rebate=row.querySelector('[data-key="rebate"]');
+    rebate.querySelector('[value="grate"]').disabled=round;
+    if(round) rebate.value='none';
+    row.querySelector('[data-keys="rebateWidth rebateDepth"]').hidden=rebate.value!=='grate';
   }
   function profileShape(row) {
     const head=['left','right'].includes(row.querySelector('[data-key="side"]').value);
@@ -205,15 +211,20 @@
       });
     }
     get('openings').addEventListener('input', event => {
-      if (event.target.dataset.key !== 'kind') return;
+      if (!['kind','rebate'].includes(event.target.dataset.key)) return;
       const row = event.target.closest('[data-detail]');
       const diameter = row.querySelector('[data-key="diameter"]');
       const width = row.querySelector('[data-key="width"]');
       const depth = row.querySelector('[data-key="depth"]');
-      if (event.target.value === 'round' && !diameter.value) diameter.value = width.value;
-      if (event.target.value === 'rect') {
+      if (event.target.dataset.key==='kind' && event.target.value === 'round' && !diameter.value) diameter.value = width.value;
+      if (event.target.dataset.key==='kind' && event.target.value === 'rect') {
         if (!width.value) width.value = diameter.value;
         if (!depth.value) depth.value = diameter.value;
+      }
+      if (event.target.dataset.key==='rebate' && event.target.value==='grate') {
+        const w=row.querySelector('[data-key="rebateWidth"]'),d=row.querySelector('[data-key="rebateDepth"]');
+        if(!w.value)w.value='40';
+        if(!d.value)d.value='20';
       }
       openingShape(row);
     });

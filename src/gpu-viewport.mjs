@@ -13,6 +13,7 @@ const mm = value => decimal.format(value*1000);
 let Scene, scene, canvas, mesh, model = window.PrecastCurrentModel ?? null;
 let view = window.PrecastCurrentView ?? 'iso', loadedModel = null, enabled = false, box = null;
 let orthographic = false, baseDistance = 1, frame = 0, initializing = false;
+let accessoriesOnly=false;
 let width = 0, height = 0, recoveries = 0;
 const pointers = new Map();
 const lossEvent = 'precast-gpu-loss';
@@ -69,7 +70,11 @@ function applySection() {
 function upload() {
   if (!scene || !model || model===loadedModel) return;
   const old=camera();
-  mesh=buildGpuMesh(model);
+  if(!(model.accessories?.length))accessoriesOnly=false;
+  byId('gpu-accessories-only').hidden=!(model.accessories?.length);
+  byId('gpu-accessories-only').setAttribute('aria-pressed',String(accessoriesOnly));
+  byId('gpu-accessories-only').textContent=accessoriesOnly?'Toon beton + inbouwdelen':'Toon inbouwdelen';
+  mesh=buildGpuMesh(accessoriesOnly?{parts:model.accessories,accessories:[]}:model);
   scene.set_mesh(mesh.bytes,mesh.triangles,mesh.bounds);
   scene.iso(1,0);
   scene.fit();
@@ -211,6 +216,10 @@ function renderSectionFields() {
   byId('gpu-section-turn').value=String(Math.round(box.turn*180/Math.PI*100)/100);
 }
 byId('gpu-section-toggle').addEventListener('click',()=>{enabled=!enabled;if(enabled&&!box&&mesh)box=sectionAround(mesh.bounds);applySection();});
+byId('gpu-accessories-only').addEventListener('click',()=>{
+  if(!model?.accessories?.length)return;
+  accessoriesOnly=!accessoriesOnly;loadedModel=null;upload();
+});
 byId('gpu-section-settings').addEventListener('click',event=>{
   const value=event.currentTarget.getAttribute('aria-expanded')!=='true';
   event.currentTarget.setAttribute('aria-expanded',String(value));panel.hidden=!value;

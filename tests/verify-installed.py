@@ -449,6 +449,42 @@ def check_design_controls(page, pid, folder):
     assert math.isclose(element.get_pset(slab, "Qto_SlabBaseQuantities")["NetVolume"], volume, abs_tol=1e-9)
     print(f"Windows template {mark}: reopened design, measured IFC solid and quantity {volume:.6f} m3", flush=True)
     check_vebo_feature_export(page, pid, folder)
+    check_rebar_isokorb_grate(page, pid, folder)
+
+
+def check_rebar_isokorb_grate(page, pid, folder):
+    page.locator("#new-project").click()
+    page.get_by_role("radio", name="Rechte balkonplaat", exact=False).check()
+    page.locator("#create-element").click()
+    page.locator("#slope").fill("0")
+    page.locator("#isokorbType").select_option("XT-K-E")
+    page.locator("#reinforcement").check()
+    page.locator("#add-opening").click()
+    opening=page.locator("#openings .detail-card").first
+    opening.locator('[data-key="width"]').fill("400")
+    opening.locator('[data-key="depth"]').fill("300")
+    opening.locator('[data-key="rebate"]').select_option("grate")
+    assert page.locator("#volume-value").inner_text()=="0,899 m³"
+    assert page.locator('#plan-view [data-plan="grate-rebate"]').count()==4
+    assert page.locator("#isokorb-count").inner_text()=="3"
+    page.locator('[data-view="iso"]').click()
+    assert page.locator("#gpu-view").is_visible()
+    page.locator("#gpu-accessories-only").click()
+    assert page.locator("#gpu-accessories-only").get_attribute("aria-pressed")=="true"
+    page.locator("#gpu-accessories-only").click()
+    target=folder / "BP-wapening-isokorf-rooster.ifc"
+    page.locator("#export-ifc").click()
+    save_dialog(pid,target)
+    page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
+    model=ifcopenshell.open(str(target))
+    slab,=model.by_type("IfcSlab")
+    bars=model.by_type("IfcReinforcingBar")
+    thermal=model.by_type("IfcDiscreteAccessory")
+    assert len(bars)==78 and len(thermal)==3
+    volume=shape.get_volume(ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab).geometry)
+    assert math.isclose(volume,.898752,abs_tol=1e-9)
+    assert math.isclose(element.get_pset(slab,"Qto_SlabBaseQuantities")["NetVolume"],volume,abs_tol=1e-9)
+    print(f"Installed Windows app: {len(bars)} rebar, {len(thermal)} thermal modules, grate rebate and {volume:.6f} m3 concrete exported",flush=True)
 
 
 def check_vebo_feature_export(page, pid, folder):

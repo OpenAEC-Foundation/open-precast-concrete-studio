@@ -143,6 +143,9 @@
       property('Bruto projectieoppervlak', 'IFCAREAMEASURE', real(model.areaM2)),
       property('Netto projectieoppervlak', 'IFCAREAMEASURE', real(model.netAreaM2)),
       property('Aantal sparingen', 'IFCINTEGER', model.openingRings.length),
+      property('Aantal sparingen met roostersponning','IFCINTEGER',(state.openings??[]).filter(o=>o.rebate==='grate').length),
+      property('Aantal wapeningsstaven (indicatief)','IFCINTEGER',(model.reinforcementBars??[]).length),
+      property('Aantal thermische verbindingsmodules','IFCINTEGER',(model.isokorbModules??[]).length),
       property('Aantal plaatselijke randprofielen', 'IFCINTEGER', model.localProfileRings.length),
       property('Aantal getypeerde randdetails', 'IFCINTEGER', (state.edgeDetails??[]).length),
       property('Dichtheid voor massaraming', 'IFCMASSDENSITYMEASURE', real(state.density ?? 2450)),
@@ -188,6 +191,14 @@
       properties.push(length('Breedte gevelsponning', state.rebateWidth), length('Diepte gevelsponning', state.rebateDepth),
         cutVolume('Uitsparingsvolume gevelsponning', model.rebateVolumeM3));
     }
+    (state.openings??[]).forEach((opening,index)=>{
+      if(opening.rebate!=='grate')return;
+      const prefix='Sparing '+(index+1)+' roostersponning ';
+      properties.push(length(prefix+'oplegbreedte',opening.rebateWidth),
+        length(prefix+'verdieping',opening.rebateDepth),
+        label(prefix+'status','Roosterafmeting en draagkracht uitwerken'));
+    });
+    if(model.grateRebateVolumeM3)properties.push(cutVolume('Uitsparingsvolume roostersponningen',model.grateRebateVolumeM3));
     if (channel !== 'none') {
       properties.push(length('Breedte langsgoot', state.channelWidth), length('Diepte langsgoot', state.channelDepth),
         length('Vrije rand tot buitenste gootlip', state.channelInset),
@@ -274,6 +285,49 @@
     const quantities = add('IFCELEMENTQUANTITY(' + id(12) + ",$,'Qto_SlabBaseQuantities',$,$,(" +
       [volume,weight,grossArea,netArea].join(',')+'))');
     relateProperties(13, quantities);
+
+    const bars=[],thermal=[];
+    for(const accessory of model.accessories??[]) {
+      const mesh=closedMesh(accessory);
+      const representation=add('IFCSHAPEREPRESENTATION('+body+",'Body','Tessellation',("+mesh+'))');
+      const geometry=add('IFCPRODUCTDEFINITIONSHAPE($,$,('+representation+'))');
+      if(accessory.kind==='rebar') {
+        const diameter=accessory.diameter/1000;
+        const bar=add('IFCREINFORCINGBAR('+id(2000+accessory.index)+',$,'+
+          quote('Wapeningsstaaf '+accessory.index)+','+quote('Indicatieve rechte staaf; constructief te dimensioneren')+
+          ',$,'+place(storeyLocation)+','+geometry+','+quote('W'+accessory.index)+','+
+          '$,'+real(diameter)+','+real(Math.PI*diameter*diameter/4)+','+real(accessory.length/1000)+',$,.PLAIN.)');
+        bars.push(bar);
+      } else if(accessory.kind==='isokorb') {
+        const element=add('IFCDISCRETEACCESSORY('+id(3000+accessory.index)+',$,'+
+          quote('Isokorf '+accessory.type+' module '+accessory.index)+','+
+          quote('Schematische isolatiekern; geen fabrikantmodel of constructieve berekening')+','+
+          quote('Thermische balkonverbinding')+','+place(storeyLocation)+','+geometry+','+
+          quote('IK'+accessory.index)+',.USERDEFINED.)');
+        thermal.push(element);
+      }
+    }
+    if(bars.length) {
+      const steel=add("IFCMATERIAL('Wapeningsstaal',$,'steel')");
+      add('IFCRELASSOCIATESMATERIAL('+id(4100)+',$,$,$,'+list(bars)+','+steel+')');
+      const pset=propertySet(4101,'OpenPrecast_Wapening',[
+        label('Status','Indicatief; constructeur controleert aantal, dekking en verankering'),
+        length('Staafdiameter',state.barDiameter),length('Hartafstand',state.barSpacing),
+        length('Nominale dekking',state.barCover)]);
+      add('IFCRELDEFINESBYPROPERTIES('+id(4102)+',$,$,$,'+list(bars)+','+pset+')');
+    }
+    if(thermal.length) {
+      const insulation=add("IFCMATERIAL('Thermische onderbreking',$,'insulation')");
+      add('IFCRELASSOCIATESMATERIAL('+id(4200)+',$,$,$,'+list(thermal)+','+insulation+')');
+      const pset=propertySet(4201,'OpenPrecast_ThermischeVerbinding',[
+        label('Productfamilie','Schöck Isokorf '+state.isokorbType),
+        label('Status','Schematisch; fabrikant en constructeur bepalen het definitieve type'),
+        length('Isolatiedikte',state.isokorbType.startsWith('XT')?120:80),
+        length('Modulelengte',state.isokorbLength)]);
+      add('IFCRELDEFINESBYPROPERTIES('+id(4202)+',$,$,$,'+list(thermal)+','+pset+')');
+    }
+    if(bars.length||thermal.length)
+      add('IFCRELCONTAINEDINSPATIALSTRUCTURE('+id(4300)+',$,$,$,'+list([...bars,...thermal])+','+storey+')');
 
     const timestamp = new Date().toISOString().slice(0, 19);
     return [

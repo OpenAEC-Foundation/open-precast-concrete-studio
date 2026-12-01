@@ -61,7 +61,12 @@ const cases = {
   typedCorner:{...initial,supplier:'vebo',slope:0,edgeDetails:[
     {side:'facade',type:'frame-step',start:0,end:3200,width:40,height:20,underWidth:60,underHeight:25},
     {side:'left',type:'frame-step',start:0,end:1600,width:40,height:20,underWidth:60,underHeight:25}],
-    mark:'BP-VEBO-D'}
+    mark:'BP-VEBO-D'},
+  grateAccessories:{...initial,slope:0,mark:'BP-ROOSTER-01',isokorbType:'XT-K-E',
+    isokorbStart:100,isokorbLength:1000,isokorbCount:3,
+    reinforcement:true,barDiameter:10,barSpacing:150,barCover:30,
+    openings:[{kind:'rect',x:1600,y:800,width:400,depth:300,
+      rebate:'grate',rebateWidth:40,rebateDepth:20}]}
 };
 for (const [name, state] of Object.entries(cases)) {
   const identity = name === 'gallery' ? PrecastIFC.newIdentity() : projectId;

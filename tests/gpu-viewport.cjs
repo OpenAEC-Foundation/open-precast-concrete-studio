@@ -57,8 +57,34 @@ async function run(webgl) {
     assert.equal(await page.locator('#plan-view').isVisible(),true);
     await page.locator('[data-view="iso"]').click();
     assert.equal(await page.locator('#gpu-view').isVisible(),true);
+    await page.locator('#gpu-section-toggle').click();
+    await page.locator('#isokorbType').selectOption('XT-K-E');
+    await page.locator('#reinforcement').check();
+    await page.locator('#add-opening').click();
+    const opening=page.locator('#openings .detail-card').first();
+    await opening.locator('[data-key="width"]').fill('400');
+    await opening.locator('[data-key="depth"]').fill('300');
+    await opening.locator('[data-key="rebate"]').selectOption('grate');
+    await page.waitForFunction(()=>Math.abs(window.PrecastCurrentModel?.volumeM3-.898752)<1e-8);
+    const detail=await page.evaluate(()=>({bars:PrecastCurrentModel.reinforcementBars.length,
+      modules:PrecastCurrentModel.isokorbModules.length,rebates:PrecastCurrentModel.grateRebateRings.length,
+      ifc:PrecastIFC.export(PrecastCurrentModel.state,PrecastCurrentModel,'00000000-0000-4000-8000-000000000123')}));
+    assert.ok(detail.bars>0);
+    assert.equal(detail.modules,3);
+    assert.equal(detail.rebates,4);
+    assert.ok(detail.ifc.includes('IFCREINFORCINGBAR('));
+    assert.ok(detail.ifc.includes('IFCDISCRETEACCESSORY('));
+    await page.locator('#gpu-surface[data-camera]').waitFor();
+    await page.locator('#gpu-accessories-only').click();
+    assert.equal(await page.locator('#gpu-accessories-only').getAttribute('aria-pressed'),'true');
+    await page.locator('#gpu-section-toggle').click();
+    await page.locator('#gpu-section-grips button').first().waitFor();
+    assert.equal(await page.evaluate(()=>window.PrecastCurrentModel.volumeM3),.898752);
+    if(process.env.OPCS_SCREENSHOT)await page.screenshot({path:`dist/accessories-${webgl?'webgl':'webgpu'}.png`});
+    await page.locator('#gpu-accessories-only').click();
+    assert.equal(await page.locator('#gpu-accessories-only').getAttribute('aria-pressed'),'false');
     assert.deepEqual(errors,[]);
-    console.log((webgl?'WebGL2':'WebGPU/auto')+': Rust 3D, cube, orthographic, cut box, unchanged IFC volume and view switching pass');
+    console.log((webgl?'WebGL2':'WebGPU/auto')+': Rust 3D, cube, cut box, grate rebate, bars and thermal modules pass');
   } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
 }
 run(false).then(()=>run(true)).catch(error=>{console.error(error);process.exitCode=1;});

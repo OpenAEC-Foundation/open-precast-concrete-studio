@@ -479,6 +479,31 @@ def check_typed_corner(path):
     assert np.allclose(ray_z(triangles,100,100),[-180,0],atol=1e-6)
 
 
+def check_grate_accessories(path):
+    logger=ifcopenshell.validate.json_logger()
+    ifcopenshell.validate.validate(str(path),logger,express_rules=True)
+    assert not logger.statements, logger.statements
+    file=ifcopenshell.open(str(path))
+    slab,=file.by_type('IfcSlab')
+    bars=file.by_type('IfcReinforcingBar')
+    thermal=file.by_type('IfcDiscreteAccessory')
+    assert len(bars)==78 and len(thermal)==3
+    design=element.get_psets(slab)['OpenPrecast_Ontwerp']
+    assert design['Aantal sparingen met roostersponning']==1
+    assert math.isclose(design['Uitsparingsvolume roostersponningen'],.001248,abs_tol=1e-10)
+    expected=.9216-.0216-.001248
+    solid=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    assert math.isclose(shape.get_volume(solid.geometry),expected,abs_tol=1e-9)
+    assert math.isclose(element.get_pset(slab,'Qto_SlabBaseQuantities')['NetVolume'],expected,abs_tol=1e-9)
+    faces=shape.get_vertices(solid.geometry)[shape.get_faces(solid.geometry)]*1000
+    assert np.allclose(ray_z(faces,1600,630),[-180,-20],atol=1e-6)
+    assert not ray_z(faces,1600,800)
+    assert math.isclose(bars[0].NominalDiameter,.01,abs_tol=1e-12)
+    assert math.isclose(bars[0].BarLength,3.13,abs_tol=1e-12)
+    assert math.isclose(shape.get_volume(ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),thermal[0]).geometry),.0216,abs_tol=1e-9)
+    print(f'{path.name}: roostersponning, {len(bars)} staven en {len(thermal)} Isokorf-modules, IFC4 EXPRESS, beton {expected:.6f} m3',flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-reference", type=Path, help="Official Hi-Con IFC2X3 file, checksum in docs/bim-referentie.md")
@@ -498,6 +523,7 @@ if __name__ == "__main__":
         check_vebo(base/"veboInsetRing.ifc",(5.12-0.18)*0.18-0.0132,5.12-0.18,ring=True)
         check_vebo(base/"veboHead.ifc",0.9216-0.0015,5.12)
         check_typed_corner(base/"typedCorner.ifc")
+        check_grate_accessories(base/"grateAccessories.ifc")
         check_typed_corner(root/"examples/BP-VEBO-D01.ifc")
         subprocess.run(["node","tests/plaatselijke-details.cjs","--write-fixture",folder],cwd=root,check=True)
         check_local_details(base/"localDetails.ifc")

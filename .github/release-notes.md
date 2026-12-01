@@ -1,7 +1,9 @@
-# Open Precast Concrete Studio 0.12.1 voor Windows
+# Open Precast Concrete Studio 0.13.0 voor Windows
 
-De 3D-weergave gebruikt nu de Rust/WASM-engine van Open Stair Studio, met WebGPU en een WebGL2-terugval. De ViewCube kiest het aanzicht; met de snijbox kun je zes vlakken verslepen, millimeterwaarden invullen en de box draaien. De doorsneden worden gevuld getoond. De snijbox is een kijkhulpmiddel: het betonvolume en de IFC-export blijven die van het volledige element.
+Rechthoekige sparingen kunnen nu een instelbare roostersponning krijgen. De vier oplegstroken zijn onderdeel van de plaatgeometrie; hun aftrek verschijnt in de doorsnede, het betonvolume en de IFC4-export.
 
-De bestaande plaatgeometrie voedt zowel de 3D-weergave als de IFC-export. De Windows-installatietest controleert het tekenen van een balkonplaat, de ViewCube, de snijbox, het betonvolume en de IFC-export. De offline webeditor gebruikt de bestaande SVG-weergave wanneer WebAssembly via `file://` niet geladen kan worden.
+Je kunt een indicatief raster van langs- en dwarswapening en schematische Schöck Isokorf T/XT K-E of Q-E modules toevoegen. De 3D-knop **Toon inbouwdelen** laat de staven en thermische modules vrij zien; de snijbox werkt ook op die weergave. IFC4 exporteert de plaat als `IfcSlab`, de staven als `IfcReinforcingBar` en de modules als `IfcDiscreteAccessory`. Het betonvolume blijft afzonderlijk.
 
-Versie 0.11.2 en nieuwer melden deze update in de app. Je kunt ook **Updates controleren** kiezen en op **Bijwerken** klikken. De app bewaart eerst de lokale werkversie en controleert de SHA-256 van de installer. Bij een tijdelijke terugkeer naar 0.11.2 blijft de nieuwere werkversie behouden. De ZIP bevat de broncode van de Rust-viewport en de herkomst- en licentiegegevens.
+Deze objecten dienen voor coördinatie. De constructeur en producent moeten de draagkracht, verankering, bijlegwapening, dekking en productkeuze uitwerken. De app modelleert geen rooster; roosterafmeting, oplegging en belasting moeten projectspecifiek worden gekozen. Zie [modelgrenzen en bronnen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/main/docs/wapening-isokorf-rooster.md).
+
+De Windows-installatietest tekent en exporteert deze combinatie, leest de afzonderlijke IFC-objecten terug en meet het betonvolume onafhankelijk. Upgrades vanaf 0.12.1 en oudere releases bewaren ook de lokale werkversies. In de geïnstalleerde app kies je **Updates controleren → Bijwerken**.

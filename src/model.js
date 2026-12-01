@@ -32,14 +32,17 @@
     const state = {density: 2450, upstandHeight: 100, upstandWidth: 80,
       thicknessMode:'constant', freeThickness:180, edgeProfile:'none',
       edgeSide:'free', edgeWidth:120, edgeDrop:35, facadeRebate:false, rebateWidth:120, rebateDepth:30,
+      isokorbType:'none',isokorbStart:100,isokorbLength:1000,isokorbCount:3,
+      reinforcement:false,barDiameter:10,barSpacing:150,barCover:30,
       channelProfile:'none', channelWidth:100, channelDepth:15, channelInset:50,
       dripGroove:false, dripWidth:15, dripDepth:8, dripInset:25, drainPosition:66,
       ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50,
       openings:[], localProfiles:[], edgeDetails:[], sideBores:[], sectionProfile:[], ...input};
+    state.isokorbLength=Number(state.isokorbLength);
     for (const [key, values] of Object.entries(choices)) {
       if (!values.includes(state[key])) throw new Error('Onbekende waarde voor ' + names[key] + '.');
     }
-    for (const key of ['drain', 'railing', 'upstand', 'dripGroove', 'facadeRebate', 'ringGutter']) {
+    for (const key of ['drain', 'railing', 'upstand', 'dripGroove', 'facadeRebate', 'ringGutter','reinforcement']) {
       if (typeof state[key] !== 'boolean') throw new Error('Ongeldige keuze voor ' + names[key] + '.');
     }
     checkRange(state.length, 'Lengte (mm)', 400, 12000);
@@ -479,13 +482,34 @@
     });
     // Both clipped rectangles and discretised circles are convex. A separating
     // edge normal is sufficient to detect overlap, nesting and tangency.
+    function separate(a,b) {
+      return edgesOf(a).some(([[x,y],[u,v]])=>b.every(([bx,by])=>
+        (u-x)*(by-y)-(v-y)*(bx-x)<-geometryTolerance*Math.hypot(u-x,v-y)));
+    }
     for (const [i,ring] of openings.entries()) for (const other of openings.slice(i+1)) {
-      function separate(a,b) {
-        return edgesOf(a).some(([[x,y],[u,v]])=>b.every(([bx,by])=>
-          (u-x)*(by-y)-(v-y)*(bx-x)<-geometryTolerance*Math.hypot(u-x,v-y)));
-      }
       if (!separate(ring,other) && !separate(other,ring)) throw new Error('Sparingen overlappen of raken elkaar.');
     }
+    const grateProfiles=[];
+    state.openings.forEach((item,index)=>{
+      const rebate=item.rebate??'none';
+      if (!['none','grate'].includes(rebate)) throw new Error('Sparing '+(index+1)+' heeft een onbekende sponning.');
+      if (rebate==='none') return;
+      if (item.kind!=='rect') throw new Error('Een roostersponning vraagt een rechthoekige sparing.');
+      number(item.rebateWidth,'Sparing '+(index+1)+' oplegbreedte (mm)',10,300);
+      number(item.rebateDepth,'Sparing '+(index+1)+' sponningdiepte (mm)',1,100);
+      const w=item.rebateWidth,h=item.rebateDepth;
+      const x0=item.x-item.width/2,x1=item.x+item.width/2,y0=item.y-item.depth/2,y1=item.y+item.depth/2;
+      const outer=clipRectangle(outline,x0-w,x1+w,y0-w,y1+w);
+      if(Math.abs(planArea(outer)-(item.width+2*w)*(item.depth+2*w))>geometryTolerance)
+        throw new Error('De roostersponning moet met de volledige oplegrand binnen de plaat liggen.');
+      if(openings.some((ring,i)=>i!==index && !separate(outer,ring) && !separate(ring,outer)))
+        throw new Error('De roostersponning overlapt een andere sparing.');
+      for(const [a,b,c,d] of [[x0-w,x1+w,y0-w,y0],[x0-w,x1+w,y1,y1+w],
+        [x0-w,x0,y0,y1],[x1,x1+w,y0,y1]]) {
+        grateProfiles.push({side:'facade',face:'top',profile:'step',operation:'remove',
+          startX:a,endX:b,width:d-c,height:h,inset:c,reverse:false,generated:'grate',opening:index});
+      }
+    });
     const ringProfiles=[];
     if (state.ringGutter) {
       const {ringInset:i,ringWidth:w,ringDepth:h,length:l,depth:d}=state;
@@ -513,7 +537,7 @@
         }
       }
     }
-    const profiles=[...state.localProfiles,...ringProfiles,...typedEdgeProfiles(state,outline)].map((p,i)=>{
+    const profiles=[...state.localProfiles,...ringProfiles,...grateProfiles,...typedEdgeProfiles(state,outline)].map((p,i)=>{
       const name='Plaatselijk randprofiel '+(i+1);
       if (!p || !['facade','free','left','right'].includes(p.side) || !['step','bevel'].includes(p.profile) ||
         !['add','remove'].includes(p.operation)) throw new Error(name+' heeft een onbekend type.');
@@ -874,6 +898,117 @@
     return {faces,volume,voidVolume,boreVolume,grossProfile};
   }
 
+  function boxFaces(x0,x1,y0,y1,z0,z1) {
+    const a=[x0,y0,z0],b=[x1,y0,z0],c=[x1,y1,z0],d=[x0,y1,z0];
+    const e=[x0,y0,z1],f=[x1,y0,z1],g=[x1,y1,z1],h=[x0,y1,z1];
+    return [[d,c,b,a],[e,f,g,h],[a,b,f,e],[c,d,h,g],[d,a,e,h],[b,c,g,f]];
+  }
+
+  function rodFaces(start,end,diameter) {
+    const alongX=Math.abs(end[0]-start[0])>Math.abs(end[1]-start[1]);
+    const length=Math.hypot(...start.map((c,j)=>end[j]-c));
+    const tangent=start.map((c,j)=>(end[j]-c)/length);
+    const u=alongX?[0,1,0]:[1,0,0];
+    const v=[tangent[1]*u[2]-tangent[2]*u[1],tangent[2]*u[0]-tangent[0]*u[2],
+      tangent[0]*u[1]-tangent[1]*u[0]];
+    const point=(p,i)=>{const a=i*Math.PI/4,r=diameter/2;return p.map((c,j)=>
+      snap(c+r*(Math.cos(a)*u[j]+Math.sin(a)*v[j])));};
+    const a=Array.from({length:8},(_,i)=>point(start,i));
+    const b=Array.from({length:8},(_,i)=>point(end,i));
+    return [a.slice().reverse(),b,...a.map((p,i)=>[p,a[(i+1)%8],b[(i+1)%8],b[i]])];
+  }
+
+  function coordinationParts(state,outline,bands,openings,profiles,bores,sectionGroupsAt) {
+    const accessories=[],isokorbModules=[],reinforcementBars=[];
+    if(state.isokorbType!=='none') {
+      if(state.support!=='isokorf') throw new Error('Isokorf-elementen vragen het aansluitprincipe koudebrugonderbreking.');
+      if(!['T-K-E','XT-K-E','T-Q-E','XT-Q-E'].includes(state.isokorbType)) throw new Error('Onbekend Isokorf-type.');
+      if(state.thickness<160 || state.thickness>250 || !['constant','linear'].includes(state.thicknessMode))
+        throw new Error('Dit schematische Isokorf-element vraagt 160–250 mm plaatdikte aan de gevel.');
+      if(state.upstand||state.facadeRebate||state.edgeSide==='facade'&&state.edgeProfile!=='none')
+        throw new Error('De Isokorf-module vraagt een ononderbroken rechte geveldoorsnede zonder opstand of sponning.');
+      checkRange(state.isokorbStart,'Isokorf begin X (mm)',0,state.length);
+      if(![250,500,1000].includes(state.isokorbLength)) throw new Error('Kies een Isokorf-module van 250, 500 of 1000 mm.');
+      if(!Number.isInteger(state.isokorbCount)||state.isokorbCount<1||state.isokorbCount>12)
+        throw new Error('Het aantal Isokorf-modules moet tussen 1 en 12 liggen.');
+      if(state.isokorbStart+state.isokorbCount*state.isokorbLength>state.length+geometryTolerance)
+        throw new Error('De Isokorf-modules vallen buiten de plaatlengte.');
+      const depth=state.isokorbType.startsWith('XT')?120:80;
+      for(let i=0;i<state.isokorbCount;i++) {
+        const x0=state.isokorbStart+i*state.isokorbLength,x1=x0+state.isokorbLength;
+        if(openings.some(ring=>{const span=sliceInterval(ring,1,0);return span&&x0<span[1]&&x1>span[0];}))
+          throw new Error('Een gevelsparing doorsnijdt een Isokorf-module.');
+        const item={kind:'isokorb',index:i+1,type:state.isokorbType,x0,x1,
+          depth,height:state.thickness,faces:boxFaces(x0,x1,-depth,0,-state.thickness,0),
+          color:[108,154,181,255]};
+        isokorbModules.push(item);accessories.push(item);
+      }
+    }
+    if(state.reinforcement) {
+      if(!['constant','linear'].includes(state.thicknessMode))
+        throw new Error('Indicatieve wapening ondersteunt alleen een constante of lineaire plaatdikte.');
+      checkRange(state.barDiameter,'Staafdiameter (mm)',6,25);
+      checkRange(state.barSpacing,'Hartafstand wapening (mm)',75,300);
+      checkRange(state.barCover,'Nominale betondekking (mm)',15,80);
+      const r=state.barDiameter/2,edge=state.barCover+r;
+      if(Math.min(state.thickness,state.freeThickness)<2*state.barCover+4*state.barDiameter)
+        throw new Error('De plaat is te dun voor twee indicatieve wapeningslagen met deze dekking.');
+      const reservedBands=bands.filter(b=>b.raised||b.recessed||b.inChannel||b.inDrip||b.edge)
+        .map(b=>[b.a.y,b.b.y]);
+      const cutIntervals=(axis,station)=>{
+        const outer=sliceInterval(outline,axis,station);
+        if(!outer)return [];
+        if(axis===1 && reservedBands.some(([lo,hi])=>station>lo-edge&&station<hi+edge))return [];
+        let intervals=[[outer[0]+edge,outer[1]-edge]];
+        const excludes=[...openings,...profiles.map(p=>p.ring),...bores.map(b=>
+          [[b.x0,b.y0],[b.x1,b.y0],[b.x1,b.y1],[b.x0,b.y1]])];
+        if(axis===0)for(const [lo,hi] of reservedBands)
+          excludes.push([[0,lo],[state.length,lo],[state.length,hi],[0,hi]]);
+        for(const ring of excludes) {
+          const hole=sliceInterval(ring,axis,station);
+          if(!hole)continue;
+          const lo=hole[0]-edge,hi=hole[1]+edge;
+          intervals=intervals.flatMap(([a,b])=>[[a,Math.min(b,lo)],[Math.max(a,hi),b]]
+            .filter(([u,v])=>v-u>2*state.barDiameter));
+        }
+        return intervals.filter(([a,b])=>b-a>2*state.barDiameter);
+      };
+      const levels=(x,y)=>{
+        const intersections=[];
+        for(const group of sectionGroupsAt(x))for(const ring of [group.outer])for(const [[a,z],[b,w]] of edgesOf(ring))
+          if((a<=y&&y<b)||(b<=y&&y<a))intersections.push(z+(w-z)*(y-a)/(b-a));
+        return intersections.length?[Math.min(...intersections),Math.max(...intersections)]:null;
+      };
+      for(const axis of [0,1]) {
+        const extent=axis===0?state.depth:state.length;
+        const count=Math.floor((extent-2*edge)/state.barSpacing)+1;
+        for(let i=0;i<count;i++) {
+          const station=edge+i*state.barSpacing;
+          for(const [a,b] of cutIntervals(1-axis,station)) {
+            for(const layer of ['top','bottom']) {
+              const x=axis===0?(a+b)/2:station,y=axis===0?station:(a+b)/2;
+              const height=levels(x,y);
+              if(!height)continue;
+              const offset=state.barCover+r+(axis===1?state.barDiameter:0);
+              const z=layer==='top'?height[1]-offset:height[0]+offset;
+              if(z-r<height[0]+geometryTolerance||z+r>height[1]-geometryTolerance)continue;
+              const endpoints=axis===0?[height,height]:[levels(station,a),levels(station,b)];
+              if(endpoints.some(h=>!h))continue;
+              const at=h=>layer==='top'?h[1]-offset:h[0]+offset;
+              const start=axis===0?[a,station,z]:[station,a,at(endpoints[0])];
+              const end=axis===0?[b,station,z]:[station,b,at(endpoints[1])];
+              const item={kind:'rebar',index:reinforcementBars.length+1,axis,layer,diameter:state.barDiameter,
+                length:Math.hypot(...start.map((c,j)=>end[j]-c)),start,end,
+                faces:rodFaces(start,end,state.barDiameter),color:[174,93,72,255]};
+              reinforcementBars.push(item);accessories.push(item);
+            }
+          }
+        }
+      }
+    }
+    return {accessories,isokorbModules,reinforcementBars};
+  }
+
   function build(input) {
     const state = readState(input);
     const {depth,thickness,slope,thicknessMode} = state;
@@ -891,6 +1026,7 @@
       return sectionBandsAtX(state,outline,bands,openings,profiles,x).flatMap(rows=>boredSection(rows,active));
     };
     const sectionAt=x=>sectionGroupsAt(x).flatMap(g=>[g.outer,...g.holes]);
+    const coordination=coordinationParts(state,outline,bands,openings,profiles,bores,sectionGroupsAt);
     const sectionGroups=sectionGroupsAt(state.length/2);
     const sectionRings=sectionGroups.map(g=>g.outer);
     const endThicknessMm=[0,depth].map(y=>{
@@ -959,6 +1095,8 @@
     const ringGutterVolumeM3=profiles.filter(p=>p.generated==='ring').reduce((sum,p)=>sum+planArea(p.ring)*p.height/1e9,0);
     const edgeDetailVolumeM3=profiles.filter(p=>p.generated==='edge').reduce((sum,p)=>
       sum+planArea(p.ring)*p.height*(p.operation==='add'?1:-1)/1e9,0);
+    const grateRebateVolumeM3=profiles.filter(p=>p.generated==='grate').reduce((sum,p)=>
+      sum+planArea(p.ring)*p.height/1e9,0);
     return {
       state, outline, upstandOutline:footprint(bands.filter(b => b.raised)),
       rebateOutline:footprint(bands.filter(b => b.recessed)),
@@ -967,17 +1105,19 @@
       sectionRing:sectionRings[0]??[], sectionRings, sectionAt, sectionGroupsAt,sectionGroups,
       openingRings:openings, localProfileRings:profiles.filter(p=>!p.generated).map(p=>p.ring),
       ringGutterRings:profiles.filter(p=>p.generated==='ring').map(p=>p.ring),
+      grateRebateRings:profiles.filter(p=>p.generated==='grate').map(p=>p.ring),
       edgeDetailRings:profiles.filter(p=>p.generated==='edge').map(p=>p.ring),sideBoreRings:bores.map(b=>b.ring),
       endThicknessMm,
       baseThicknessMm:measured ? [109.2,65] : thicknessMode==='custom'?[near.top,far.top]:
         [thickness,thicknessMode === 'linear' ? state.freeThickness : thickness],
       referenceFeatures:measured ? referenceFeatures.map(feature => ({...feature})) : [],
       parts:[{id:'slab', faces:detailed?.faces??meshOf(bands)}], reservations, reservationWarnings, lowLipWarningMm,
+      ...coordination,
       areaM2:planArea(outline)/1e6,
       openingAreaM2, netAreaM2:planArea(outline)/1e6-openingAreaM2,
       openingVolumeM3:detailed?.voidVolume??0,
-      ringGutterVolumeM3, edgeDetailVolumeM3,
-      localProfileVolumeM3:(detailed?.grossProfile??0)-ringGutterVolumeM3-edgeDetailVolumeM3,
+      ringGutterVolumeM3, edgeDetailVolumeM3,grateRebateVolumeM3,
+      localProfileVolumeM3:(detailed?.grossProfile??0)-ringGutterVolumeM3-edgeDetailVolumeM3+grateRebateVolumeM3,
       sideBoreVolumeM3:detailed?.boreVolume??0,
       upstandVolumeM3:integratedVolume(bands,r => r.upstand),
       rebateVolumeM3:integratedVolume(bands,r => r.rebateCut),

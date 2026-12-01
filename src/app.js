@@ -152,7 +152,8 @@
     currentModel = null;
     get('cutout-row').hidden = true;
     get('opening-volume-row').hidden = get('local-volume-row').hidden = get('typed-volume-row').hidden =
-      get('bore-volume-row').hidden = true;
+      get('bore-volume-row').hidden = get('grate-rebate-row').hidden =
+      get('reinforcement-row').hidden = get('isokorb-row').hidden = true;
     get('drain-coordinates').hidden = true;
     get('drain-warning').textContent = '';
     for (const id of ['area-value','volume-value','mass-value','drop-value','drawing-size','end-values']) get(id).textContent = '—';
@@ -180,6 +181,8 @@
     get('depth').disabled = reference;
     for (const id of ['slope','edgeProfile','upstand','channelProfile','ringGutter','dripGroove','facadeRebate']) get(id).disabled = reference || custom;
     get('rebate-fields').hidden = !state.facadeRebate;
+    get('isokorb-fields').hidden=state.isokorbType==='none';
+    get('reinforcement-fields').hidden=!state.reinforcement;
     get('drainage-reference').hidden = !reference;
     get('channel-fields').hidden = state.channelProfile === 'none';
     get('ring-fields').hidden = !state.ringGutter;
@@ -201,6 +204,14 @@
     get('cutout-value').textContent = format((model.channelVolumeM3 + model.ringGutterVolumeM3 + model.dripVolumeM3 + model.rebateVolumeM3) * 1000, 3) + ' L';
     get('opening-volume-row').hidden = !state.openings.length;
     get('opening-volume').textContent = format(model.openingVolumeM3*1000,3)+' L';
+    get('grate-rebate-row').hidden=!model.grateRebateRings.length;
+    get('grate-rebate-volume').textContent=format(model.grateRebateVolumeM3*1000,3)+' L';
+    get('reinforcement-row').hidden=!model.reinforcementBars.length;
+    get('reinforcement-count').textContent=String(model.reinforcementBars.length);
+    get('isokorb-row').hidden=!model.isokorbModules.length;
+    get('isokorb-count').textContent=String(model.isokorbModules.length);
+    get('bim-elements').textContent=['IfcSlab',model.reinforcementBars.length?'IfcReinforcingBar':'',
+      model.isokorbModules.length?'IfcDiscreteAccessory':''].filter(Boolean).join(' · ');
     get('bore-volume-row').hidden = !state.sideBores.length;
     get('bore-volume').textContent = format(model.sideBoreVolumeM3*1000,3)+' L';
     get('local-volume-row').hidden = !state.localProfiles.length;

@@ -33,7 +33,7 @@ test('current project format preserves state and identity after revisions', () =
   }
 });
 
-test('ontwerpformaten 0.7 en 0.8 migreren naar 0.9 met dezelfde identiteit en betonvorm', () => {
+test('ontwerpformaten 0.7 en 0.8 migreren naar 0.10 met dezelfde identiteit en betonvorm', () => {
   const legacy={...project.defaults};
   for (const key of ['ringGutter','ringWidth','ringDepth','ringInset']) delete legacy[key];
   const restored=project.decode(JSON.stringify({schema:'open-precast-concrete-studio/0.7',unit:'mm',
@@ -85,7 +85,7 @@ test('the 0.4.1 Windows example retains its measured waterhol and identity on up
   assert.equal(restored.state.drainPosition,66);
   assert.ok(Math.abs(project.validate(restored.state).volumeM3 - 0.42599196163) < 1e-10);
   const encoded = project.encode(restored.state,restored.identity,restored.name);
-  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.9');
+  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.10');
   assert.deepEqual(project.decode(encoded),restored);
 });
 
@@ -95,9 +95,22 @@ test('0.4 retains its drainage geometry and a 0.5 rebate round-trips without cha
   const {state, identity, name} = project.decode(JSON.stringify(old));
   assert.equal(state.facadeRebate,false);
   assert.deepEqual({...old.element,facadeRebate:false,rebateWidth:120,rebateDepth:30,openings:[],localProfiles:[],sectionProfile:[],sideBores:[],
-    ringGutter:false,ringWidth:100,ringDepth:15,ringInset:50,edgeDetails:[]},state);
+    ringGutter:false,ringWidth:100,ringDepth:15,ringInset:50,edgeDetails:[],
+    isokorbType:'none',isokorbStart:100,isokorbLength:1000,isokorbCount:3,
+    reinforcement:false,barDiameter:10,barSpacing:150,barCover:30},state);
   const revised = {...state,upstand:false,facadeRebate:true,rebateWidth:95,rebateDepth:17};
   assert.deepEqual(project.decode(project.encode(revised,identity,name)),{state:revised,identity,name});
+});
+
+test('0.9 ontwerp behoudt beton en getypeerde randdetails in 0.10',()=>{
+  const source=structuredClone(require('../examples/BP-VEBO-D01.opc.json'));
+  source.schema='open-precast-concrete-studio/0.9';
+  const restored=project.decode(JSON.stringify(source));
+  assert.equal(restored.identity,source.identity);
+  assert.deepEqual(restored.state.edgeDetails,source.element.edgeDetails);
+  assert.equal(restored.state.isokorbType,'none');
+  assert.equal(restored.state.reinforcement,false);
+  assert.ok(Math.abs(project.validate(restored.state).volumeM3-project.validate(source.element).volumeM3)<1e-10);
 });
 
 test('malformed stored profile points are rejected before replacing the current design', () => {

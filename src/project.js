@@ -1,9 +1,10 @@
 (function (root) {
   'use strict';
   const modelApi = typeof module === 'undefined' ? root.PrecastModel : require('./model.js');
-  const schema = 'open-precast-concrete-studio/0.9';
-  const previousSchema = 'open-precast-concrete-studio/0.8';
-  const olderSchema = 'open-precast-concrete-studio/0.7';
+  const schema = 'open-precast-concrete-studio/0.10';
+  const previousSchema = 'open-precast-concrete-studio/0.9';
+  const olderSchema = 'open-precast-concrete-studio/0.8';
+  const earlierSchema = 'open-precast-concrete-studio/0.7';
   const localDetailsSchema = 'open-precast-concrete-studio/0.6';
   const rebateSchema = 'open-precast-concrete-studio/0.5';
   const drainageSchema = 'open-precast-concrete-studio/0.4';
@@ -17,6 +18,8 @@
     'element-type':'balcony', mark:'BP-01', storey:'01', supplier:'generic',
     length:3200, depth:1600, thickness:180, shape:'rectangle', cut:300, slope:1.5,
     drain:true, railing:true, upstand:false, support:'isokorf', finish:'anti-slip',
+    isokorbType:'none',isokorbStart:100,isokorbLength:1000,isokorbCount:3,
+    reinforcement:false,barDiameter:10,barSpacing:150,barCover:30,
     density:2450, upstandWidth:80, upstandHeight:100,
     thicknessMode:'constant', freeThickness:180,
     edgeProfile:'none', edgeSide:'free', edgeWidth:120, edgeDrop:35, ...drainageDefaults, ...rebateDefaults,
@@ -39,7 +42,7 @@
   }
   function validate(input) {
     if (!input || typeof input !== 'object') throw new Error('Element ontbreekt.');
-    const state = Object.fromEntries(geometryFields.map(key => [key, input[key]]));
+    const state = Object.fromEntries(geometryFields.map(key => [key, input[key]===undefined ? defaults[key] : input[key]]));
     state.mark = validText(state.mark,'elementmerk');
     state.storey = validText(state.storey,'bouwlaagnummer of naam');
     if (!['generic','olbecon','vebo','omg'].includes(state.supplier)) throw new Error('Onbekend fabrikantprofiel.');
@@ -68,16 +71,16 @@
     } else if (data.schema === profileSchema) {
       identity = checkIdentity(data.identity);
       state = {...data.element, ...drainageDefaults};
-    } else if ([drainageSchema, rebateSchema, localDetailsSchema, olderSchema, previousSchema, schema].includes(data.schema)) {
+    } else if ([drainageSchema, rebateSchema, localDetailsSchema, earlierSchema, olderSchema, previousSchema, schema].includes(data.schema)) {
       identity = checkIdentity(data.identity);
     } else {
       throw new Error('Deze versie van het ontwerpbestand wordt niet ondersteund.');
     }
-    if (![schema,previousSchema,olderSchema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
-    if (![schema,previousSchema,olderSchema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
-    if (![schema,previousSchema,olderSchema].includes(data.schema)) state = {...state, sideBores:[]};
-    if (![schema,previousSchema].includes(data.schema)) state = {...state, ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50};
-    if (data.schema !== schema) state = {...state, edgeDetails:[]};
+    if (![schema,previousSchema,olderSchema,earlierSchema,localDetailsSchema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
+    if (![schema,previousSchema,olderSchema,earlierSchema,localDetailsSchema].includes(data.schema)) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
+    if (![schema,previousSchema,olderSchema,earlierSchema].includes(data.schema)) state = {...state, sideBores:[]};
+    if (![schema,previousSchema,olderSchema].includes(data.schema)) state = {...state, ringGutter:false, ringWidth:100, ringDepth:15, ringInset:50};
+    if (![schema,previousSchema].includes(data.schema)) state = {...state, edgeDetails:[]};
     const model = validate(state);
     return {state:model.state, identity, name:typeof data.name === 'string' ? data.name.slice(0,200) : ''};
   }

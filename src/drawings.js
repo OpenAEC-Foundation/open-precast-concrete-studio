@@ -108,6 +108,7 @@
     if (model.rebateOutline?.length) drawing += polygon(model.rebateOutline.map(map), 'pc-rebate', 'data-plan="rebate"');
     if (model.edgeOutline?.length) drawing += polygon(model.edgeOutline.map(map), 'pc-hidden-edge');
     for (const ring of model.localProfileRings) drawing += polygon(ring.map(map),'pc-local-profile','data-plan="local-profile"');
+    for (const ring of model.grateRebateRings) drawing += polygon(ring.map(map),'pc-rebate','data-plan="grate-rebate"');
     for (const ring of model.edgeDetailRings) drawing += polygon(ring.map(map),'pc-local-profile','data-plan="typed-edge-detail"');
     for (const ring of model.ringGutterRings) drawing += polygon(ring.map(map),'pc-channel','data-plan="ring-gutter"');
     if (model.channelOutline?.length) {
@@ -150,6 +151,10 @@
         drawing += label(centre[0],centre[1]-3,'S'+(i+1),'pc-opening-tag');
       }
     }
+    for (const bar of model.reinforcementBars) drawing += line(map(bar.start),map(bar.end),'pc-rebar-plan');
+    for (const module of model.isokorbModules) drawing += polygon(
+      [[module.x0,-module.depth],[module.x1,-module.depth],[module.x1,0],[module.x0,0]].map(map),
+      'pc-isokorb-plan','data-plan="isokorb"');
     drawing += label((wallLeft[0] + wallRight[0]) / 2, wallLeft[1] - 41, 'Gevelzijde · ' + supportNames[state.support]);
     if (state.railing) {
       drawing += line(map([frontStartX, depth]), free, 'pc-rail');
@@ -252,6 +257,15 @@
     let drawing = '<defs><pattern id="' + hatch + '" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3l6 -6 M0 12l12 -12 M9 15l6 -6" class="pc-hatch"/></pattern></defs>' +
       loops.map(loop => concreteSection(loop, map, hatch, 'whole')).join('') +
       holes.map(loop=>polygon(loop.map(map),'pc-bore-void','data-section="void"')).join('');
+    for(const bar of model.reinforcementBars) {
+      if(bar.axis===0 && x>=bar.start[0] && x<=bar.end[0])
+        drawing+=circle(map([bar.start[1],-bar.start[2]]),Math.max(1.7,bar.diameter*Math.abs(map([1,0])[0]-map([0,0])[0])/2),'pc-rebar-section');
+      if(bar.axis===1 && Math.abs(x-bar.start[0])<=bar.diameter/2)
+        drawing+=line(map([bar.start[1],-bar.start[2]]),map([bar.end[1],-bar.end[2]]),'pc-rebar-section');
+    }
+    for(const module of model.isokorbModules)if(x>=module.x0&&x<=module.x1)
+      drawing+=polygon([[0,0],[-module.depth,0],[-module.depth,module.height],[0,module.height]].map(map),
+        'pc-isokorb-section','data-section="isokorb"');
     for (const [i,end] of ends.entries()) {
       const a = map(end.top);
       drawing += dimension(a,map(end.bottom),i ? -52 : 38,number(end.bottom[1]-end.top[1]));
@@ -592,12 +606,15 @@
   }
 
   const typeName = state => state['element-type'] === 'gallery' ? 'Galerijplaat' : 'Balkonplaat';
-  function legend(state, view, station) {
+  function legend(state, model, view, station) {
     if (view === 'iso') return '<span>Slepen of pijltjestoetsen om te draaien</span><span>Shift + slepen om te schuiven</span><span>Home herstelt de kijkrichting</span>';
     if (view === 'section') return '<span>A–A · X = ' + number(station, 1) + ' mm</span><span>Y = 0 aan gevel · ' +
       (state.thicknessMode==='custom' ? 'Z = 0 op vlakke onderzijde' : 'Z = 0 op doorgetrokken loopvlak aan gevel') + '</span>';
     let items = '<span><i class="pc-key facade"></i>Gevelrand</span>';
     if (state.openings.length) items += '<span>S = doorgaande sparing</span>';
+    if(model.grateRebateRings.length) items += '<span><i class="pc-key rebate"></i>Roostersponning</span>';
+    if(model.reinforcementBars.length) items += '<span>Rode lijnen = indicatieve wapening</span>';
+    if(model.isokorbModules.length) items += '<span>Blauwe strook = thermische onderbreking</span>';
     if (state.sideBores.length) items += '<span>B = horizontale zijboring</span>';
     if (state.localProfiles.length) items += '<span><i class="pc-key underside"></i>Plaatselijk randprofiel</span>';
     if (state.facadeRebate) items += '<span><i class="pc-key rebate"></i>Gevelsponning bovenzijde</span>';
@@ -639,7 +656,10 @@
     fields.push([reference ? 'Dikteverloop' : 'Basisdikte gevel / vrij', thicknessText], ['Randdetail', edgeText],
       ['Dikte gevel / vrij bij midden', model.endThicknessMm.map(n=>number(n)).join(' / ') + ' mm']);
     state.openings.forEach((o,i) => fields.push(['S'+(i+1)+' · hart X / Y',number(o.x)+' / '+number(o.y)+' mm · '+
-      (o.kind==='round' ? 'Ø '+number(o.diameter) : number(o.width)+' × '+number(o.depth))+' mm']));
+      (o.kind==='round' ? 'Ø '+number(o.diameter) : number(o.width)+' × '+number(o.depth))+' mm'+
+      (o.rebate==='grate'?' · roostersponning '+number(o.rebateWidth)+' × '+number(o.rebateDepth)+' mm':'' )]));
+    if(model.reinforcementBars.length)fields.push(['Indicatieve wapening',model.reinforcementBars.length+' rechte staven · Ø '+number(state.barDiameter)+' / h.o.h. '+number(state.barSpacing)+' / dekking '+number(state.barCover)+' mm']);
+    if(model.isokorbModules.length)fields.push(['Thermische verbinding',state.isokorbType+' · '+model.isokorbModules.length+' × '+number(state.isokorbLength)+' mm']);
     state.sideBores.forEach((b,i)=>fields.push(['B'+(i+1)+' · kopkant '+(b.side==='left'?'links':'rechts'),
       'Y '+number(b.y)+' · Z '+number(b.z)+' · '+number(b.length)+' mm diep · '+number(b.diameter)+' mm over de punten']));
     state.localProfiles.forEach((p,i)=>fields.push(['R'+(i+1)+' · '+sideNames[p.side],
@@ -657,6 +677,9 @@
       [state.ringInset,state.ringWidth,state.ringDepth].map(n=>number(n)).join(' × ')+' mm']);
     const planKeys = [hasChannel(state) ? 'ingekleurde strook = langsgoot' : '',
       (state.edgeDetails??[]).length ? 'gestreepte strook = getypeerd randdetail' : '',
+      model.grateRebateRings.length ? 'grijze rand om sparing = roostersponning' : '',
+      model.reinforcementBars.length ? 'rode lijnen = indicatieve wapening' : '',
+      model.isokorbModules.length ? 'blauwe strook aan gevel = thermische verbinding' : '',
       state.ringGutter ? 'ingekleurde stroken = ringgoot' : '',
       state.facadeRebate ? 'grijze strook aan gevel = sponning' : '',
       state.dripGroove ? 'korte streeplijn = waterhol onderzijde' : '',
@@ -702,7 +725,7 @@
     if (view === 'iso') draw3D();
     const key = document.getElementById('legend');
     key.hidden = false;
-    key.innerHTML = legend(state, view, station);
+    key.innerHTML = legend(state, model, view, station);
     const lipWarning = model.lowLipWarningMm == null ? '' :
       'Let op, de buitenlip van de goot ligt ' + number(model.lowLipWarningMm,4) + ' mm lager dan het HWA-punt. Water kan over de lip aflopen.';
     const drainWarning = [lipWarning,...model.reservationWarnings].filter(Boolean).join(' ');

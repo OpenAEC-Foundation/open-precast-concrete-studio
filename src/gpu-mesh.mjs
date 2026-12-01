@@ -19,8 +19,11 @@ function normal(points) {
 
 export function buildGpuMesh(model) {
   const triangles = [], lines = [], parts = [];
+  let concreteTriangles=0;
   const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
-  for (const part of model.parts) {
+  const concreteParts=model.parts.length;
+  for (const [partIndex,part] of [...model.parts,...(model.accessories??[])].entries()) {
+    const color=part.color??concrete;
     const start = triangles.length;
     const partMin = [Infinity,Infinity,Infinity], partMax = [-Infinity,-Infinity,-Infinity];
     const edges = new Map();
@@ -42,7 +45,7 @@ export function buildGpuMesh(model) {
         ];
         if (Math.hypot(...triNormal) < 1e-10) continue;
         if (triNormal.reduce((sum,v,j)=>sum+v*n[j],0)<0) [points[1],points[2]]=[points[2],points[1]];
-        for (const p of points) triangles.push({p,n,color:concrete});
+        for (const p of points) triangles.push({p,n,color});
       }
       face.forEach((p,i) => {
         const q = face[(i+1)%face.length];
@@ -61,7 +64,8 @@ export function buildGpuMesh(model) {
     }
     const end = triangles.length;
     if (end === start) continue;
-    parts.push({start,end,bounds:[...partMin,...partMax].map(v=>v/1000),color:concrete});
+    parts.push({start,end,bounds:[...partMin,...partMax].map(v=>v/1000),color});
+    if(partIndex===concreteParts-1) concreteTriangles=end;
     for (const edge of edges.values()) if (edge.count===1 || !edge.coplanar)
       lines.push({p:edge.p,n:edge.n,color:outline},{p:edge.q,n:edge.n,color:outline});
   }
@@ -73,5 +77,6 @@ export function buildGpuMesh(model) {
     floats.set(n,i*8+3);
     bytes.set(color,i*stride+24);
   });
-  return {bytes,triangles:triangles.length,bounds:vertices.length?[...min,...max].map(v=>v/1000):[0,0,0,0,0,0],parts,direction:{x:1,y:0}};
+  return {bytes,triangles:triangles.length,concreteTriangles,
+    bounds:vertices.length?[...min,...max].map(v=>v/1000):[0,0,0,0,0,0],parts,direction:{x:1,y:0}};
 }

@@ -1,0 +1,19 @@
+# Wapening, thermische verbinding en roostersponning
+
+## Modelgrens
+
+De plaat is één gesloten betonlichaam (`IfcSlab`). De optionele staven zijn afzonderlijke `IfcReinforcingBar`-objecten; de thermische modules zijn afzonderlijke `IfcDiscreteAccessory`-objecten. Hun volumes tellen niet mee bij `Qto_SlabBaseQuantities.NetVolume` of de indicatieve betonmassa. De roostersponning is een echte uitsparing in de bovenzijde van de plaat en verlaagt dat betonvolume wel.
+
+De wapening is een **indicatief raster** van rechte boven- en onderstaven in twee richtingen. De invoer bevat diameter, hartafstand en nominale dekking. Staven worden bij sparingen en plaatselijke profielen onderbroken. Er is geen berekening van belasting, verankering, overlappingslengte, buigvorm of extra randwapening. In de 3D-weergave toont **Toon inbouwdelen** de staven en thermische modules los van het beton. De snijbox werkt in beide weergaven.
+
+Het thermische model toont de isolatiekern van één tot twaalf aaneengesloten modules aan de gevel. De geselecteerde familie T/XT bepaalt een schematische isolatiedikte van 80/120 mm; K-E is bedoeld voor een uitkragende en Q-E voor een ondersteunde plaat. Dit is geen exacte fabrikantgeometrie of productselectie. De app weigert modules buiten de plaat, ter plaatse van een gevelsparing en bij een geveldoorsnede met opstand of sponning. Sterkteklasse, bijlegwapening, brandwerendheid, IDock en aansluitende vloer horen in de projectspecifieke uitwerking.
+
+Een **roostersponning** bestaat uit vier aaneengesloten, vlakke oplegstroken rond een geheel binnen de plaat gelegen rechthoekige sparing. Oplegbreedte en verdieping zijn instelbaar. De app modelleert geen rooster: roostermaat, draagkracht, bevestiging, waterafvoer en antislipafwerking moeten afzonderlijk worden gekozen. De voorgestelde 40 × 20 mm zijn ontwerpwaarden, geen universele leveranciersmaat.
+
+## Geraadpleegde bronnen
+
+- [Schöck Nederland, modulair bouwen](https://www.schoeck.com/nl/modulair-bouwen-1): T/XT en K-E/Q-E, thermische onderbreking 80/120 mm en achterafmontage.
+- [Schöck Nederland, T K-E](https://www.schoeck.com/nl/t-k-e): halve en kwart modules en combinatie met IDock.
+- [Schöck, technische informatie beton-beton 2025](https://www.schoeck.com/viewfile/8586/Technische_Informatie_Schoeck_Isokorb_T_voor_beton_beton_aansluitingen__8586__.pdf): typering, maatvoering en bijlegwapening; het geselecteerde product moet projectspecifiek worden getoetst.
+- [Vebo, prefab balkons](https://www.vebo.nl/balkons): ingebouwde Isokorf-elementen en uitvoeringscontext voor prefab balkons.
+- [buildingSMART IFC4, IfcReinforcingBar](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2/HTML/schema/ifcstructuralelementsdomain/lexical/ifcreinforcingbar.htm) en [IfcDiscreteAccessory](https://standards.buildingsmart.org/IFC/RELEASE/IFC4/ADD2/HTML/schema/ifcsharedcomponentelements/lexical/ifcdiscreteaccessory.htm): objectklassen en eigenschappen voor de IFC4-export.
