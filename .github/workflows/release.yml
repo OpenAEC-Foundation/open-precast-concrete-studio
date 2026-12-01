@@ -50,6 +50,7 @@ jobs:
           "number=$version" >> $env:GITHUB_OUTPUT
       - run: npm ci
       - run: cargo fetch --locked
+      - run: node scripts/stage-desktop.mjs
       - run: cargo test --locked -p open-precast-concrete-studio
       - name: Build the NSIS installer
         run: npm run desktop:build

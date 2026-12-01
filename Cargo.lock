@@ -2357,7 +2357,7 @@ dependencies = [
 
 [[package]]
 name = "open-precast-concrete-studio"
-version = "0.11.0"
+version = "0.11.1"
 dependencies = [
  "open",
  "reqwest 0.12.28",

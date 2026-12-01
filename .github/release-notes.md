@@ -1,8 +1,8 @@
-# Open Precast Concrete Studio 0.11.0 voor Windows
+# Open Precast Concrete Studio 0.11.1 voor Windows
 
 Deze versie voegt een updatecontrole en melding in de Windows-app toe. Met **Updates controleren** kun je handmatig controleren. Bij een nieuwe release bewaart **Bijwerken** je lokale werkversie, downloadt de installer van de officiële GitHub-release, controleert de SHA-256 en opent de Windows-installer.
 
-Voor deze eerste overgang moet je versie 0.11.0 nog eenmalig [zelf installeren](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/releases/latest): versie 0.10.0 en ouder bevatten geen updatecontrole. Vanaf 0.11.0 verschijnt de melding voor een volgende release automatisch. De update vereist internet; ontwerpen, doorsneden en IFC-export werken offline.
+Voor deze eerste overgang moet je versie 0.11.1 nog eenmalig [zelf installeren](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/releases/latest): versie 0.10.0 en ouder bevatten geen updatecontrole. Vanaf 0.11.1 verschijnt de melding voor een volgende release automatisch. De update vereist internet; ontwerpen, doorsneden en IFC-export werken offline.
 
 De bovenbalk gebruikt nu het officiële OpenAEC-symbool. Inter, Space Grotesk en JetBrains Mono worden lokaal met de app meegeleverd. Kleuren, componenthoeken en de accentlijn zijn afgestemd op het [OpenAEC-stylebook](https://github.com/OpenAEC-Foundation/OpenAEC-style-book). De OpenAEC Blueprint-tokens blijven de lichte en donkere werkruimte sturen.
 
