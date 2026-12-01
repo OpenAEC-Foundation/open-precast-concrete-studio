@@ -50,6 +50,7 @@ jobs:
           "number=$version" >> $env:GITHUB_OUTPUT
       - run: npm ci
       - run: cargo fetch --locked
+      - run: cargo test --locked -p open-precast-concrete-studio
       - name: Build the NSIS installer
         run: npm run desktop:build
       - name: Install desktop test dependencies
@@ -75,6 +76,7 @@ jobs:
             '0.7.0' = '7d11a786f4807663a1eba2e03c1de379b4b019aba284ed3d45222e35e2003671'
             '0.8.0' = 'e16219e765eda15de1fdacf64ea5c1f705e7865e696703b654a8a891c58c7c04'
             '0.9.0' = 'c05c70a3739939223c346c140b9a8cf00885f6709980bd6881e0626a3b962c3b'
+            '0.10.0' = '8932fd8fe5dbe722df4457c40a1a23a30c638091e91e89de41c6e79a8b05f082'
           }
           foreach ($version in $checksums.Keys) {
             $previous = Join-Path $env:RUNNER_TEMP "open-precast-$version-setup.exe"
@@ -100,7 +102,7 @@ jobs:
           icacls $output.FullName /grant:r "*${userSid}:(OI)(CI)M"
           if ($LASTEXITCODE -ne 0) { throw 'Cannot grant the test account access to its output directory.' }
           $gsudo = (Get-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'gsudo/x64/gsudo.exe')).FullName
-          foreach ($version in @('0.4.1','0.5.0','0.5.1','0.6.0','0.7.0','0.8.0','0.9.0')) {
+          foreach ($version in @('0.4.1','0.5.0','0.5.1','0.6.0','0.7.0','0.8.0','0.9.0','0.10.0')) {
             $previous = Join-Path $env:RUNNER_TEMP "open-precast-$version-setup.exe"
             $evidence = Join-Path $output.FullName "from-$version"
             & $gsudo --direct --wait --integrity Medium $python $test $installer --upgrade-from $previous --output $evidence

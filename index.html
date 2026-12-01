@@ -7,6 +7,7 @@
   <title>Open Precast Concrete Studio</title>
   <link rel="stylesheet" href="public/blueprint/openaec-tokens.css">
   <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/updates.css">
   <link rel="stylesheet" href="src/drawings.css">
   <link rel="stylesheet" href="src/feedback.css">
   <link rel="stylesheet" href="src/templates.css">
@@ -23,12 +24,13 @@
   <script src="src/feedback-config.js" defer></script>
   <script src="src/feedback.js" defer></script>
   <script src="src/feedback-dialog.js" defer></script>
+  <script src="src/updates.js" defer></script>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
     <div class="studio-brand">
-      <svg aria-hidden="true" class="studio-mark" viewBox="0 0 32 32" fill="none"><path d="m4 12 12-6 12 6-12 6z" fill="currentColor"/><path d="m4 16 12 6 12-6m-24 5 12 6 12-6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <img alt="" class="studio-mark" src="public/stylebook/openaec-symbol-transparent.svg">
       <h1>Open Precast <span>Concrete Studio</span></h1>
     </div>
     <div class="actions">
@@ -52,8 +54,14 @@
       <button type="button" id="open-feedback" aria-haspopup="dialog" aria-controls="feedback-dialog">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5h14v9.8H9l-4.5 3.3v-3.3H3zM6.5 7h7M6.5 10h4.5"/></svg>Feedback
       </button>
+      <button type="button" id="check-updates" hidden>Updates controleren</button>
     </div>
   </header>
+  <div id="update-banner" class="update-banner" role="status" aria-live="polite" hidden>
+    <span id="update-message"></span>
+    <button type="button" id="install-update" hidden>Bijwerken</button>
+    <button type="button" id="dismiss-update" aria-label="Updatemelding sluiten">×</button>
+  </div>
   <main class="workspace">
     <aside class="properties">
       <h2>Element ontwerpen</h2>

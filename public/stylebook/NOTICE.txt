@@ -1,0 +1,5 @@
+OpenAEC Foundation visual identity assets copied from OpenAEC-style-book,
+https://github.com/OpenAEC-Foundation/OpenAEC-style-book (main, 2026-12-01).
+The OpenAEC symbol follows the repository's CC BY-SA 4.0 license.
+The included Inter, Space Grotesk and JetBrains Mono fonts are distributed
+under the SIL Open Font License 1.1. See their upstream font projects.

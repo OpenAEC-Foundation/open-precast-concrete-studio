@@ -5,6 +5,7 @@ use std::path::Path;
 
 #[cfg(windows)]
 mod sheet_pdf;
+mod updates;
 
 #[tauri::command]
 async fn save_document(
@@ -90,7 +91,9 @@ fn main() {
             save_document,
             open_feedback_issue,
             open_supplier_source,
-            export_sheet_pdf
+            export_sheet_pdf,
+            updates::check_for_updates,
+            updates::install_update
         ])
         .run(tauri::generate_context!())
         .expect("Open Precast Concrete Studio kon niet starten");

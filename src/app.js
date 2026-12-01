@@ -585,4 +585,8 @@
   setView(view);
   resetHistory();
   if (locallySaved) setStatus(initialStatus);
+  window.PrecastPrepareUpdate = () => {
+    remember(true);
+    return locallySaved;
+  };
 })();

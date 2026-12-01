@@ -529,11 +529,13 @@ def exercise(executable, folder, profile, phase):
                     const key = button => button.hasAttribute('data-remove')
                         ? 'remove-' + button.closest('[data-detail]').dataset.detail
                         : button.id || (button.dataset.view && 'view-' + button.dataset.view);
-                    const initial = Array.from(document.querySelectorAll('button'), key);
+                    // The installer action is exercised with a mocked newer release in tests/updates.cjs.
+                    // Activating it here would replace the executable under this test.
+                    const initial = Array.from(document.querySelectorAll('button:not(#install-update)'), key);
                     if (initial.some(id => !id) || new Set(initial).size !== initial.length)
                         throw new Error('Each button needs a distinct ID or view name for the Windows interaction test.');
                     const buttons = new Set(initial);
-                    const observe = () => document.querySelectorAll('button').forEach(button => buttons.add(key(button)));
+                    const observe = () => document.querySelectorAll('button:not(#install-update)').forEach(button => buttons.add(key(button)));
                     new MutationObserver(observe).observe(document.body,{subtree:true,childList:true});
                     const clicked = new Set();
                     document.addEventListener('click', event => {
@@ -560,6 +562,12 @@ def exercise(executable, folder, profile, phase):
                     page.locator("#mark").fill("BP-LOKAAL")
                     page.locator("#length").fill("3140")
                     assert page.locator("#volume-value").inner_text() == "0,674 m³"
+            if audit_buttons:
+                page.locator("#check-updates").click()
+                page.locator("#update-banner").wait_for(state="visible", timeout=45000)
+                assert page.locator("#update-message").inner_text()
+                page.locator("#dismiss-update").click()
+                assert page.locator("#update-banner").is_hidden()
             assert not errors, errors
             if audit_buttons:
                 return page.evaluate("window.buttonCoverage()")
