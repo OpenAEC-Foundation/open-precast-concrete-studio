@@ -10,6 +10,10 @@
 }
 .pc-drawing .pc-concrete { fill: var(--pc-top); stroke: var(--pc-edge); stroke-width: 1.7; stroke-linejoin: round; }
 .pc-drawing .pc-surface { stroke: none; }
+.pc-drawing .pc-void{fill:none;stroke:none}
+.pc-drawing .pc-opening-edge{stroke:var(--pc-edge);stroke-width:1.6;fill:none}
+.pc-drawing .pc-local-profile{fill:none;stroke:var(--pc-edge);stroke-width:1.4;stroke-dasharray:3 2}
+.pc-drawing .pc-opening-tag{font-size:10px;fill:var(--ink);paint-order:stroke;stroke:var(--pc-paper);stroke-width:2px}
 .pc-drawing .pc-texture { color: var(--line-strong); fill: var(--line-strong); }
 .pc-drawing .pc-hatch { stroke: var(--line-strong); stroke-width: 1; fill: none; }
 .pc-drawing .pc-curb { fill: color-mix(in srgb, var(--line-strong) 42%, var(--pc-top)); stroke: var(--pc-edge); stroke-width: 1.2; }
@@ -107,11 +111,11 @@
   #print-sheet .pc-drawing text.pc-tag { font-size: 16px; }
   #print-sheet .pc-drawing text.pc-dim-label { font-size: 17px; }
   #print-sheet small { font-size: 8pt; }
-  #print-sheet dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 6mm; }
-  #print-sheet dl div { margin: 0; }
+  #print-sheet dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.5mm 0; gap: 1.5mm 6mm; }
+  #print-sheet dl div { margin: 0; break-inside: avoid; }
   #print-sheet dt { font-size: 8pt; color: #50615a; }
   #print-sheet dd { margin: 0; font-size: 10pt; font-weight: 550; }
   #print-sheet .pc-print-detail { margin: 2mm 0 0; font-size: 8pt; }
-  #print-sheet footer { margin-top: 5mm; padding-top: 2mm; border-top: .6pt solid #8b9e94; font-size: 8pt; }
+  #print-sheet footer { margin-top: 3mm; padding-top: 2mm; border-top: .6pt solid #8b9e94; font-size: 8pt; }
   #print-sheet:empty::before { content: "Vul de gemarkeerde elementgegevens aan om de tekening af te drukken."; }
 }

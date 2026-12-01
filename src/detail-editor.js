@@ -1,0 +1,158 @@
+/* Repeatable detail controls. Unfinished numbers are kept as text in the local working copy. */
+(function () {
+  'use strict';
+  const kinds = ['openings','localProfiles'];
+  const names = {openings:'Sparing', localProfiles:'Randprofiel'};
+  const get = id => document.getElementById(id);
+  const fields = {
+    kind:['Vorm', {rect:'Rechthoek',round:'Rond'}],
+    x:['Hart X (mm)'], y:['Hart Y (mm)'], width:['Breedte (mm)'], depth:['Diepte Y (mm)'], diameter:['Diameter (mm)'],
+    side:['Rand',{facade:'Gevelzijde',free:'Vrije rand'}],
+    operation:['Bewerking',{add:'Beton toevoegen',remove:'Beton wegnemen'}],
+    face:['Vlak',{bottom:'Onderzijde',top:'Bovenzijde'}], inset:['Afstand tot rand (mm)'],
+    reverse:['Hoogste profielmaat',{false:'Aan randzijde',true:'Aan plaatzijde'}],
+    profile:['Profiel',{step:'Recht',bevel:'Verlopend'}],
+    startX:['Begin X (mm)'], endX:['Einde X (mm)'], height:['Hoogte (mm)']
+  };
+  function control(row, key, value) {
+    const [caption, choices] = fields[key];
+    const label = document.createElement('label');
+    label.textContent = key === 'width' && row.dataset.detail === 'openings' ? 'Breedte X (mm)' : caption;
+    const input = document.createElement(choices ? 'select' : 'input');
+    input.dataset.key = key;
+    if (choices) {
+      for (const [v, text] of Object.entries(choices)) input.add(new Option(text,v));
+    } else {
+      input.type = 'number';
+      input.step = 'any';
+      input.required = true;
+    }
+    input.value = value ?? '';
+    label.append(input);
+    return label;
+  }
+  function makeRow(group, item, index) {
+    const row = document.createElement('div');
+    row.className = 'detail-card';
+    row.dataset.detail = group;
+    const heading = document.createElement('header');
+    const title = document.createElement('b');
+    title.textContent = names[group] + ' ' + (index + 1);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.dataset.remove = '';
+    remove.textContent = 'Verwijderen';
+    remove.setAttribute('aria-label', title.textContent + ' verwijderen');
+    heading.append(title,remove);
+    row.append(heading);
+    const pairs = group === 'openings'
+      ? [['kind'],['x','y'],['width','depth'],['diameter']]
+      : [['side','face'],['profile','operation'],['startX','endX'],['width','height'],['inset'],['reverse']];
+    for (const keys of pairs) {
+      const pair = document.createElement('div');
+      if (keys.length > 1) pair.className = 'field-pair';
+      pair.dataset.keys = keys.join(' ');
+      for (const key of keys) pair.append(control(row,key,item[key] ?? ({face:'bottom',inset:0,reverse:false})[key]));
+      row.append(pair);
+    }
+    if (group === 'openings') openingShape(row);
+    else row.querySelector('[data-keys="reverse"]').hidden = item.profile !== 'bevel';
+    return row;
+  }
+  function openingShape(row) {
+    const round = row.querySelector('[data-key="kind"]').value === 'round';
+    row.querySelector('[data-keys="width depth"]').hidden = round;
+    row.querySelector('[data-keys="diameter"]').hidden = !round;
+  }
+  function read(group, numeric) {
+    return Array.from(get(group).children, row => {
+      const item = {};
+      for (const input of row.querySelectorAll('[data-key]')) {
+        if (input.closest('[data-keys]').hidden) continue;
+        const key = input.dataset.key;
+        if (numeric && key==='reverse') item[key] = input.value==='true';
+        else item[key] = numeric && input.type === 'number' ? input.valueAsNumber : input.value;
+      }
+      return item;
+    });
+  }
+  function write(group, items) {
+    get(group).replaceChildren(...(items ?? []).map((item,i)=>makeRow(group,item,i)));
+  }
+  function defaultItem(group) {
+    const length = get('length').valueAsNumber || 3200;
+    const depth = get('depth').valueAsNumber || 1600;
+    const existing = read(group,true);
+    if (group === 'openings') {
+      const size = Math.min(200, Math.floor(Math.min(length,depth) / 5));
+      const fractions = [.5,.25,.75,.125,.875,.375,.625];
+      for (const fy of fractions) {
+        for (const fx of fractions) {
+          const x = Math.round(length*fx), y = Math.round(depth*fy);
+          const clear = existing.every(o => Math.abs(o.x-x) > ((o.width ?? o.diameter) + size)/2 ||
+            Math.abs(o.y-y) > ((o.depth ?? o.diameter) + size)/2);
+          if (clear) return {kind:'rect',x,y,width:size,depth:size};
+        }
+      }
+      return {kind:'rect',x:length/2,y:depth/2,width:size,depth:size};
+    }
+    let side = 'free', startX = Math.round(length*.25), endX = Math.round(length*.75);
+    for (const edge of ['free','facade']) {
+      const intervals = existing.filter(p=>p.side===edge).sort((a,b)=>a.startX-b.startX);
+      let cursor = 0;
+      const gaps = [];
+      for (const p of intervals) {
+        if (p.startX > cursor) gaps.push([cursor,p.startX]);
+        cursor = Math.max(cursor,p.endX);
+      }
+      if (cursor < length) gaps.push([cursor,length]);
+      const gap = gaps.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
+      if (gap && gap[1]-gap[0] >= 100) {
+        side = edge;
+        startX = Math.round((3*gap[0]+gap[1])/4);
+        endX = Math.round((gap[0]+3*gap[1])/4);
+        break;
+      }
+    }
+    return {side, startX, endX, width:Math.min(120,Math.floor(depth/4)),height:30,profile:'step',operation:'add'};
+  }
+  function bind(onChange) {
+    for (const [group,button] of [['openings','add-opening'],['localProfiles','add-local-profile']]) {
+      get(button).addEventListener('click', event => {
+        const list = get(group);
+        const row = makeRow(group,defaultItem(group),list.children.length);
+        list.append(row);
+        onChange(event);
+        row.querySelector('[data-key]').focus();
+      });
+      get(group).addEventListener('click', event => {
+        if (!event.target.closest('button[data-remove]')) return;
+        const row = event.target.closest('[data-detail]');
+        const index = Array.from(get(group).children).indexOf(row);
+        const remaining = read(group,false);
+        remaining.splice(index,1);
+        write(group,remaining);
+        onChange(event);
+        get(button).focus();
+      });
+    }
+    get('openings').addEventListener('input', event => {
+      if (event.target.dataset.key !== 'kind') return;
+      const row = event.target.closest('[data-detail]');
+      const diameter = row.querySelector('[data-key="diameter"]');
+      const width = row.querySelector('[data-key="width"]');
+      const depth = row.querySelector('[data-key="depth"]');
+      if (event.target.value === 'round' && !diameter.value) diameter.value = width.value;
+      if (event.target.value === 'rect') {
+        if (!width.value) width.value = diameter.value;
+        if (!depth.value) depth.value = diameter.value;
+      }
+      openingShape(row);
+    });
+    get('localProfiles').addEventListener('input',event=>{
+      if (event.target.dataset.key==='profile')
+        event.target.closest('[data-detail]').querySelector('[data-keys="reverse"]').hidden = event.target.value!=='bevel';
+    });
+  }
+  window.PrecastDetailEditor = Object.freeze({kinds,bind,read,write});
+})();

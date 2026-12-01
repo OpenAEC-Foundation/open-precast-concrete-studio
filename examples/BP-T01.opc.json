@@ -1,0 +1,85 @@
+{
+  "schema": "open-precast-concrete-studio/0.6",
+  "unit": "mm",
+  "identity": "b6e42761-d075-4287-8048-b17740619633",
+  "name": "Trekstangbalkon – meting P0049",
+  "element": {
+    "density": 2450,
+    "upstandHeight": 100,
+    "upstandWidth": 80,
+    "thicknessMode": "reference",
+    "freeThickness": 65,
+    "edgeProfile": "none",
+    "edgeSide": "free",
+    "edgeWidth": 120,
+    "edgeDrop": 35,
+    "facadeRebate": false,
+    "rebateWidth": 120,
+    "rebateDepth": 30,
+    "channelProfile": "none",
+    "channelWidth": 100,
+    "channelDepth": 15,
+    "channelInset": 50,
+    "dripGroove": false,
+    "dripWidth": 15,
+    "dripDepth": 8,
+    "dripInset": 25,
+    "drainPosition": 66,
+    "openings": [
+      {
+        "kind": "rect",
+        "x": 99.701,
+        "y": 2007.5,
+        "width": 28.75,
+        "depth": 105
+      },
+      {
+        "kind": "rect",
+        "x": 2100.299,
+        "y": 2007.5,
+        "width": 28.75,
+        "depth": 105
+      }
+    ],
+    "localProfiles": [
+      {
+        "side": "free",
+        "face": "top",
+        "inset": 255,
+        "startX": 85.326,
+        "endX": 114.076,
+        "width": 110,
+        "height": 70.1,
+        "profile": "bevel",
+        "operation": "remove"
+      },
+      {
+        "side": "free",
+        "face": "top",
+        "inset": 255,
+        "startX": 2085.924,
+        "endX": 2114.674,
+        "width": 110,
+        "height": 70.1,
+        "profile": "bevel",
+        "operation": "remove"
+      }
+    ],
+    "element-type": "balcony",
+    "mark": "BP-T01",
+    "storey": "01",
+    "supplier": "generic",
+    "length": 2200,
+    "depth": 2210,
+    "thickness": 109.2,
+    "shape": "rectangle",
+    "cut": 0,
+    "slope": 1,
+    "drain": false,
+    "railing": false,
+    "upstand": false,
+    "support": "isokorf",
+    "finish": "anti-slip",
+    "sectionProfile": []
+  }
+}

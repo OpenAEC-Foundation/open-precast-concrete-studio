@@ -1,0 +1,3889 @@
+[
+  {
+    "id": "P0001",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 962.5,
+          "y": 2914.3,
+          "width": 1925.0,
+          "depth": 100.0
+        },
+        {
+          "kind": "rect",
+          "x": 3265.0,
+          "y": 334.65,
+          "width": 140.0,
+          "depth": 669.3
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 790.395,
+        "y": 334.9659,
+        "thickness": 300.0
+      },
+      {
+        "x": 790.395,
+        "y": 1292.4348,
+        "thickness": 300.0
+      },
+      {
+        "x": 790.395,
+        "y": 2318.0826,
+        "thickness": 300.0
+      },
+      {
+        "x": 2791.395,
+        "y": 334.9659,
+        "thickness": 300.0
+      },
+      {
+        "x": 2791.395,
+        "y": 1292.4348,
+        "thickness": 300.0
+      },
+      {
+        "x": 2791.395,
+        "y": 2318.0826,
+        "thickness": 300.0
+      },
+      {
+        "x": 962.5,
+        "y": 2914.3,
+        "thickness": 0.0
+      },
+      {
+        "x": 3265.0,
+        "y": 334.65,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0002",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 800.35,
+          "y": 2942.5,
+          "width": 1600.7,
+          "depth": 105.0
+        },
+        {
+          "kind": "rect",
+          "x": 3220.7,
+          "y": 362.4995,
+          "width": 60.0,
+          "depth": 724.999
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 770.4159,
+        "y": 338.435,
+        "thickness": 300.0
+      },
+      {
+        "x": 770.4159,
+        "y": 1305.82,
+        "thickness": 300.0
+      },
+      {
+        "x": 770.4159,
+        "y": 2342.09,
+        "thickness": 300.0
+      },
+      {
+        "x": 2720.8359,
+        "y": 338.435,
+        "thickness": 300.0
+      },
+      {
+        "x": 2720.8359,
+        "y": 1305.82,
+        "thickness": 300.0
+      },
+      {
+        "x": 2720.8359,
+        "y": 2342.09,
+        "thickness": 300.0
+      },
+      {
+        "x": 800.35,
+        "y": 2942.5,
+        "thickness": 0.0
+      },
+      {
+        "x": 3220.7,
+        "y": 362.4995,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0003",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 200.0005,
+          "y": 745.0,
+          "width": 400.001,
+          "depth": 1490.0
+        },
+        {
+          "kind": "rect",
+          "x": 3030.001,
+          "y": 69.9985,
+          "width": 670.0,
+          "depth": 139.997
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 797.5052,
+        "y": 376.855,
+        "thickness": 300.0
+      },
+      {
+        "x": 797.5052,
+        "y": 1454.06,
+        "thickness": 300.0
+      },
+      {
+        "x": 797.5052,
+        "y": 2607.97,
+        "thickness": 300.0
+      },
+      {
+        "x": 2816.5058,
+        "y": 376.855,
+        "thickness": 300.0
+      },
+      {
+        "x": 2816.5058,
+        "y": 1454.06,
+        "thickness": 300.0
+      },
+      {
+        "x": 2816.5058,
+        "y": 2607.97,
+        "thickness": 300.0
+      },
+      {
+        "x": 200.0005,
+        "y": 745.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 3030.001,
+        "y": 69.9985,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0004",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 693.75,
+          "y": 2935.0,
+          "width": 1387.5,
+          "depth": 370.0
+        },
+        {
+          "kind": "rect",
+          "x": 2332.85,
+          "y": 10.0,
+          "width": 1690.7,
+          "depth": 20.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 753.2334,
+        "y": 352.56,
+        "thickness": 300.0
+      },
+      {
+        "x": 753.2334,
+        "y": 1360.32,
+        "thickness": 300.0
+      },
+      {
+        "x": 753.2334,
+        "y": 2439.84,
+        "thickness": 300.0
+      },
+      {
+        "x": 2660.1534,
+        "y": 352.56,
+        "thickness": 300.0
+      },
+      {
+        "x": 2660.1534,
+        "y": 1360.32,
+        "thickness": 300.0
+      },
+      {
+        "x": 2660.1534,
+        "y": 2439.84,
+        "thickness": 300.0
+      },
+      {
+        "x": 693.75,
+        "y": 2935.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 2332.85,
+        "y": 10.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0005",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 47.518,
+          "y": 1691.667,
+          "width": 95.036,
+          "depth": 196.666
+        },
+        {
+          "kind": "rect",
+          "x": 9440.0,
+          "y": 1691.667,
+          "width": 100.0,
+          "depth": 196.666
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 2249.13,
+        "y": 202.27,
+        "thickness": 300.0
+      },
+      {
+        "x": 2249.13,
+        "y": 780.44,
+        "thickness": 300.0
+      },
+      {
+        "x": 2249.13,
+        "y": 1399.78,
+        "thickness": 300.0
+      },
+      {
+        "x": 7943.13,
+        "y": 202.27,
+        "thickness": 300.0
+      },
+      {
+        "x": 7943.13,
+        "y": 780.44,
+        "thickness": 300.0
+      },
+      {
+        "x": 7943.13,
+        "y": 1399.78,
+        "thickness": 300.0
+      },
+      {
+        "x": 47.518,
+        "y": 1691.667,
+        "thickness": 0.0
+      },
+      {
+        "x": 9440.0,
+        "y": 1691.667,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0006",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 350.0,
+          "y": 730.0,
+          "width": 700.0,
+          "depth": 1460.0
+        },
+        {
+          "kind": "rect",
+          "x": 3327.5,
+          "y": 30.0,
+          "width": 725.0,
+          "depth": 60.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 874.53,
+        "y": 367.25,
+        "thickness": 300.0
+      },
+      {
+        "x": 874.53,
+        "y": 1417.0,
+        "thickness": 300.0
+      },
+      {
+        "x": 874.53,
+        "y": 2541.5,
+        "thickness": 300.0
+      },
+      {
+        "x": 3088.53,
+        "y": 367.25,
+        "thickness": 300.0
+      },
+      {
+        "x": 3088.53,
+        "y": 1417.0,
+        "thickness": 300.0
+      },
+      {
+        "x": 3088.53,
+        "y": 2541.5,
+        "thickness": 300.0
+      },
+      {
+        "x": 350.0,
+        "y": 730.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 3327.5,
+        "y": 30.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0007",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 200.0005,
+          "y": 2590.0,
+          "width": 400.001,
+          "depth": 1490.0
+        },
+        {
+          "kind": "rect",
+          "x": 3029.651,
+          "y": 3265.0,
+          "width": 669.3,
+          "depth": 140.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 797.3393,
+        "y": 376.855,
+        "thickness": 300.0
+      },
+      {
+        "x": 797.3393,
+        "y": 1454.06,
+        "thickness": 300.0
+      },
+      {
+        "x": 797.3393,
+        "y": 2607.97,
+        "thickness": 300.0
+      },
+      {
+        "x": 2815.9199,
+        "y": 376.855,
+        "thickness": 300.0
+      },
+      {
+        "x": 2815.9199,
+        "y": 1454.06,
+        "thickness": 300.0
+      },
+      {
+        "x": 2815.9199,
+        "y": 2607.97,
+        "thickness": 300.0
+      },
+      {
+        "x": 200.0005,
+        "y": 2590.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 3029.651,
+        "y": 3265.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0008",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 362.4995,
+          "y": 30.0,
+          "width": 724.999,
+          "depth": 60.0
+        },
+        {
+          "kind": "rect",
+          "x": 3342.5,
+          "y": 730.0,
+          "width": 695.0,
+          "depth": 1460.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 874.53,
+        "y": 367.3291,
+        "thickness": 300.0
+      },
+      {
+        "x": 874.53,
+        "y": 1417.3052,
+        "thickness": 300.0
+      },
+      {
+        "x": 874.53,
+        "y": 2542.0474,
+        "thickness": 300.0
+      },
+      {
+        "x": 3088.53,
+        "y": 367.3291,
+        "thickness": 0.0
+      },
+      {
+        "x": 3088.53,
+        "y": 1417.3052,
+        "thickness": 0.0
+      },
+      {
+        "x": 3088.53,
+        "y": 2542.0474,
+        "thickness": 300.0
+      },
+      {
+        "x": 362.4995,
+        "y": 30.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 3342.5,
+        "y": 730.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0009",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 69.9985,
+          "y": 335.0,
+          "width": 139.997,
+          "depth": 670.0
+        },
+        {
+          "kind": "rect",
+          "x": 2372.5,
+          "y": 2915.0005,
+          "width": 1925.0,
+          "depth": 99.999
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 790.395,
+        "y": 335.045,
+        "thickness": 300.0
+      },
+      {
+        "x": 790.395,
+        "y": 1292.74,
+        "thickness": 300.0
+      },
+      {
+        "x": 790.395,
+        "y": 2318.63,
+        "thickness": 300.0
+      },
+      {
+        "x": 2791.395,
+        "y": 335.045,
+        "thickness": 300.0
+      },
+      {
+        "x": 2791.395,
+        "y": 1292.74,
+        "thickness": 300.0
+      },
+      {
+        "x": 2791.395,
+        "y": 2318.63,
+        "thickness": 300.0
+      },
+      {
+        "x": 69.9985,
+        "y": 335.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 2372.5,
+        "y": 2915.0005,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0010",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 65.0,
+          "y": 2282.85,
+          "width": 130.0,
+          "depth": 1790.7
+        },
+        {
+          "kind": "rect",
+          "x": 2990.0,
+          "y": 693.75,
+          "width": 480.0,
+          "depth": 1387.5
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 765.51,
+        "y": 359.1366,
+        "thickness": 300.0
+      },
+      {
+        "x": 765.51,
+        "y": 1385.6952,
+        "thickness": 300.0
+      },
+      {
+        "x": 765.51,
+        "y": 2485.3524,
+        "thickness": 300.0
+      },
+      {
+        "x": 2703.51,
+        "y": 359.1366,
+        "thickness": 300.0
+      },
+      {
+        "x": 2703.51,
+        "y": 1385.6952,
+        "thickness": 300.0
+      },
+      {
+        "x": 2703.51,
+        "y": 2485.3524,
+        "thickness": 300.0
+      },
+      {
+        "x": 65.0,
+        "y": 2282.85,
+        "thickness": 0.0
+      },
+      {
+        "x": 2990.0,
+        "y": 693.75,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0011",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 935.0,
+          "y": 50.0,
+          "width": 1870.0,
+          "depth": 100.0
+        },
+        {
+          "kind": "rect",
+          "x": 3220.0,
+          "y": 2627.5,
+          "width": 60.0,
+          "depth": 725.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 770.25,
+        "y": 337.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 770.25,
+        "y": 1303.64,
+        "thickness": 300.0
+      },
+      {
+        "x": 770.25,
+        "y": 2338.18,
+        "thickness": 300.0
+      },
+      {
+        "x": 2720.25,
+        "y": 337.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 2720.25,
+        "y": 1303.64,
+        "thickness": 300.0
+      },
+      {
+        "x": 2720.25,
+        "y": 2338.18,
+        "thickness": 300.0
+      },
+      {
+        "x": 935.0,
+        "y": 50.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 3220.0,
+        "y": 2627.5,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "2fc3d3123570f8735827278dffcd6d0a40a6bc425cdb25baaea18f59d03d895a",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0012",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 295.35,
+          "y": 50.0,
+          "width": 590.7,
+          "depth": 100.0
+        },
+        {
+          "kind": "rect",
+          "x": 5810.7,
+          "y": 3185.0,
+          "width": 30.0,
+          "depth": 720.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1380.6909,
+        "y": 400.585,
+        "thickness": 300.0
+      },
+      {
+        "x": 1380.6909,
+        "y": 1545.62,
+        "thickness": 300.0
+      },
+      {
+        "x": 1380.6909,
+        "y": 2772.19,
+        "thickness": 300.0
+      },
+      {
+        "x": 4876.1109,
+        "y": 400.585,
+        "thickness": 300.0
+      },
+      {
+        "x": 4876.1109,
+        "y": 1545.62,
+        "thickness": 300.0
+      },
+      {
+        "x": 4876.1109,
+        "y": 2772.19,
+        "thickness": 300.0
+      },
+      {
+        "x": 295.35,
+        "y": 50.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 5810.7,
+        "y": 3185.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0013",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 1280.0,
+          "y": 3046.8,
+          "width": 2560.0,
+          "depth": 2515.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1290.465,
+        "y": 486.3859,
+        "thickness": 300.0
+      },
+      {
+        "x": 1290.465,
+        "y": 1876.6748,
+        "thickness": 0.0
+      },
+      {
+        "x": 1290.465,
+        "y": 3365.9626,
+        "thickness": 0.0
+      },
+      {
+        "x": 4557.465,
+        "y": 486.3859,
+        "thickness": 300.0
+      },
+      {
+        "x": 4557.465,
+        "y": 1876.6748,
+        "thickness": 300.0
+      },
+      {
+        "x": 4557.465,
+        "y": 3365.9626,
+        "thickness": 300.0
+      },
+      {
+        "x": 1280.0,
+        "y": 3046.8,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0014",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 294.65,
+          "y": 70.0,
+          "width": 589.3,
+          "depth": 140.0
+        },
+        {
+          "kind": "rect",
+          "x": 4297.8235,
+          "y": 720.0,
+          "width": 2393.047,
+          "depth": 1440.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1302.1602,
+        "y": 371.205,
+        "thickness": 300.0
+      },
+      {
+        "x": 1302.1602,
+        "y": 1432.26,
+        "thickness": 300.0
+      },
+      {
+        "x": 1302.1602,
+        "y": 2568.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 4598.7684,
+        "y": 371.205,
+        "thickness": 0.0
+      },
+      {
+        "x": 4598.7684,
+        "y": 1432.26,
+        "thickness": 0.0
+      },
+      {
+        "x": 4598.7684,
+        "y": 2568.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 294.65,
+        "y": 70.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 4297.8235,
+        "y": 720.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0015",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 4165.0,
+          "y": 1252.5,
+          "width": 2560.0,
+          "depth": 2505.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1290.465,
+        "y": 485.4141,
+        "thickness": 300.0
+      },
+      {
+        "x": 1290.465,
+        "y": 1872.9252,
+        "thickness": 300.0
+      },
+      {
+        "x": 1290.465,
+        "y": 3359.2374,
+        "thickness": 300.0
+      },
+      {
+        "x": 4557.465,
+        "y": 485.4141,
+        "thickness": 0.0
+      },
+      {
+        "x": 4557.465,
+        "y": 1872.9252,
+        "thickness": 0.0
+      },
+      {
+        "x": 4557.465,
+        "y": 3359.2374,
+        "thickness": 300.0
+      },
+      {
+        "x": 4165.0,
+        "y": 1252.5,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0016",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 295.0,
+          "y": 50.0,
+          "width": 590.0,
+          "depth": 100.0
+        },
+        {
+          "kind": "rect",
+          "x": 5810.0,
+          "y": 3185.0,
+          "width": 30.0,
+          "depth": 720.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1380.525,
+        "y": 400.585,
+        "thickness": 300.0
+      },
+      {
+        "x": 1380.525,
+        "y": 1545.62,
+        "thickness": 300.0
+      },
+      {
+        "x": 1380.525,
+        "y": 2772.19,
+        "thickness": 300.0
+      },
+      {
+        "x": 4875.525,
+        "y": 400.585,
+        "thickness": 300.0
+      },
+      {
+        "x": 4875.525,
+        "y": 1545.62,
+        "thickness": 300.0
+      },
+      {
+        "x": 4875.525,
+        "y": 2772.19,
+        "thickness": 300.0
+      },
+      {
+        "x": 295.0,
+        "y": 50.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 5810.0,
+        "y": 3185.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0017",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 1196.5235,
+          "y": 720.0,
+          "width": 2393.047,
+          "depth": 1440.0
+        },
+        {
+          "kind": "rect",
+          "x": 5200.047,
+          "y": 70.0,
+          "width": 590.0,
+          "depth": 140.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1302.3261,
+        "y": 371.205,
+        "thickness": 0.0
+      },
+      {
+        "x": 1302.3261,
+        "y": 1432.26,
+        "thickness": 0.0
+      },
+      {
+        "x": 1302.3261,
+        "y": 2568.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 4599.3543,
+        "y": 371.205,
+        "thickness": 300.0
+      },
+      {
+        "x": 4599.3543,
+        "y": 1432.26,
+        "thickness": 300.0
+      },
+      {
+        "x": 4599.3543,
+        "y": 2568.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 1196.5235,
+        "y": 720.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 5200.047,
+        "y": 70.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0018",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 1197.0,
+          "y": 720.0,
+          "width": 2394.0,
+          "depth": 1440.0
+        },
+        {
+          "kind": "rect",
+          "x": 5200.6495,
+          "y": 70.0,
+          "width": 589.299,
+          "depth": 140.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1302.3859,
+        "y": 371.205,
+        "thickness": 0.0
+      },
+      {
+        "x": 1302.3859,
+        "y": 1432.26,
+        "thickness": 0.0
+      },
+      {
+        "x": 1302.3859,
+        "y": 2568.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 4599.5653,
+        "y": 371.205,
+        "thickness": 300.0
+      },
+      {
+        "x": 4599.5653,
+        "y": 1432.26,
+        "thickness": 300.0
+      },
+      {
+        "x": 4599.5653,
+        "y": 2568.87,
+        "thickness": 300.0
+      },
+      {
+        "x": 1197.0,
+        "y": 720.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 5200.6495,
+        "y": 70.0,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0019",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 4165.0,
+          "y": 3047.5,
+          "width": 2560.0,
+          "depth": 2515.0
+        }
+      ]
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour.",
+    "probeSections": [
+      {
+        "x": 1290.465,
+        "y": 486.465,
+        "thickness": 300.0
+      },
+      {
+        "x": 1290.465,
+        "y": 1876.98,
+        "thickness": 300.0
+      },
+      {
+        "x": 1290.465,
+        "y": 3366.51,
+        "thickness": 300.0
+      },
+      {
+        "x": 4557.465,
+        "y": 486.465,
+        "thickness": 300.0
+      },
+      {
+        "x": 4557.465,
+        "y": 1876.98,
+        "thickness": 0.0
+      },
+      {
+        "x": 4557.465,
+        "y": 3366.51,
+        "thickness": 0.0
+      },
+      {
+        "x": 4165.0,
+        "y": 3047.5,
+        "thickness": 0.0
+      }
+    ],
+    "sourceHash": "824e4a363a042c565bdd52490e8728a92bb415a05ac6b82d11f1c083d7f98ec0",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0020",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          124.6324,
+          312.0
+        ],
+        [
+          144.7844,
+          256.6327
+        ],
+        [
+          1715.0,
+          212.0
+        ],
+        [
+          1725.0,
+          182.0
+        ],
+        [
+          1865.0,
+          182.0
+        ],
+        [
+          1880.0,
+          312.0
+        ],
+        [
+          2000,
+          312.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 820.968,
+        "y": 226.0,
+        "thickness": 254.3242
+      },
+      {
+        "x": 820.968,
+        "y": 872.0,
+        "thickness": 235.9619
+      },
+      {
+        "x": 820.968,
+        "y": 1564.0,
+        "thickness": 216.2921
+      },
+      {
+        "x": 2899.368,
+        "y": 226.0,
+        "thickness": 254.3242
+      },
+      {
+        "x": 2899.368,
+        "y": 872.0,
+        "thickness": 235.9619
+      },
+      {
+        "x": 2899.368,
+        "y": 1564.0,
+        "thickness": 216.2921
+      }
+    ],
+    "profileStationX": 1420.24,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0021",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          312.0
+        ],
+        [
+          120.0,
+          312.0
+        ],
+        [
+          135.0,
+          182.0
+        ],
+        [
+          275.0,
+          182.0
+        ],
+        [
+          285.0,
+          212.0
+        ],
+        [
+          2335.2156,
+          256.6327
+        ],
+        [
+          2355.3676,
+          312.0
+        ],
+        [
+          2430.0,
+          312.0
+        ],
+        [
+          2435.0,
+          237.0
+        ],
+        [
+          2455.0,
+          237.0
+        ],
+        [
+          2456.0,
+          252.0
+        ],
+        [
+          2480,
+          252.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 820.968,
+        "y": 280.24,
+        "thickness": 197.72
+      },
+      {
+        "x": 820.968,
+        "y": 1081.28,
+        "thickness": 229.3348
+      },
+      {
+        "x": 820.968,
+        "y": 1939.36,
+        "thickness": 248.015
+      },
+      {
+        "x": 2899.368,
+        "y": 280.24,
+        "thickness": 197.72
+      },
+      {
+        "x": 2899.368,
+        "y": 1081.28,
+        "thickness": 229.3348
+      },
+      {
+        "x": 2899.368,
+        "y": 1939.36,
+        "thickness": 248.015
+      }
+    ],
+    "profileStationX": 1420.24,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0022",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          312.0
+        ],
+        [
+          120.0,
+          312.0
+        ],
+        [
+          135.0,
+          182.0
+        ],
+        [
+          275.0,
+          182.0
+        ],
+        [
+          285.0,
+          212.0
+        ],
+        [
+          505.2156,
+          256.6327
+        ],
+        [
+          525.3676,
+          312.0
+        ],
+        [
+          600.0,
+          312.0
+        ],
+        [
+          605.0,
+          237.0
+        ],
+        [
+          625.0,
+          237.0
+        ],
+        [
+          626.0,
+          252.0
+        ],
+        [
+          650,
+          252.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 2784.75,
+        "y": 73.45,
+        "thickness": 312.0
+      },
+      {
+        "x": 2784.75,
+        "y": 283.4,
+        "thickness": 207.2
+      },
+      {
+        "x": 2784.75,
+        "y": 508.3,
+        "thickness": 265.107
+      },
+      {
+        "x": 9834.75,
+        "y": 73.45,
+        "thickness": 312.0
+      },
+      {
+        "x": 9834.75,
+        "y": 283.4,
+        "thickness": 207.2
+      },
+      {
+        "x": 9834.75,
+        "y": 508.3,
+        "thickness": 265.107
+      }
+    ],
+    "profileStationX": 4817.5,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0023",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          395.0
+        ],
+        [
+          110.4231,
+          395.0
+        ],
+        [
+          117.7299,
+          331.6744
+        ],
+        [
+          2023.6538,
+          287.0
+        ],
+        [
+          2033.6538,
+          257.0
+        ],
+        [
+          2189.3493,
+          257.0
+        ],
+        [
+          2209.3676,
+          312.0
+        ],
+        [
+          2250.0,
+          312.0
+        ],
+        [
+          2255.0,
+          237.0
+        ],
+        [
+          2275.0,
+          237.0
+        ],
+        [
+          2276.0,
+          252.0
+        ],
+        [
+          2300,
+          252.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1183.815,
+        "y": 259.9,
+        "thickness": 328.3419
+      },
+      {
+        "x": 1183.815,
+        "y": 1002.8,
+        "thickness": 310.9286
+      },
+      {
+        "x": 1183.815,
+        "y": 1798.6,
+        "thickness": 292.2752
+      },
+      {
+        "x": 4180.815,
+        "y": 259.9,
+        "thickness": 328.3419
+      },
+      {
+        "x": 4180.815,
+        "y": 1002.8,
+        "thickness": 310.9286
+      },
+      {
+        "x": 4180.815,
+        "y": 1798.6,
+        "thickness": 292.2752
+      }
+    ],
+    "profileStationX": 2047.95,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0024",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          395.0
+        ],
+        [
+          110.4231,
+          395.0
+        ],
+        [
+          117.7299,
+          331.6744
+        ],
+        [
+          2023.6538,
+          287.0
+        ],
+        [
+          2033.6538,
+          257.0
+        ],
+        [
+          2189.3493,
+          257.0
+        ],
+        [
+          2209.3676,
+          312.0
+        ],
+        [
+          2250.0,
+          312.0
+        ],
+        [
+          2255.0,
+          237.0
+        ],
+        [
+          2275.0,
+          237.0
+        ],
+        [
+          2276.0,
+          252.0
+        ],
+        [
+          2300,
+          252.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1053.465,
+        "y": 259.9,
+        "thickness": 328.3419
+      },
+      {
+        "x": 1053.465,
+        "y": 1002.8,
+        "thickness": 310.9286
+      },
+      {
+        "x": 1053.465,
+        "y": 1798.6,
+        "thickness": 292.2752
+      },
+      {
+        "x": 3720.465,
+        "y": 259.9,
+        "thickness": 328.3419
+      },
+      {
+        "x": 3720.465,
+        "y": 1002.8,
+        "thickness": 310.9286
+      },
+      {
+        "x": 3720.465,
+        "y": 1798.6,
+        "thickness": 292.2752
+      }
+    ],
+    "profileStationX": 1822.45,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0025",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          90.6324,
+          312.0
+        ],
+        [
+          110.6507,
+          257.0
+        ],
+        [
+          266.3462,
+          257.0
+        ],
+        [
+          276.3462,
+          287.0
+        ],
+        [
+          552.2701,
+          331.6744
+        ],
+        [
+          559.5769,
+          395.0
+        ],
+        [
+          670,
+          395.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1857.606,
+        "y": 75.71,
+        "thickness": 312.0
+      },
+      {
+        "x": 1857.606,
+        "y": 292.12,
+        "thickness": 289.5539
+      },
+      {
+        "x": 1857.606,
+        "y": 523.94,
+        "thickness": 327.0875
+      },
+      {
+        "x": 6560.406,
+        "y": 75.71,
+        "thickness": 312.0
+      },
+      {
+        "x": 6560.406,
+        "y": 292.12,
+        "thickness": 289.5539
+      },
+      {
+        "x": 6560.406,
+        "y": 523.94,
+        "thickness": 327.0875
+      }
+    ],
+    "profileStationX": 3213.58,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0026",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          90.6324,
+          312.0
+        ],
+        [
+          110.6507,
+          257.0
+        ],
+        [
+          266.3462,
+          257.0
+        ],
+        [
+          276.3462,
+          287.0
+        ],
+        [
+          552.2701,
+          331.6744
+        ],
+        [
+          559.5769,
+          395.0
+        ],
+        [
+          670,
+          395.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1862.82,
+        "y": 75.71,
+        "thickness": 312.0
+      },
+      {
+        "x": 1862.82,
+        "y": 292.12,
+        "thickness": 289.5539
+      },
+      {
+        "x": 1862.82,
+        "y": 523.94,
+        "thickness": 327.0875
+      },
+      {
+        "x": 6578.82,
+        "y": 75.71,
+        "thickness": 312.0
+      },
+      {
+        "x": 6578.82,
+        "y": 292.12,
+        "thickness": 289.5539
+      },
+      {
+        "x": 6578.82,
+        "y": 523.94,
+        "thickness": 327.0875
+      }
+    ],
+    "profileStationX": 3222.6,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0027",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          124.6324,
+          312.0
+        ],
+        [
+          144.7844,
+          256.6327
+        ],
+        [
+          1290.0,
+          212.0
+        ],
+        [
+          1300.0,
+          182.0
+        ],
+        [
+          1440.0,
+          182.0
+        ],
+        [
+          1455.0,
+          312.0
+        ],
+        [
+          1575,
+          312.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 592.5,
+        "y": 177.975,
+        "thickness": 255.3391
+      },
+      {
+        "x": 592.5,
+        "y": 686.7,
+        "thickness": 235.5125
+      },
+      {
+        "x": 592.5,
+        "y": 1231.65,
+        "thickness": 214.2741
+      },
+      {
+        "x": 2092.5,
+        "y": 177.975,
+        "thickness": 255.3391
+      },
+      {
+        "x": 2092.5,
+        "y": 686.7,
+        "thickness": 235.5125
+      },
+      {
+        "x": 2092.5,
+        "y": 1231.65,
+        "thickness": 214.2741
+      }
+    ],
+    "profileStationX": 1025.0,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0028",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          312.0
+        ],
+        [
+          120.0,
+          312.0
+        ],
+        [
+          135.0,
+          182.0
+        ],
+        [
+          275.0,
+          182.0
+        ],
+        [
+          285.0,
+          212.0
+        ],
+        [
+          1425.2156,
+          256.6327
+        ],
+        [
+          1445.3676,
+          312.0
+        ],
+        [
+          1520.0,
+          312.0
+        ],
+        [
+          1525.0,
+          237.0
+        ],
+        [
+          1545.0,
+          237.0
+        ],
+        [
+          1546.0,
+          252.0
+        ],
+        [
+          1570,
+          252.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1258.47,
+        "y": 177.41,
+        "thickness": 182.0
+      },
+      {
+        "x": 1258.47,
+        "y": 684.52,
+        "thickness": 227.6388
+      },
+      {
+        "x": 1258.47,
+        "y": 1227.74,
+        "thickness": 248.9027
+      },
+      {
+        "x": 4444.47,
+        "y": 177.41,
+        "thickness": 182.0
+      },
+      {
+        "x": 4444.47,
+        "y": 684.52,
+        "thickness": 227.6388
+      },
+      {
+        "x": 4444.47,
+        "y": 1227.74,
+        "thickness": 248.9027
+      }
+    ],
+    "profileStationX": 2177.1,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0029",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          124.6324,
+          312.0
+        ],
+        [
+          144.7844,
+          256.6327
+        ],
+        [
+          275.0,
+          212.0
+        ],
+        [
+          285.0,
+          182.0
+        ],
+        [
+          425.0,
+          182.0
+        ],
+        [
+          440.0,
+          312.0
+        ],
+        [
+          560,
+          312.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 820.968,
+        "y": 63.28,
+        "thickness": 312.0
+      },
+      {
+        "x": 820.968,
+        "y": 244.16,
+        "thickness": 222.5707
+      },
+      {
+        "x": 820.968,
+        "y": 437.92,
+        "thickness": 293.9733
+      },
+      {
+        "x": 2899.368,
+        "y": 63.28,
+        "thickness": 312.0
+      },
+      {
+        "x": 2899.368,
+        "y": 244.16,
+        "thickness": 222.5707
+      },
+      {
+        "x": 2899.368,
+        "y": 437.92,
+        "thickness": 293.9733
+      }
+    ],
+    "profileStationX": 1420.24,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0030",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          90.6324,
+          312.0
+        ],
+        [
+          110.6507,
+          257.0
+        ],
+        [
+          266.3462,
+          257.0
+        ],
+        [
+          276.3462,
+          287.0
+        ],
+        [
+          3007.2701,
+          331.6744
+        ],
+        [
+          3014.5769,
+          395.0
+        ],
+        [
+          3125,
+          395.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1183.815,
+        "y": 353.125,
+        "thickness": 288.256
+      },
+      {
+        "x": 1183.815,
+        "y": 1362.5,
+        "thickness": 304.7681
+      },
+      {
+        "x": 1183.815,
+        "y": 2443.75,
+        "thickness": 322.4559
+      },
+      {
+        "x": 4180.815,
+        "y": 353.125,
+        "thickness": 288.256
+      },
+      {
+        "x": 4180.815,
+        "y": 1362.5,
+        "thickness": 304.7681
+      },
+      {
+        "x": 4180.815,
+        "y": 2443.75,
+        "thickness": 322.4559
+      }
+    ],
+    "profileStationX": 2047.95,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0031",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          252.0
+        ],
+        [
+          24.0,
+          252.0
+        ],
+        [
+          25.0,
+          237.0
+        ],
+        [
+          45.0,
+          237.0
+        ],
+        [
+          50.0,
+          312.0
+        ],
+        [
+          90.6324,
+          312.0
+        ],
+        [
+          110.6507,
+          257.0
+        ],
+        [
+          266.3462,
+          257.0
+        ],
+        [
+          276.3462,
+          287.0
+        ],
+        [
+          3007.2701,
+          331.6744
+        ],
+        [
+          3014.5769,
+          395.0
+        ],
+        [
+          3125,
+          395.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1053.465,
+        "y": 353.125,
+        "thickness": 288.256
+      },
+      {
+        "x": 1053.465,
+        "y": 1362.5,
+        "thickness": 304.7681
+      },
+      {
+        "x": 1053.465,
+        "y": 2443.75,
+        "thickness": 322.4559
+      },
+      {
+        "x": 3720.465,
+        "y": 353.125,
+        "thickness": 288.256
+      },
+      {
+        "x": 3720.465,
+        "y": 1362.5,
+        "thickness": 304.7681
+      },
+      {
+        "x": 3720.465,
+        "y": 2443.75,
+        "thickness": 322.4559
+      }
+    ],
+    "profileStationX": 1822.45,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "91d8b72a1b6640b8115c3171ad954b2462770cf8c7a94b3d2e57bdcf3ad81ac4",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0032",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 40.0,
+          "y": 2147.5,
+          "width": 80.0,
+          "depth": 2085.0
+        },
+        {
+          "kind": "rect",
+          "x": 3152.5,
+          "y": 2147.5,
+          "width": 255.0,
+          "depth": 2085.0
+        }
+      ],
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          125.0,
+          329.0
+        ],
+        [
+          135.718,
+          289.0
+        ],
+        [
+          3059.641,
+          309.0
+        ],
+        [
+          3065.0,
+          329.0
+        ],
+        [
+          3190,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour. Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 777.36,
+        "y": 360.47,
+        "thickness": 290.5373
+      },
+      {
+        "x": 777.36,
+        "y": 1390.84,
+        "thickness": 297.5852
+      },
+      {
+        "x": 777.36,
+        "y": 2494.58,
+        "thickness": 305.1349
+      },
+      {
+        "x": 2745.36,
+        "y": 360.47,
+        "thickness": 290.5373
+      },
+      {
+        "x": 2745.36,
+        "y": 1390.84,
+        "thickness": 297.5852
+      },
+      {
+        "x": 2745.36,
+        "y": 2494.58,
+        "thickness": 305.1349
+      },
+      {
+        "x": 40.0,
+        "y": 2147.5,
+        "thickness": 0.0
+      },
+      {
+        "x": 3152.5,
+        "y": 2147.5,
+        "thickness": 0.0
+      }
+    ],
+    "profileStationX": 1344.8,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0033",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 107.5,
+          "y": 562.5,
+          "width": 215.0,
+          "depth": 1125.0
+        }
+      ],
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          125.0,
+          329.0
+        ],
+        [
+          130.359,
+          309.0
+        ],
+        [
+          2864.282,
+          289.0
+        ],
+        [
+          2875.0,
+          329.0
+        ],
+        [
+          3000,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour. Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1730.1,
+        "y": 339.0,
+        "thickness": 307.4737
+      },
+      {
+        "x": 1730.1,
+        "y": 1308.0,
+        "thickness": 300.385
+      },
+      {
+        "x": 1730.1,
+        "y": 2346.0,
+        "thickness": 292.7915
+      },
+      {
+        "x": 6110.1,
+        "y": 339.0,
+        "thickness": 307.4737
+      },
+      {
+        "x": 6110.1,
+        "y": 1308.0,
+        "thickness": 300.385
+      },
+      {
+        "x": 6110.1,
+        "y": 2346.0,
+        "thickness": 292.7915
+      },
+      {
+        "x": 107.5,
+        "y": 562.5,
+        "thickness": 0.0
+      }
+    ],
+    "profileStationX": 2993.0,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0034",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 107.5,
+          "y": 1324.0,
+          "width": 215.0,
+          "depth": 2648.0
+        },
+        {
+          "kind": "rect",
+          "x": 4090.0,
+          "y": 1324.0,
+          "width": 140.0,
+          "depth": 2648.0
+        }
+      ],
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          125.0,
+          329.0
+        ],
+        [
+          130.359,
+          309.0
+        ],
+        [
+          3557.282,
+          289.0
+        ],
+        [
+          3568.0,
+          329.0
+        ],
+        [
+          3693,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour. Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 985.92,
+        "y": 417.309,
+        "thickness": 307.3253
+      },
+      {
+        "x": 985.92,
+        "y": 1610.148,
+        "thickness": 300.3637
+      },
+      {
+        "x": 985.92,
+        "y": 2887.926,
+        "thickness": 292.9065
+      },
+      {
+        "x": 3481.92,
+        "y": 417.309,
+        "thickness": 307.3253
+      },
+      {
+        "x": 3481.92,
+        "y": 1610.148,
+        "thickness": 300.3637
+      },
+      {
+        "x": 3481.92,
+        "y": 2887.926,
+        "thickness": 292.9065
+      },
+      {
+        "x": 107.5,
+        "y": 1324.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 4090.0,
+        "y": 1324.0,
+        "thickness": 0.0
+      }
+    ],
+    "profileStationX": 1705.6,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0035",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          200.0,
+          329.0
+        ],
+        [
+          210.718,
+          289.0
+        ],
+        [
+          3124.641,
+          309.0
+        ],
+        [
+          3130.0,
+          329.0
+        ],
+        [
+          3230,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1019.1,
+        "y": 364.99,
+        "thickness": 290.0589
+      },
+      {
+        "x": 1019.1,
+        "y": 1408.28,
+        "thickness": 297.2196
+      },
+      {
+        "x": 1019.1,
+        "y": 2525.86,
+        "thickness": 304.8902
+      },
+      {
+        "x": 3599.1,
+        "y": 364.99,
+        "thickness": 290.0589
+      },
+      {
+        "x": 3599.1,
+        "y": 1408.28,
+        "thickness": 297.2196
+      },
+      {
+        "x": 3599.1,
+        "y": 2525.86,
+        "thickness": 304.8902
+      }
+    ],
+    "profileStationX": 1763.0,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0036",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 97.5,
+          "y": 950.0,
+          "width": 195.0,
+          "depth": 1900.0
+        },
+        {
+          "kind": "rect",
+          "x": 6240.0,
+          "y": 840.0,
+          "width": 2480.0,
+          "depth": 1680.0
+        }
+      ],
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          200.0,
+          329.0
+        ],
+        [
+          210.718,
+          289.0
+        ],
+        [
+          3124.641,
+          309.0
+        ],
+        [
+          3130.0,
+          329.0
+        ],
+        [
+          3230,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Rechthoekige randuitsparingen uit de geprojecteerde broncontour. Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1772.76,
+        "y": 364.99,
+        "thickness": 290.0589
+      },
+      {
+        "x": 1772.76,
+        "y": 1408.28,
+        "thickness": 297.2196
+      },
+      {
+        "x": 1772.76,
+        "y": 2525.86,
+        "thickness": 304.8902
+      },
+      {
+        "x": 6260.76,
+        "y": 364.99,
+        "thickness": 0.0
+      },
+      {
+        "x": 6260.76,
+        "y": 1408.28,
+        "thickness": 0.0
+      },
+      {
+        "x": 6260.76,
+        "y": 2525.86,
+        "thickness": 304.8902
+      },
+      {
+        "x": 97.5,
+        "y": 950.0,
+        "thickness": 0.0
+      },
+      {
+        "x": 6240.0,
+        "y": 840.0,
+        "thickness": 0.0
+      }
+    ],
+    "profileStationX": 3066.8,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0037",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          135.0,
+          329.0
+        ],
+        [
+          145.718,
+          289.0
+        ],
+        [
+          1224.641,
+          309.0
+        ],
+        [
+          1230.0,
+          329.0
+        ],
+        [
+          1330,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1916.145,
+        "y": 150.29,
+        "thickness": 289.0848
+      },
+      {
+        "x": 1916.145,
+        "y": 579.88,
+        "thickness": 297.0481
+      },
+      {
+        "x": 1916.145,
+        "y": 1040.06,
+        "thickness": 305.5784
+      },
+      {
+        "x": 6767.145,
+        "y": 150.29,
+        "thickness": 289.0848
+      },
+      {
+        "x": 6767.145,
+        "y": 579.88,
+        "thickness": 297.0481
+      },
+      {
+        "x": 6767.145,
+        "y": 1040.06,
+        "thickness": 305.5784
+      }
+    ],
+    "profileStationX": 3314.85,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0038",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          135.0,
+          329.0
+        ],
+        [
+          145.718,
+          289.0
+        ],
+        [
+          1224.641,
+          309.0
+        ],
+        [
+          1230.0,
+          329.0
+        ],
+        [
+          1330,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1772.76,
+        "y": 150.29,
+        "thickness": 289.0848
+      },
+      {
+        "x": 1772.76,
+        "y": 579.88,
+        "thickness": 297.0481
+      },
+      {
+        "x": 1772.76,
+        "y": 1040.06,
+        "thickness": 305.5784
+      },
+      {
+        "x": 6260.76,
+        "y": 150.29,
+        "thickness": 289.0848
+      },
+      {
+        "x": 6260.76,
+        "y": 579.88,
+        "thickness": 297.0481
+      },
+      {
+        "x": 6260.76,
+        "y": 1040.06,
+        "thickness": 305.5784
+      }
+    ],
+    "profileStationX": 3066.8,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0039",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          100.0,
+          329.0
+        ],
+        [
+          110.718,
+          289.0
+        ],
+        [
+          1094.641,
+          309.0
+        ],
+        [
+          1100.0,
+          329.0
+        ],
+        [
+          1200,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1438.59,
+        "y": 135.6,
+        "thickness": 289.5058
+      },
+      {
+        "x": 1438.59,
+        "y": 523.2,
+        "thickness": 297.3844
+      },
+      {
+        "x": 1438.59,
+        "y": 938.4,
+        "thickness": 305.8241
+      },
+      {
+        "x": 5080.59,
+        "y": 135.6,
+        "thickness": 289.5058
+      },
+      {
+        "x": 5080.59,
+        "y": 523.2,
+        "thickness": 297.3844
+      },
+      {
+        "x": 5080.59,
+        "y": 938.4,
+        "thickness": 305.8241
+      }
+    ],
+    "profileStationX": 2488.7,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0040",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          270.0,
+          329.0
+        ],
+        [
+          280.718,
+          289.0
+        ],
+        [
+          1374.641,
+          309.0
+        ],
+        [
+          1380.0,
+          329.0
+        ],
+        [
+          1480,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1334.784,
+        "y": 167.24,
+        "thickness": 329.0
+      },
+      {
+        "x": 1334.784,
+        "y": 645.28,
+        "thickness": 295.6652
+      },
+      {
+        "x": 1334.784,
+        "y": 1157.36,
+        "thickness": 305.0275
+      },
+      {
+        "x": 4713.984,
+        "y": 167.24,
+        "thickness": 329.0
+      },
+      {
+        "x": 4713.984,
+        "y": 645.28,
+        "thickness": 295.6652
+      },
+      {
+        "x": 4713.984,
+        "y": 1157.36,
+        "thickness": 305.0275
+      }
+    ],
+    "profileStationX": 2309.12,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0041",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          125.0,
+          329.0
+        ],
+        [
+          130.359,
+          309.0
+        ],
+        [
+          2414.282,
+          289.0
+        ],
+        [
+          2425.0,
+          329.0
+        ],
+        [
+          2550,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 741.1938,
+        "y": 288.15,
+        "thickness": 307.6182
+      },
+      {
+        "x": 741.1938,
+        "y": 1111.8,
+        "thickness": 300.4057
+      },
+      {
+        "x": 741.1938,
+        "y": 1994.1,
+        "thickness": 292.6795
+      },
+      {
+        "x": 2617.6338,
+        "y": 288.15,
+        "thickness": 307.6182
+      },
+      {
+        "x": 2617.6338,
+        "y": 1111.8,
+        "thickness": 300.4057
+      },
+      {
+        "x": 2617.6338,
+        "y": 1994.1,
+        "thickness": 292.6795
+      }
+    ],
+    "profileStationX": 1282.234,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0042",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          125.0,
+          329.0
+        ],
+        [
+          130.359,
+          309.0
+        ],
+        [
+          1484.282,
+          289.0
+        ],
+        [
+          1495.0,
+          329.0
+        ],
+        [
+          1620,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1773.234,
+        "y": 183.06,
+        "thickness": 308.2215
+      },
+      {
+        "x": 1773.234,
+        "y": 706.32,
+        "thickness": 300.492
+      },
+      {
+        "x": 1773.234,
+        "y": 1266.84,
+        "thickness": 292.212
+      },
+      {
+        "x": 6262.434,
+        "y": 183.06,
+        "thickness": 308.2215
+      },
+      {
+        "x": 6262.434,
+        "y": 706.32,
+        "thickness": 300.492
+      },
+      {
+        "x": 6262.434,
+        "y": 1266.84,
+        "thickness": 292.212
+      }
+    ],
+    "profileStationX": 3067.62,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0043",
+    "input": {
+      "thicknessMode": "custom",
+      "sectionProfile": [
+        [
+          0,
+          329.0
+        ],
+        [
+          125.0,
+          329.0
+        ],
+        [
+          130.359,
+          309.0
+        ],
+        [
+          3529.282,
+          289.0
+        ],
+        [
+          3540.0,
+          329.0
+        ],
+        [
+          3665,
+          329.0
+        ]
+      ],
+      "slope": 0,
+      "drain": false
+    },
+    "method": "Bovenzijde uit één dwarssnede van het bronlichaam op een aangegeven X buiten het midden. Vlakke onderzijde als nulpunt.",
+    "probeSections": [
+      {
+        "x": 1220.55,
+        "y": 414.145,
+        "thickness": 307.3301
+      },
+      {
+        "x": 1220.55,
+        "y": 1597.94,
+        "thickness": 300.3644
+      },
+      {
+        "x": 1220.55,
+        "y": 2866.03,
+        "thickness": 292.9027
+      },
+      {
+        "x": 4310.55,
+        "y": 414.145,
+        "thickness": 307.3301
+      },
+      {
+        "x": 4310.55,
+        "y": 1597.94,
+        "thickness": 300.3644
+      },
+      {
+        "x": 4310.55,
+        "y": 2866.03,
+        "thickness": 292.9027
+      }
+    ],
+    "profileStationX": 2111.5,
+    "notes": "Het profiel wordt in de editor over de plaatlengte herhaald. Afwijkende koppen en lokale aansluitingen kunnen een verschil geven.",
+    "sourceHash": "80053d7bedc833d261e43ca6ce2a7f87a40620a334726593e8025e599cb0302c",
+    "orientation": "Assen van de kleinste omschreven rechthoek, zoals in de oorspronkelijke bronmeting. y=0 dient als meetreferentie."
+  },
+  {
+    "id": "P0049",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 99.701,
+          "y": 2007.5,
+          "width": 28.75,
+          "depth": 105.0
+        },
+        {
+          "kind": "rect",
+          "x": 2100.299,
+          "y": 2007.5,
+          "width": 28.75,
+          "depth": 105.0
+        }
+      ],
+      "localProfiles": [
+        {
+          "side": "free",
+          "face": "top",
+          "inset": 255.0,
+          "startX": 85.326,
+          "endX": 114.076,
+          "width": 110.0,
+          "height": 70.1,
+          "profile": "bevel",
+          "operation": "remove"
+        },
+        {
+          "side": "free",
+          "face": "top",
+          "inset": 255.0,
+          "startX": 2085.924,
+          "endX": 2114.674,
+          "width": 110.0,
+          "height": 70.1,
+          "profile": "bevel",
+          "operation": "remove"
+        }
+      ]
+    },
+    "probeSections": [
+      {
+        "x": 99.701,
+        "y": 1842.63,
+        "thickness": 72.3474
+      },
+      {
+        "x": 99.701,
+        "y": 1900.0,
+        "thickness": 36.15
+      },
+      {
+        "x": 99.701,
+        "y": 2007.5,
+        "thickness": 0.0
+      },
+      {
+        "x": 99.701,
+        "y": 2062.37,
+        "thickness": 67.9526
+      },
+      {
+        "x": 2100.299,
+        "y": 1842.63,
+        "thickness": 72.3474
+      },
+      {
+        "x": 2100.299,
+        "y": 1900.0,
+        "thickness": 36.15
+      },
+      {
+        "x": 2100.299,
+        "y": 2007.5,
+        "thickness": 0.0
+      },
+      {
+        "x": 2100.299,
+        "y": 2062.37,
+        "thickness": 67.9526
+      },
+      {
+        "x": 168.4,
+        "y": 2010.0,
+        "thickness": 41.2872
+      },
+      {
+        "x": 407.13,
+        "y": 2010.0,
+        "thickness": 69.0
+      },
+      {
+        "x": 2031.6,
+        "y": 2010.0,
+        "thickness": 41.2872
+      },
+      {
+        "x": 1792.87,
+        "y": 2010.0,
+        "thickness": 69.0
+      }
+    ],
+    "method": "Vrije projectie én schuine snijwand van beide doorvoeren uit het grootste primaire betonlichaam van het trekstangmodel.",
+    "omittedSideBores": {
+      "sectionYZ": [
+        [
+          2002.0,
+          38.2436
+        ],
+        [
+          1994.0,
+          52.1
+        ],
+        [
+          2002.0,
+          65.9564
+        ],
+        [
+          2018.0,
+          65.9564
+        ],
+        [
+          2026.0,
+          52.1
+        ],
+        [
+          2018.0,
+          38.2436
+        ]
+      ],
+      "xIntervals": [
+        [
+          0,
+          400.0
+        ],
+        [
+          1800.0,
+          2200
+        ]
+      ],
+      "sectionAreaMm2": 665.1072,
+      "netVolumeM3": 0.000493842
+    },
+    "notes": "De lokale afschuining sluit aan op de rechthoekige doorgang. Twee horizontale zeskantige boringen lopen elk 400 mm vanaf een koprand naar binnen. Na aftrek van de overlap met de doorvoeren verklaren ze circa 0,494 liter ontbrekende uitsparing. Deze boringen en de kleinere blinde gaten zijn buiten de modelinvoer gelaten.",
+    "sourceHash": "94aa794b853e0d76a6aad643e753584609c5bfdde3928b97e7847b67276692f6",
+    "orientation": "Hi-Con gevel als y=0"
+  },
+  {
+    "id": "P0056",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 99.701,
+          "y": 2007.5,
+          "width": 28.75,
+          "depth": 105.0
+        },
+        {
+          "kind": "rect",
+          "x": 2500.299,
+          "y": 2007.5,
+          "width": 28.75,
+          "depth": 105.0
+        }
+      ],
+      "localProfiles": [
+        {
+          "side": "free",
+          "face": "top",
+          "inset": 255.0,
+          "startX": 85.326,
+          "endX": 114.076,
+          "width": 110.0,
+          "height": 70.1,
+          "profile": "bevel",
+          "operation": "remove"
+        },
+        {
+          "side": "free",
+          "face": "top",
+          "inset": 255.0,
+          "startX": 2485.924,
+          "endX": 2514.674,
+          "width": 110.0,
+          "height": 70.1,
+          "profile": "bevel",
+          "operation": "remove"
+        }
+      ]
+    },
+    "probeSections": [
+      {
+        "x": 99.701,
+        "y": 1842.63,
+        "thickness": 72.3474
+      },
+      {
+        "x": 99.701,
+        "y": 1900.0,
+        "thickness": 36.15
+      },
+      {
+        "x": 99.701,
+        "y": 2007.5,
+        "thickness": 0.0
+      },
+      {
+        "x": 99.701,
+        "y": 2062.37,
+        "thickness": 67.9526
+      },
+      {
+        "x": 2500.299,
+        "y": 1842.63,
+        "thickness": 72.3474
+      },
+      {
+        "x": 2500.299,
+        "y": 1900.0,
+        "thickness": 36.15
+      },
+      {
+        "x": 2500.299,
+        "y": 2007.5,
+        "thickness": 0.0
+      },
+      {
+        "x": 2500.299,
+        "y": 2062.37,
+        "thickness": 67.9526
+      },
+      {
+        "x": 168.4,
+        "y": 2010.0,
+        "thickness": 41.2872
+      },
+      {
+        "x": 407.13,
+        "y": 2010.0,
+        "thickness": 69.0
+      },
+      {
+        "x": 2431.6,
+        "y": 2010.0,
+        "thickness": 41.2872
+      },
+      {
+        "x": 2192.87,
+        "y": 2010.0,
+        "thickness": 69.0
+      }
+    ],
+    "method": "Vrije projectie én schuine snijwand van beide doorvoeren uit het grootste primaire betonlichaam van het trekstangmodel.",
+    "omittedSideBores": {
+      "sectionYZ": [
+        [
+          2002.0,
+          38.2436
+        ],
+        [
+          1994.0,
+          52.1
+        ],
+        [
+          2002.0,
+          65.9564
+        ],
+        [
+          2018.0,
+          65.9564
+        ],
+        [
+          2026.0,
+          52.1
+        ],
+        [
+          2018.0,
+          38.2436
+        ]
+      ],
+      "xIntervals": [
+        [
+          0,
+          400.0
+        ],
+        [
+          2200.0,
+          2600
+        ]
+      ],
+      "sectionAreaMm2": 665.1072,
+      "netVolumeM3": 0.000493842
+    },
+    "notes": "De lokale afschuining sluit aan op de rechthoekige doorgang. Twee horizontale zeskantige boringen lopen elk 400 mm vanaf een koprand naar binnen. Na aftrek van de overlap met de doorvoeren verklaren ze circa 0,494 liter ontbrekende uitsparing. Deze boringen en de kleinere blinde gaten zijn buiten de modelinvoer gelaten.",
+    "sourceHash": "650092a9ba9ec6dd96cc722ebb522050e057879ee8741981c3789fa4887252ed",
+    "orientation": "Hi-Con gevel als y=0"
+  },
+  {
+    "id": "P0265",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0266",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0267",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0268",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0269",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Linkse plaatsing bemaat op de getekende plaat van 3580 mm.",
+    "positionSource": "dimensioned"
+  },
+  {
+    "id": "P0270",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0271",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0272",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0273",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0274",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0275",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0276",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0277",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0278",
+    "input": {
+      "openings": [
+        {
+          "kind": "rect",
+          "x": 750,
+          "y": 745,
+          "width": 600,
+          "depth": 600
+        }
+      ]
+    },
+    "method": "Fabriekstabel en principeschets voor een linkse uitvoering, blad 56 (gedrukt 54).",
+    "notes": "Aangenomen positie voor dit type: linkse uitvoering op dezelfde randafstanden als het getekende 3580 mm-type; de tabel specificeert voor dit merk wel 600 × 600 mm.",
+    "positionSource": "assumed"
+  },
+  {
+    "id": "P0610",
+    "input": {
+      "openings": [
+        {
+          "kind": "round",
+          "x": 415,
+          "y": 300,
+          "diameter": 80
+        }
+      ]
+    },
+    "method": "Hoco productietekening A01, pdf-blad 51, onderdelenlijst 06-080-TG en HWA-maatketen.",
+    "notes": "Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening."
+  },
+  {
+    "id": "P0611",
+    "input": {
+      "openings": [
+        {
+          "kind": "round",
+          "x": 415,
+          "y": 300,
+          "diameter": 80
+        }
+      ]
+    },
+    "method": "Hoco productietekening A04, pdf-blad 74, onderdelenlijst 06-080-TG en HWA-maatketen.",
+    "notes": "Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening."
+  },
+  {
+    "id": "P0612",
+    "input": {
+      "openings": [
+        {
+          "kind": "round",
+          "x": 7275,
+          "y": 300,
+          "diameter": 80
+        }
+      ]
+    },
+    "method": "Hoco productietekening A06, pdf-blad 95, onderdelenlijst 06-080-TG en HWA-maatketen.",
+    "notes": "Hart 415 mm vanaf zijrand (A06 rechts), 300 mm vanaf betonnen gevelrand. Bij A01/A06 bevat de zijdelingse maatketen 35 + 80 + 300 mm, bij A04 115 + 300 mm. De uitstekende EPS behoort buiten de betonmaat. De berekening op blad 50 noemt een nog te verplaatsen HWA; de modelpositie volgt de getoonde tekening."
+  }
+]

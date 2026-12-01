@@ -18,6 +18,7 @@
   <script src="src/viewport.js" defer></script>
   <script src="src/drafts.js" defer></script>
   <script src="src/templates.js" defer></script>
+  <script src="src/detail-editor.js" defer></script>
   <script src="src/app.js" defer></script>
   <script src="src/feedback-config.js" defer></script>
   <script src="src/feedback.js" defer></script>
@@ -68,7 +69,12 @@
           <label>Contour<select id="shape"><option value="rectangle">Rechthoek</option><option value="chamfer">Afgeschuinde vrije hoek</option><option value="trapezoid">Trapezium</option></select></label>
           <div class="field-pair"><label>Lengte (mm)<input id="length" type="number" step="any" min="400" max="12000" required value="3200"></label><label>Diepte (mm)<input id="depth" type="number" step="any" min="400" max="5000" required value="1600"></label></div>
           <label id="cut-row" hidden>Contourmaat (mm)<input id="cut" type="number" step="any" min="0" value="300"></label>
-          <label>Doorsnedeprofiel<select id="thicknessMode"><option value="constant">Constante dikte</option><option value="linear">Lineair dikteverloop</option><option value="reference">Hi-Con · gemeten doorsnede</option></select></label>
+          <label>Doorsnedeprofiel<select id="thicknessMode"><option value="constant">Constante dikte</option><option value="linear">Lineair dikteverloop</option><option value="reference">Hi-Con · gemeten doorsnede</option><option value="custom">Ingemeten bovenzijde</option></select></label>
+          <div id="custom-fields" hidden>
+            <label for="sectionProfile">Profielpunten Y en Z (mm)</label>
+            <textarea id="sectionProfile" rows="5" spellcheck="false" aria-describedby="profile-points-help"></textarea>
+            <p class="field-note" id="profile-points-help">Eén punt per regel als Y;Z. Begin bij Y = 0 aan de gevel en eindig op de plaatdiepte. Z is de hoogte boven de vlakke onderzijde. Herhaal Y voor een verticale sprong.</p>
+          </div>
           <p class="field-note" id="reference-note" hidden>Vaste diepte 2.210 mm met gevelneus en waterhol. Het betonprofiel volgt de gemeten snede door het Hi-Con Basic Line-balkon. De lengte langs de gevel blijft instelbaar.</p>
           <div class="field-pair" id="thickness-fields"><label><span id="thickness-label">Plaatdikte (mm)</span><input id="thickness" type="number" step="any" min="40" max="500" required value="180"></label><label id="free-field" hidden>Bij vrije rand (mm)<input id="freeThickness" type="number" step="any" min="40" max="500" required value="180"></label></div>
           <label>Afschot loopvlak (%)<input id="slope" type="number" step="any" min="0" max="5" required value="1.5"></label>
@@ -85,6 +91,16 @@
           <div class="field-pair" id="rebate-fields" hidden><label>Sponningbreedte (mm)<input id="rebateWidth" type="number" min="1" max="5000" step="any" value="120"></label><label>Sponningdiepte (mm)<input id="rebateDepth" type="number" min="1" max="800" step="any" value="30"></label></div>
           <label class="check"><input id="railing" type="checkbox" checked>Hekwerkreserveringen</label>
           <label>Loopvlak<select id="finish"><option value="anti-slip">Antislipstructuur</option><option value="smooth">Glad</option><option value="waffle">Wafelprofiel</option><option value="blasted">Gezandstraald</option></select></label>
+        </fieldset>
+        <fieldset><legend>Sparingen</legend>
+          <p class="field-note">Doorgaand door de plaat. Geef het middelpunt op in mm, met X vanaf links en Y vanaf de gevel.</p>
+          <div class="detail-list" id="openings"></div>
+          <button type="button" class="detail-add" id="add-opening">+ Sparing toevoegen</button>
+        </fieldset>
+        <fieldset><legend>Plaatselijke randprofielen</legend>
+          <p class="field-note">Begin en einde langs de gekozen rand, gemeten in mm vanaf links.</p>
+          <div class="detail-list" id="localProfiles"></div>
+          <button type="button" class="detail-add" id="add-local-profile">+ Randprofiel toevoegen</button>
         </fieldset>
         <fieldset><legend>Afwatering</legend>
           <label>Langsgoot bovenzijde<select id="channelProfile"><option value="none">Geen langsgoot</option><option value="rect">Rechthoekige goot</option><option value="v">V-goot</option></select></label>
@@ -114,6 +130,9 @@
       </header>
       <div class="drawing-toolbar">
         <div class="view-switch" role="group" aria-label="Weergave"><button type="button" data-view="iso" aria-pressed="true">3D</button><button type="button" data-view="plan" aria-pressed="false">Bovenaanzicht</button><button type="button" data-view="section" aria-pressed="false">Doorsnede</button></div>
+        <label id="section-station" hidden>Snede X (mm)<input type="number" step="any" min="0" id="section-x" placeholder="Midden" aria-describedby="section-help"></label>
+        <span id="section-help" class="only-reader">Vanaf de linker buitenmaat. Laat leeg voor de middendoorsnede.</span>
+        <small id="section-position-message" role="status"></small>
         <div class="viewport-tools" role="group" aria-label="Tekening vergroten en verkleinen">
           <button type="button" id="zoom-out" aria-label="Uitzoomen" title="Uitzoomen (−)">−</button>
           <output id="view-scale" aria-label="Zoomniveau">100%</output>
@@ -133,12 +152,14 @@
     <aside class="inspector">
       <h2>Elementgegevens</h2>
       <dl class="quantities">
-        <div><dt>Oppervlak in plan</dt><dd id="area-value">—</dd></div>
+        <div><dt>Netto oppervlak in plan</dt><dd id="area-value">—</dd></div>
         <div><dt>Betonvolume</dt><dd id="volume-value">—</dd></div>
         <div id="cutout-row" hidden><dt>Uitsparingsvolume randdetails</dt><dd id="cutout-value">—</dd></div>
+        <div id="opening-volume-row" hidden><dt>Doorgaande sparingen</dt><dd id="opening-volume">—</dd></div>
+        <div id="local-volume-row" hidden><dt>Saldo plaatselijke profielen vóór sparingen</dt><dd id="local-volume">—</dd></div>
         <div><dt>Indicatieve massa</dt><dd id="mass-value">—</dd></div>
         <div><dt>Verval loopvlak</dt><dd id="drop-value">—</dd></div>
-        <div><dt>Dikte gevel / vrije rand</dt><dd id="end-values">—</dd></div>
+        <div><dt>Dikte bij midden · gevel / vrije rand</dt><dd id="end-values">—</dd></div>
       </dl>
       <p id="drain-coordinates" class="field-note" hidden></p>
       <p id="drain-warning" role="status" aria-atomic="true"></p>

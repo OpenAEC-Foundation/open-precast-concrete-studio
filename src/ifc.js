@@ -140,7 +140,10 @@
       length('Buitenmaat X', state.length),
       length('Buitenmaat Y', state.depth),
       property('Horizontaal projectieoppervlak', 'IFCAREAMEASURE', real(model.areaM2)),
-      property('Afschot', 'IFCRATIOMEASURE', real(state.slope / 100)),
+      property('Bruto projectieoppervlak', 'IFCAREAMEASURE', real(model.areaM2)),
+      property('Netto projectieoppervlak', 'IFCAREAMEASURE', real(model.netAreaM2)),
+      property('Aantal sparingen', 'IFCINTEGER', model.openingRings.length),
+      property('Aantal plaatselijke randprofielen', 'IFCINTEGER', model.localProfileRings.length),
       property('Dichtheid voor massaraming', 'IFCMASSDENSITYMEASURE', real(state.density ?? 2450)),
       bool('HWA-reservering', drainCount > 0),
       bool('Hekwerkreservering', railingCount > 0),
@@ -149,6 +152,8 @@
       bool('Gevelopstand', state.upstand), bool('Gevelsponning bovenzijde', !!state.facadeRebate)
     ];
     const mode = state.thicknessMode ?? 'constant';
+    if (mode!=='custom') properties.push(property('Afschot','IFCRATIOMEASURE',real(state.slope/100)));
+    else properties.push(length('Peilverschil bovenzijde gevel tot vrije rand',model.dropMm));
     const profile = state.edgeProfile ?? 'none';
     const channel = state.channelProfile ?? 'none';
     const channelNames = {none:'Geen', rect:'Rechthoekige langsgoot', v:'V-goot'};
@@ -169,7 +174,7 @@
         length('Vrije rand tot buitenste lip waterhol', state.dripInset),
         cutVolume('Uitsparingsvolume waterhol', model.dripVolumeM3));
     }
-    const modeNames = {constant:'Constant', linear:'Lineair', reference:'Hi-Con referentiedoorsnede'};
+    const modeNames = {constant:'Constant', linear:'Lineair', reference:'Hi-Con referentiedoorsnede',custom:'Vrije bovendoorsnede op vlakke onderzijde'};
     const edgeNames = {none:'Geen', step:'Rechthoekige verdikking', bevel:'Schuine verdikking'};
     properties.push(label('Dikteverloop', modeNames[mode]));
     if (mode === 'constant') {
@@ -195,13 +200,18 @@
       );
     }
     const [nearDepth, farDepth] = model.endThicknessMm;
-    properties.push(length('Totale eindhoogte gevelzijde', nearDepth), length('Totale eindhoogte vrije rand', farDepth));
-    // Y and Z have the same index and trace the perimeter of the central section.
-    for (const [axis, name] of ['Y', 'Z'].entries()) {
-      const values = model.sectionRing.map(point => 'IFCLENGTHMEASURE(' + real(point[axis] / 1000) + ')');
-      properties.push(add('IFCPROPERTYLISTVALUE(' + quote('Doorsnede A-A ' + name) + ',' +
-        quote('Omtrek in elementcoördinaten, gekoppeld op puntvolgorde') + ',' + list(values) + ',$)'));
-    }
+    if (nearDepth !== null) properties.push(length('Totale eindhoogte gevelzijde',nearDepth));
+    if (farDepth !== null) properties.push(length('Totale eindhoogte vrije rand',farDepth));
+    properties.push(length('Doorsnede A-A X',state.length/2),
+      property('Aantal doorsnedecontouren','IFCINTEGER',model.sectionRings.length));
+    model.sectionRings.forEach((ring,index)=>{
+      for (const [axis,name] of ['Y','Z'].entries()) {
+        const values=ring.map(point=>'IFCLENGTHMEASURE('+real(point[axis]/1000)+')');
+        const group=model.sectionRings.length>1 ? (index+1)+' ' : '';
+        properties.push(add('IFCPROPERTYLISTVALUE(' + quote('Doorsnede A-A '+group+name) + ',' +
+          quote('Omtrek in elementcoördinaten, gekoppeld op puntvolgorde')+','+list(values)+',$)'));
+      }
+    });
     if (state.upstand) {
       properties.push(length('Breedte gevelopstand', state.upstandWidth ?? 80), length('Hoogte gevelopstand', state.upstandHeight ?? 100));
     }
@@ -223,7 +233,10 @@
     relateProperties(10, propertySet(11, 'OpenPrecast_Ontwerp', properties));
     const volume = add("IFCQUANTITYVOLUME('NetVolume',$,$," + real(model.volumeM3) + ',$)');
     const weight = add("IFCQUANTITYWEIGHT('NetWeight','Indicatieve massa op basis van volume en dichtheid',$," + real(model.massKg) + ',$)');
-    const quantities = add('IFCELEMENTQUANTITY(' + id(12) + ",$,'Qto_SlabBaseQuantities',$,$,(" + volume + ',' + weight + '))');
+    const grossArea=add("IFCQUANTITYAREA('GrossArea',$,$,"+real(model.areaM2)+',$)');
+    const netArea=add("IFCQUANTITYAREA('NetArea',$,$,"+real(model.netAreaM2)+',$)');
+    const quantities = add('IFCELEMENTQUANTITY(' + id(12) + ",$,'Qto_SlabBaseQuantities',$,$,(" +
+      [volume,weight,grossArea,netArea].join(',')+'))');
     relateProperties(13, quantities);
 
     const timestamp = new Date().toISOString().slice(0, 19);

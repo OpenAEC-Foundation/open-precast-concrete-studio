@@ -5,6 +5,62 @@ const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
 const project = require('../src/project.js');
+const schema = JSON.parse(project.encode(project.defaults,'eb3a2ad8-f9bd-4cbc-8db3-000000000000','')).schema;
+
+function auditStations(state) {
+  const xs = new Set([state.length*.25,state.length*.5,state.length*.75]);
+  for (const hole of state.openings || []) {
+    const radius = (hole.kind === 'round' ? hole.diameter : hole.width)/2;
+    xs.add(hole.x);
+    xs.add(hole.x+radius*.47);
+  }
+  for (const profile of state.localProfiles || []) {
+    xs.add((profile.startX+profile.endX)/2);
+    if (profile.startX > 0) xs.add(profile.startX/2);
+    if (profile.endX < state.length) xs.add((profile.endX+state.length)/2);
+  }
+  return Array.from(xs).sort((a,b)=>a-b);
+}
+
+async function readView(page, state) {
+  const section = page.locator('#section-x');
+  const stations = [];
+  for (const x of auditStations(state)) {
+    await section.fill(String(x));
+    await section.press('Tab');
+    await page.waitForFunction(x => Math.abs(Number(document.querySelector('#section-view').dataset.sectionX)-x)<.00001,x);
+    const reading = await page.evaluate(() => {
+      const svg = document.querySelector('#section-view');
+      const polygons = root => Array.from(root.querySelectorAll('polygon[data-section="whole"]'),
+        polygon => Array.from(polygon.points, p=>[p.x,p.y]));
+      return {x:Number(svg.dataset.sectionX), scale:Number(svg.dataset.sectionScale),
+        origin:[Number(svg.dataset.sectionOriginX),Number(svg.dataset.sectionOriginY)],
+        rings:polygons(svg), sheet:polygons(document.querySelector('#print-sheet')),
+        endDimensions:document.getElementById('end-values').textContent};
+    });
+    assert.deepEqual(reading.rings,reading.sheet,'Afdrukdoorsnede bij X='+x);
+    assert.ok(reading.scale>0 && reading.origin.every(Number.isFinite),'Doorsnede mist maatkalibratie');
+    delete reading.sheet;
+    stations.push(reading);
+  }
+  // IFC and its property lists describe the middle section independently of the view.
+  await section.fill('');
+  await section.press('Tab');
+  await page.waitForFunction(x => Math.abs(Number(document.querySelector('#section-view').dataset.sectionX)-x)<.00001,state.length/2);
+  const plan = await page.evaluate(() => {
+    function polygons(root,selector) {
+      return Array.from(root.querySelectorAll(selector),p=>Array.from(p.points,q=>[q.x,q.y]));
+    }
+    const read = root => ({outer:polygons(root,'polygon.pc-concrete'),
+      holes:polygons(root,'polygon[data-plan="opening"]')});
+    return {view:read(document.querySelector('#plan-view')),sheet:read(document.querySelector('#print-sheet figure:first-child')),
+      screenVolume:document.getElementById('volume-value').textContent,
+      endDimensions:document.getElementById('end-values').textContent};
+  });
+  assert.deepEqual(plan.view,plan.sheet,'Afdrukplattegrond');
+  assert.equal(plan.view.outer.length,1);
+  return {plan:plan.view.outer[0],holes:plan.view.holes,stations,screenVolume:plan.screenVolume,endDimensions:plan.endDimensions};
+}
 
 async function runBatch(browser, cases, output, url) {
   const page = await browser.newPage({viewport:{width:1440,height:900}});
@@ -16,7 +72,7 @@ async function runBatch(browser, cases, output, url) {
       const state = {...project.defaults, ...sample.input, 'element-type':sample.type, mark:sample.id};
       const identity = 'eb3a2ad8-f9bd-4cbc-8db3-' + sample.id.slice(1).padStart(12,'0');
       const name = sample.id + '.opc.json';
-      const buffer = Buffer.from(JSON.stringify({schema:'open-precast-concrete-studio/0.5',
+      const buffer = Buffer.from(JSON.stringify({schema,
         unit:'mm',identity,element:state,name:''}));
       await page.locator('#file-input').setInputFiles({name,buffer,mimeType:'application/json'});
       await page.waitForFunction(([name,id]) => {
@@ -30,16 +86,7 @@ async function runBatch(browser, cases, output, url) {
         await page.locator('#mark').fill('na-' + sample.id);
         continue;
       }
-      const view = await page.evaluate(() => {
-        const points = selector => Array.from(document.querySelector(selector).points, p => [p.x,p.y]);
-        const section = 'polygon[data-section="whole"]';
-        return {screen:points('#section-view ' + section), sheet:points('#print-sheet ' + section),
-          plan:points('#print-sheet figure:first-child polygon.pc-concrete'),
-          screenVolume:document.getElementById('volume-value').textContent,
-          endDimensions:document.getElementById('end-values').textContent};
-      });
-      assert.deepEqual(view.screen,view.sheet,sample.id + ' sheet disagrees with section');
-      delete view.sheet;
+      const view = await readView(page,state);
       const downloading = page.waitForEvent('download');
       await page.locator('#export-ifc').click();
       const file = await downloading;
@@ -70,4 +117,5 @@ async function main() {
     console.log(results.length + ' cases, ' + results.filter(x=>x.refused).length + ' rejected by the editor.');
   } finally { await browser.close(); }
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = {readView};
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

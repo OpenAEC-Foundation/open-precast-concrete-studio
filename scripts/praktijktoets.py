@@ -10,7 +10,7 @@ import ifcopenshell
 import ifcopenshell.geom
 from ifcopenshell.util import element, shape, unit
 import numpy as np
-from shapely import LineString, Polygon, union_all
+from shapely import LineString, Point, Polygon, box, union_all
 from shapely.ops import polygonize
 
 
@@ -35,7 +35,8 @@ def measurement(actual, expected, tolerance):
 def section_from_body(triangles, x):
     """Cut triangle edges at x and polygonize the resulting Y,Z boundary in mm."""
     segments = []
-    for triangle in triangles:
+    nearby=(triangles[:,:,0].min(axis=1)<=x+1e-8) & (triangles[:,:,0].max(axis=1)>=x-1e-8)
+    for triangle in triangles[nearby]:
         yz = []
         for a,b in zip(triangle, np.roll(triangle, -1, axis=0)):
             if abs(a[0] - x) <= 1e-8:
@@ -59,14 +60,50 @@ def projected_footprint(triangles):
     return union_all([p for p in projected if p.area > 1e-8], grid_size=.000001)
 
 
-def svg_polygon(points, horizontal_dimension, target, invert_vertical=False):
-    """A drawing may move and scale uniformly; preserve its orientation and aspect ratio."""
-    p = np.array(points, dtype=float)
-    if invert_vertical:
-        p[:,1] *= -1
-    scale = horizontal_dimension / np.ptp(p[:,0])
-    p = (p - p.min(axis=0)) * scale + np.asarray(target.bounds[:2])
-    return Polygon(p)
+def svg_footprint(screen, length, origin):
+    p = np.asarray(screen["plan"], dtype=float)
+    scale = length / np.ptp(p[:,0])
+    def unproject(ring):
+        return (np.asarray(ring)-p.min(axis=0))*scale + origin
+    return Polygon(unproject(p)).difference(union_all([Polygon(unproject(hole)) for hole in screen.get("holes",[])]))
+
+
+def input_footprint(state):
+    """Plan dimensions come from the project, independently of the SVG and IFC."""
+    length,depth,cut = (state[k] for k in ("length","depth","cut"))
+    if state["shape"] == "trapezoid":
+        outer = Polygon([(cut,0),(length-cut,0),(length,depth),(0,depth)])
+    elif state["shape"] == "chamfer":
+        outer = Polygon([(0,0),(length,0),(length,depth),(cut,depth),(0,depth-cut)])
+    else:
+        outer = box(0,0,length,depth)
+    holes=[]
+    for h in state.get("openings",[]):
+        x,y = h["x"],h["y"]
+        if h["kind"]=="round":
+            holes.append(Point(x,y).buffer(h["diameter"]/2,quad_segs=1024))
+        else:
+            w,d=h["width"]/2,h["depth"]/2
+            holes.append(box(x-w,y-d,x+w,y+d))
+    return outer,holes
+
+
+def section_properties(design):
+    rings=[]
+    count=int(design.get("Aantal doorsnedecontouren",1))
+    for i in range(count):
+        prefix = "Doorsnede A-A " + (f"{i+1} " if count>1 else "")
+        rings.append(Polygon([(y*1000,z*1000) for y,z in zip(design[prefix+"Y"],design[prefix+"Z"],strict=True)]))
+    return union_all(rings)
+
+
+def difference(a, b):
+    """Boundary distance also detects shifted holes and gaps between disjoint pieces."""
+    if a.is_empty and b.is_empty:
+        return 0.
+    if a.is_empty or b.is_empty or not (a.is_valid and b.is_valid):
+        raise ValueError("Ontbrekende of ongeldige meetcontour")
+    return a.boundary.hausdorff_distance(b.boundary)
 
 
 def section_thickness(section, station):
@@ -77,6 +114,24 @@ def section_thickness(section, station):
     if cut.is_empty or cut.length <= 1e-7:
         return None
     return float(cut.length)
+
+
+def material_at(triangles, x, y):
+    """Total vertical concrete length in the IFC at the published XY test point."""
+    a=triangles[:,0]
+    ab=triangles[:,1]-a
+    ac=triangles[:,2]-a
+    det=ab[:,0]*ac[:,1]-ab[:,1]*ac[:,0]
+    keep=np.abs(det)>1e-8
+    a,ab,ac,det=a[keep],ab[keep],ac[keep],det[keep]
+    dx,dy=x-a[:,0],y-a[:,1]
+    u=(dx*ac[:,1]-dy*ac[:,0])/det
+    v=(ab[:,0]*dy-ab[:,1]*dx)/det
+    hit=(u>=-1e-9)&(v>=-1e-9)&(u+v<=1+1e-9)
+    levels=np.unique(np.round((a[:,2]+u*ab[:,2]+v*ac[:,2])[hit],6))
+    if len(levels)%2:
+        return None
+    return float(np.sum(levels[1::2]-levels[0::2]))
 
 
 def source_comparison(s, extents, volume, area, section):
@@ -156,34 +211,69 @@ def audit(sample, screen, path, settings):
     check(math.isclose(quantities["NetVolume"],volume,rel_tol=1e-7,abs_tol=1e-9),"IFC NetVolume")
     check(math.isclose(quantities["NetWeight"],volume*state["density"],rel_tol=1e-7),"IFC NetWeight")
     check(abs(local_numbers(screen["screenVolume"])[0] - volume) <= .00050001, "Schermvolume")
-    x_min, y_min, _ = vertices.min(axis=0)
     extents = np.ptp(vertices,axis=0)
-    check(np.allclose(extents[:2], [state["length"],state["depth"]],atol=.00001,rtol=0), "IFC-buitenmaten")
     footprint = projected_footprint(triangles)
     area = footprint.area / 1e6
-    check(math.isclose(area, design["Horizontaal projectieoppervlak"],abs_tol=1e-9), "IFC-projectieoppervlak")
-    section = section_from_body(triangles,x_min+state["length"]/2)
-    if section.is_empty or not section.is_valid or section.geom_type != "Polygon":
-        raise ValueError("A–A levert geen gesloten plaatdoorsnede op")
-    # Actual project SVGs contain browser float32 coordinates; tolerate 0.015 mm.
-    for name,points,size,target,invert in [
-        ("Plattegrond",screen["plan"],state["length"],footprint,False),
-        ("Doorsnede",screen["screen"],state["depth"],section,True)
-    ]:
-        actual = svg_polygon(points,size,target,invert)
-        check(actual.is_valid and not actual.is_empty, name+" SVG-polygoon")
-        error = actual.boundary.hausdorff_distance(target.boundary)
-        result["planDeltaMm" if not invert else "sectionDeltaMm"] = round(error,6)
-        check(error < .015, name+" SVG versus IFC")
-        check(actual.symmetric_difference(target).area <= target.length*.015, name+" vlak SVG versus IFC")
-    # Compare full unscaled numeric section properties with the actual IFC body at its world ordinate.
-    ring = Polygon([(y*1000,z*1000) for y,z in zip(design["Doorsnede A-A Y"],design["Doorsnede A-A Z"],strict=True)])
-    check(ring.is_valid and ring.boundary.hausdorff_distance(section.boundary) < .001, "IFC-eigenschap doorsnede")
-    ends = [section_thickness(section,y) for y in (y_min,y_min+state["depth"])]
-    labels = local_numbers(screen["endDimensions"])
-    check(len(labels)==2 and all(a is not None and abs(a-b)<=.0501 for a,b in zip(ends,labels)),
+    outer,holes = input_footprint(state)
+    gross = outer.area/1e6
+    check(math.isclose(gross, design["Horizontaal projectieoppervlak"],abs_tol=1e-9), "IFC-projectieoppervlak")
+    if "Netto projectieoppervlak" in design or holes or state.get("localProfiles"):
+        check(math.isclose(area, design["Netto projectieoppervlak"],abs_tol=1e-9), "IFC-netto-oppervlak")
+        check(math.isclose(gross, design["Bruto projectieoppervlak"],abs_tol=1e-9), "IFC-bruto-oppervlak")
+        check(design["Aantal sparingen"] == len(holes), "IFC-aantal sparingen")
+        check(design["Aantal plaatselijke randprofielen"] == len(state.get("localProfiles",[])), "IFC-aantal randprofielen")
+        check(math.isclose(design["Doorsnede A-A X"]*1000,state["length"]/2,abs_tol=.00001), "IFC X van A–A")
+    # Compare each raw plan hole with the specified shape at its absolute coordinates.
+    # Polygon approximation of an entered circle allows up to 0.1 mm chord sagitta.
+    expected_plan = outer.difference(union_all(holes))
+    check(footprint.geom_type=="Polygon" and len(footprint.interiors)==len(expected_plan.interiors), "Aantal doorgaande sparingen in IFC")
+    check(np.allclose(footprint.bounds,expected_plan.bounds,atol=.001,rtol=0), "IFC-buitenmaten")
+    check(difference(expected_plan,footprint)<(.101 if any(h["kind"]=="round" for h in state.get("openings",[])) else .001),
+          "IFC-contour en sparingsposities versus invoer")
+    actual_plan = svg_footprint(screen,state["length"],np.array(outer.bounds[:2]))
+    result["planDeltaMm"] = round(difference(actual_plan,footprint),6)
+    check(result["planDeltaMm"]<.015 and actual_plan.symmetric_difference(footprint).area<=footprint.length*.015,
+          "Plattegrond SVG versus IFC")
+    section = section_from_body(triangles,state["length"]/2)
+    result["sectionDeltaMm"] = 0.
+    if "stations" in screen:
+        xs=set()
+        for reading in screen["stations"]:
+            x=reading["x"]
+            xs.add(x)
+            measured = section if abs(x-state["length"]/2)<1e-8 else section_from_body(triangles,x)
+            # Use the SVG's actual projection origin to preserve absolute elevations.
+            origin,scale = np.asarray(reading["origin"]),reading["scale"]
+            pieces=[Polygon((np.asarray(ring)-origin)*[1/scale,-1/scale]) for ring in reading["rings"]]
+            drawn = union_all(pieces)
+            error = difference(drawn,measured)
+            check(error < .015 and drawn.symmetric_difference(measured).area<=measured.length*.015,
+                  f"Doorsnede SVG versus IFC op X={x:g} mm")
+            check(len(pieces) == (len(measured.geoms) if measured.geom_type=="MultiPolygon" else 1),
+                  f"Aantal doorsnededelen op X={x:g} mm")
+            result["sectionDeltaMm"]=max(result["sectionDeltaMm"],round(error,6))
+        result["sectionStations"]=len(xs)
+        check(len(xs)>=3 and any(abs(x-state["length"]/2)<1e-6 for x in xs),"Meetstations doorsnede")
+    else:
+        # Older saved benchmark runs contain a single uniformly scaled middle outline.
+        p=np.array(screen["screen"],dtype=float)*[1,-1]
+        drawn=Polygon((p-p.min(axis=0))*(state["depth"]/np.ptp(p[:,0]))+section.bounds[:2])
+        result["sectionDeltaMm"]=round(difference(drawn,section),6)
+        check(result["sectionDeltaMm"] < .015, "Doorsnede SVG versus IFC")
+        result["sectionStations"]=1
+    check(difference(section_properties(design),section)<.001, "IFC-eigenschap doorsnede")
+    ends = [section_thickness(section,y) for y in (0,state["depth"])]
+    labels = [next(iter(local_numbers(text)),None) for text in screen["endDimensions"].split("/")]
+    check(len(labels)==2 and all((a is None and b is None) or (a is not None and b is not None and abs(a-b)<=.0501)
+                                 for a,b in zip(ends,labels)),
           "Eindmaten scherm versus IFC")
     result["sourceComparison"] = source_comparison(sample.get("sourceData",{}),extents,volume,area,section)
+    probes=sample.get("probeSections") or sample.get("sourceData",{}).get("probeSections",[])
+    if probes:
+        result["sourceComparison"]["probeThicknessMm"] = [
+            dict(xMm=p["x"],yMm=p["y"],**measurement(material_at(triangles,p["x"],p["y"]),p["thickness"],.1))
+            for p in probes if p.get("thickness") is not None
+        ]
     if result["internalErrors"]:
         result["internalStatus"]="fail"
     return result
@@ -213,9 +303,9 @@ def main():
     counts = dict(Counter(r["internalStatus"] for r in results))
     summary = {"total":len(results), **{label:counts.get(label,0) for label in ("pass","fail","refused")}}
     for key in ["volumeM3","planAreaM2","lengthMm","depthMm","envelopeHeightMm",
-                "thickEndMm","thinEndMm","sectionThicknessMm"]:
+                "thickEndMm","thinEndMm","sectionThicknessMm","probeThicknessMm"]:
         checks = [r["sourceComparison"][key] for r in results if key in r["sourceComparison"]]
-        if key=="sectionThicknessMm":
+        if key in ("sectionThicknessMm","probeThicknessMm"):
             checks=[v for samples in checks for v in samples]
         summary[key]={"compared":len(checks),"match":sum(1 for c in checks if c["match"])}
     report=args.report or args.output/"results.json"

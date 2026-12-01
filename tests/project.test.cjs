@@ -67,7 +67,7 @@ test('the 0.4.1 Windows example retains its measured waterhol and identity on up
   assert.equal(restored.state.drainPosition,66);
   assert.ok(Math.abs(project.validate(restored.state).volumeM3 - 0.42599196163) < 1e-10);
   const encoded = project.encode(restored.state,restored.identity,restored.name);
-  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.5');
+  assert.equal(JSON.parse(encoded).schema,'open-precast-concrete-studio/0.6');
   assert.deepEqual(project.decode(encoded),restored);
 });
 
@@ -76,9 +76,29 @@ test('0.4 retains its drainage geometry and a 0.5 rebate round-trips without cha
   assert.equal(old.schema,'open-precast-concrete-studio/0.4');
   const {state, identity, name} = project.decode(JSON.stringify(old));
   assert.equal(state.facadeRebate,false);
-  assert.deepEqual({...old.element,facadeRebate:false,rebateWidth:120,rebateDepth:30},state);
+  assert.deepEqual({...old.element,facadeRebate:false,rebateWidth:120,rebateDepth:30,openings:[],localProfiles:[],sectionProfile:[]},state);
   const revised = {...state,upstand:false,facadeRebate:true,rebateWidth:95,rebateDepth:17};
   assert.deepEqual(project.decode(project.encode(revised,identity,name)),{state:revised,identity,name});
+});
+
+test('malformed stored profile points are rejected before replacing the current design', () => {
+  const record=JSON.parse(project.encode(project.defaults,id,''));
+  record.element.sectionProfile=[null];
+  assert.throws(()=>project.decode(JSON.stringify(record)),/doorsnedepunt/);
+});
+
+test('the published 0.6.0 balcony retains its rebate, volume and identity when adding an opening', () => {
+  const record = require('../examples/BP-S01.opc.json');
+  assert.equal(record.schema,'open-precast-concrete-studio/0.5');
+  const {state,identity,name} = project.decode(JSON.stringify(record));
+  assert.equal(identity,record.identity);
+  assert.equal(state.facadeRebate,true);
+  assert.ok(Math.abs(project.validate(state).volumeM3 - .90048) < 1e-10);
+  const updated = {...state,openings:[{kind:'rect',x:1100,y:800,width:200,depth:200}]};
+  const restored = project.decode(project.encode(updated,identity,name));
+  assert.equal(restored.identity,identity);
+  assert.deepEqual(restored.state,updated);
+  assert.ok(project.validate(restored.state).volumeM3 < .90048);
 });
 
 test('existing concept 0.1 stays editable and gains a stable ID on first save', () => {

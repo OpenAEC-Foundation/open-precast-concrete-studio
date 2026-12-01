@@ -15,7 +15,7 @@ function close(actual, expected, label) {
 
 // Independent solid audit. Edge count and opposite winding detect open shells
 // and internal faces. Signed tetrahedra also detect inside-out shells.
-function auditMesh(faces) {
+function auditMesh(faces, throughHoles = 0) {
   const edges = new Map(), points = new Set();
   let sixVolume = 0;
   for (const face of faces) {
@@ -39,7 +39,7 @@ function auditMesh(faces) {
     }
   }
   for (const [key, usage] of edges) assert.deepEqual(usage.sort(), [-1,1], key);
-  assert.equal(points.size - edges.size + faces.length, 2, 'One continuous genus-zero boundary');
+  assert.equal(points.size - edges.size + faces.length, 2-2*throughHoles, 'Euler characteristic of the boundary');
   return sixVolume / 6e9;
 }
 
@@ -464,4 +464,102 @@ test('gevelsponning bewaakt schouder, kern en overlap met andere randdetails', (
   const joined = build(adjacent);
   assert.deepEqual(joined.parts,build({...adjacent,channelDepth:30}).parts,'Aansluitende vloeren binnen IFC-precisie');
   close(auditMesh(joined.parts[0].faces),joined.volumeM3,'Gedeelde vloer blijft gesloten');
+});
+
+test('doorgaande sparingen, randuitsparing en plaatselijke onderzijde sluiten in mesh en sneden',()=>{
+  const openings=[{kind:'rect',x:1600,y:750,width:300,depth:200},
+    {kind:'round',x:600,y:800,diameter:80},{kind:'rect',x:1600,y:1590,width:400,depth:120}];
+  const profile={side:'facade',profile:'bevel',operation:'add',startX:400,endX:2200,width:200,height:45};
+  const remove={side:'free',profile:'step',operation:'remove',startX:500,endX:3000,width:200,height:30};
+  for (const shape of ['rectangle','chamfer','trapezoid']) {
+    const state={...base,shape,openings,localProfiles:[profile,remove]},model=build(state);
+    const areaRound=128/2*40**2*Math.sin(2*Math.PI/128);
+    const holeArea=(300*200+areaRound+400*70)/1e6;
+    const removed=(300*200*180+areaRound*180+400*70*150)/1e9;
+    const local=(1800*200*45/2-2500*200*30)/1e9;
+    close(model.openingAreaM2,holeArea,'Netto sparingenoppervlak');
+    close(model.openingVolumeM3,removed,'Uitgespaard volume met lokaal uitgesneden onderrand');
+    close(model.localProfileVolumeM3,local,'Toegevoegd en afgenomen profielvolume');
+    close(model.volumeM3,build({...base,shape}).volumeM3+local-removed,'Netto volume');
+    close(auditMesh(model.parts[0].faces,2),model.volumeM3,'Georiënteerd massaresultaat uit platenhuid');
+    assert.equal(model.sectionAt(1600).length,2);
+    assert.deepEqual(model.sectionAt(-1),[]);
+    assert.equal(model.sectionAt(2300).length,1);
+    assert.deepEqual(model.endThicknessMm,[225,null]);
+    assert.deepEqual(sampleMesh(model.parts[0].faces,1600,751),[]);
+    assert.deepEqual(sampleMesh(model.parts[0].faces,598,802),[]);
+  }
+});
+
+test('snede buiten het midden volgt oorspronkelijke contour en gemeten referentie krijgt lokale bewerking',()=>{
+  const tapered=build({...base,shape:'trapezoid',cut:300});
+  close(Math.min(...tapered.sectionAt(150)[0].map(([y])=>y)),800,'Gevelzijde vanaf X=150');
+  const chamfered=build({...base,shape:'chamfer',cut:300});
+  close(Math.max(...chamfered.sectionAt(150)[0].map(([y])=>y)),1450,'Schuine vrije hoek');
+  const reference={...base,thicknessMode:'reference',depth:2210,slope:1};
+  const before=build(reference),after=build({...reference,localProfiles:[
+    {side:'facade',profile:'step',operation:'add',startX:1200,endX:1500,width:80,height:20}]});
+  close(after.volumeM3-before.volumeM3,300*80*20/1e9,'Gemeten profiel met plaatselijke aanvulling');
+  close(auditMesh(after.parts[0].faces),after.volumeM3,'Gesloten referentieprofiel');
+  assert.deepEqual(after.sectionAt(1350)[0].filter(([y])=>y===0),[[0,20.8],[0,-129.2]]);
+});
+
+test('sparingen en plaatselijke profielen weigeren overlappende, losgesneden en lege geometrie',()=>{
+  const hole={kind:'rect',x:400,y:400,width:100,depth:100};
+  const profile={side:'free',profile:'step',operation:'remove',startX:100,endX:200,width:100,height:10};
+  for (const patch of [
+    {openings:[hole,{...hole,x:500}]},{openings:[{kind:'round',x:50,y:400,diameter:100}]},
+    {openings:[{...hole,x:1600,y:800,depth:1600}]},{openings:'geen'},
+    {localProfiles:[profile,{...profile,startX:125}]},{localProfiles:[{...profile,height:180}]},
+    {localProfiles:[{...profile,endX:profile.startX}]}
+  ]) assert.throws(()=>build({...base,...patch}),Error);
+});
+
+test('vrije bovendoorsnede op vlakke onderzijde reproduceert bronstations en verticale schouders',()=>{
+  const sectionProfile=[[0,329],[135,329],[145.718,289],[1224.641,309],[1230,329],[1330,329]];
+  const state={...base,depth:1330,slope:0,thicknessMode:'custom',sectionProfile};
+  const result=build(state);
+  const mm2=135*329+(145.718-135)*(329+289)/2+(1224.641-145.718)*(289+309)/2+
+    (1230-1224.641)*(309+329)/2+100*329;
+  close(result.volumeM3,mm2*state.length/1e9,'P0037 analytische doorsnedemaat');
+  close(auditMesh(result.parts[0].faces),result.volumeM3,'P0037 meshvolume');
+  const vertical={...state,sectionProfile:[[0,329],[200,329],[200,280],[1330,290]],
+    openings:[{kind:'rect',x:800,y:200,width:120,depth:100}],
+    localProfiles:[{operation:'remove',side:'facade',profile:'bevel',startX:10,endX:800,width:300,height:15}]};
+  const stepped=build(vertical);
+  assert.deepEqual(stepped.sectionAt(2000)[0].filter(([y,z])=>y===200&&z>0),[[200,329],[200,280]]);
+  close(auditMesh(stepped.parts[0].faces,1),stepped.volumeM3,'Verticale schouder met sparing en lokaal profiel');
+  for (const patch of [{slope:1},{sectionProfile:[[0,290],[200,290],[200,270],[200,300],[1330,310]]},
+    {sectionProfile:[[0,300],[10,310],[9,305],[1330,329]]},{sectionProfile:[[0,300],[1300,300]]},
+    {sectionProfile:[[0,0],[1330,300]]}]) assert.throws(()=>build({...state,...patch}),Error);
+});
+
+test('Hi-Con trekstangdoorvoeren met bovenreces sluiten ook waar de wig op nul uitloopt',()=>{
+  for (const [length,source] of [[2200,.424825731],[2600,.502262102]]) {
+    const state={...base,length,depth:2210,slope:1,thicknessMode:'reference',drain:false,railing:false};
+    const openings=[99.701,length-99.701].map(x=>({kind:'rect',x,y:2007.5,width:28.75,depth:105}));
+    const localProfiles=[85.326,length-114.076].map(startX=>({side:'free',face:'top',profile:'bevel',operation:'remove',
+      inset:255,width:110,height:70.1,startX,endX:startX+28.75}));
+    const result=build({...state,openings,localProfiles});
+    close(auditMesh(result.parts[0].faces,2),result.volumeM3,'Gesloten volume bij nuldoorgang');
+    close(result.localProfileVolumeM3,-2*28.75*110*70.1/2e9,'Gemeten wigvolume');
+    const difference=result.volumeM3-source;
+    assert.ok(difference>.00050 && difference<.00056,'Resterend verschil met origineel bronbeton in m³');
+  }
+});
+
+test('plaatselijke bovenzijde en sparingen bepalen actuele HWA en hoogte buitenlip',()=>{
+  const state={...base,slope:2,depth:1800,drainPosition:50,channelWidth:300,channelDepth:2,channelInset:50,channelProfile:'rect'};
+  const p={side:'free',face:'top',profile:'bevel',operation:'remove',inset:30,width:40,height:6,startX:1200,endX:2100};
+  const original=build(state);
+  close(build({...state,localProfiles:[p]}).lowLipWarningMm,original.lowLipWarningMm+3,'Verlaagde lip op X van HWA');
+  const mirrored={...p,reverse:true,width:80};
+  close(build({...state,localProfiles:[mirrored]}).lowLipWarningMm,original.lowLipWarningMm+1.5,'Omgekeerde schuine lip');
+  const underHwa={...p,inset:180,width:40,profile:'step'};
+  const incised=build({...state,localProfiles:[underHwa]});
+  close(incised.reservations.drain[2],original.reservations.drain[2]-6,'HWA op plaatselijke gootbodem');
+  assert.equal(incised.lowLipWarningMm,null);
+  const inHole=build({...state,openings:[{kind:'rect',x:1600,y:1600,width:40,depth:50}]});
+  assert.equal(inHole.reservations.drain,null);
+  assert.match(inHole.reservationWarnings[0],/HWA/);
 });

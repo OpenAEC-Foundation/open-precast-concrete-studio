@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
   const modelApi = typeof module === 'undefined' ? root.PrecastModel : require('./model.js');
-  const schema = 'open-precast-concrete-studio/0.5';
+  const schema = 'open-precast-concrete-studio/0.6';
+  const rebateSchema = 'open-precast-concrete-studio/0.5';
   const drainageSchema = 'open-precast-concrete-studio/0.4';
   const profileSchema = 'open-precast-concrete-studio/0.3';
   const uniformSchema = 'open-precast-concrete-studio/0.2';
@@ -15,7 +16,8 @@
     drain:true, railing:true, upstand:false, support:'isokorf', finish:'anti-slip',
     density:2450, upstandWidth:80, upstandHeight:100,
     thicknessMode:'constant', freeThickness:180,
-    edgeProfile:'none', edgeSide:'free', edgeWidth:120, edgeDrop:35, ...drainageDefaults, ...rebateDefaults
+    edgeProfile:'none', edgeSide:'free', edgeWidth:120, edgeDrop:35, ...drainageDefaults, ...rebateDefaults,
+    openings:Object.freeze([]), localProfiles:Object.freeze([]), sectionProfile:Object.freeze([])
   });
   const geometryFields = Object.keys(defaults);
   function validText(value, label) {
@@ -61,16 +63,17 @@
     } else if (data.schema === profileSchema) {
       identity = checkIdentity(data.identity);
       state = {...data.element, ...drainageDefaults};
-    } else if (data.schema === drainageSchema || data.schema === schema) {
+    } else if ([drainageSchema, rebateSchema, schema].includes(data.schema)) {
       identity = checkIdentity(data.identity);
     } else {
       throw new Error('Deze versie van het ontwerpbestand wordt niet ondersteund.');
     }
-    if (data.schema !== schema) state = {...state, ...rebateDefaults};
+    if (![schema,rebateSchema].includes(data.schema)) state = {...state, ...rebateDefaults};
+    if (data.schema !== schema) state = {...state, openings:[], localProfiles:[], sectionProfile:[]};
     const model = validate(state);
     return {state:model.state, identity, name:typeof data.name === 'string' ? data.name.slice(0,200) : ''};
   }
-  const api = Object.freeze({defaults,validate,encode,decode});
+  const api = Object.freeze({schema,defaults,validate,encode,decode});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PrecastProject = api;
 })(globalThis);

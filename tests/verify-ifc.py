@@ -196,6 +196,92 @@ def check_serialized_shells(file):
         assert all(n == 1 and directed_edges[(b,a)] == 1 for (a,b),n in directed_edges.items()), "Non-manifold IFC shell"
 
 
+def check_local_details(path):
+    """Measure the four independent features of the actual exported rectangular test plate."""
+    logger = ifcopenshell.validate.json_logger()
+    ifcopenshell.validate.validate(str(path),logger,express_rules=True)
+    assert not logger.statements, logger.statements
+    file = ifcopenshell.open(str(path))
+    check_serialized_shells(file)
+    slab, = file.by_type("IfcSlab")
+    obj = ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    verts = shape.get_vertices(obj.geometry)*1000
+    triangles = verts[shape.get_faces(obj.geometry)]
+    design = element.get_pset(slab,"OpenPrecast_Ontwerp")
+    qto = element.get_pset(slab,"Qto_SlabBaseQuantities")
+    # Opening Ø80 is written as an inscribed regular 128-gon; compare its
+    # polygonal solid exactly and its theoretical cylinder separately.
+    circle = 128/2*40**2*math.sin(2*math.pi/128)
+    gross = 2380*1490
+    net = gross-600*600-circle
+    additional = 1040*175*40
+    removed = 440*180*28/2
+    expected = (net*220+additional-removed)/1e9
+    mesh_volume = shape.get_volume(obj.geometry)
+    assert math.isclose(mesh_volume,expected,abs_tol=2e-9)
+    assert math.isclose(qto["NetVolume"],expected,abs_tol=2e-9)
+    assert math.isclose(qto["NetWeight"],expected*2450,abs_tol=.00001)
+    assert abs(mesh_volume-(expected-(math.pi*40**2-circle)*220/1e9)) < .0000005
+    assert math.isclose(design["Bruto projectieoppervlak"],gross/1e6)
+    assert math.isclose(design["Netto projectieoppervlak"],net/1e6)
+    assert design["Aantal sparingen"]==design["Aantal plaatselijke randprofielen"]==2
+    assert design["Aantal doorsnedecontouren"]==2 and design["Doorsnede A-A X"]==1.19
+    # Check rays crossing either face of each opening, both finite ends of each
+    # underside profile, and two depths on the bevel. None lie on a transition.
+    for x in (480,520,790,810,1190,1390,1410,1530,1550,1970,1985,2000,2020,2050,2070):
+        for y in (17,155,185,390,425,700,990,1005,1050,1080,1100,1130,1290,1340,1450):
+            rect = 800<x<1400 and 400<y<1000
+            circular = (x-2020)**2 + (y-1080)**2 < 40**2
+            # Avoid points on the theoretical circle; its chords lie just inside.
+            if abs(math.hypot(x-2020,y-1080)-40) < .1:
+                continue
+            bottom = -220.
+            if 500<x<1540 and y<175:
+                bottom -= 40
+            if 1540<x<1980 and y>1310:
+                bottom += 28*(1-(1490-y)/180)
+            actual=ray_z(triangles,x,y)
+            wanted=[] if rect or circular else [bottom,0.]
+            assert len(actual)==len(wanted) and np.allclose(actual,wanted,atol=.00002,rtol=0),(x,y,actual,wanted)
+    spans=[]
+    for i in [1,2]:
+        ys=design[f"Doorsnede A-A {i} Y"]
+        zs=design[f"Doorsnede A-A {i} Z"]
+        spans.append((round(min(ys)*1000),round(max(ys)*1000)))
+        assert len(ys)==len(zs)>=4 and min(zs)<0 and max(zs)==0
+    assert sorted(spans)==[(0,400),(1000,1490)]
+    print(f"{path.name}: two through-openings, local step and bevel, IFC4 EXPRESS, net {mesh_volume:.9f} m³")
+
+
+def check_custom_notch(path):
+    """A clipped edge opening intersects a finite soffit strip and a stepped custom section."""
+    file=ifcopenshell.open(str(path))
+    logger=ifcopenshell.validate.json_logger()
+    ifcopenshell.validate.validate(str(path),logger,express_rules=True)
+    assert not logger.statements, logger.statements
+    check_serialized_shells(file)
+    slab,=file.by_type("IfcSlab")
+    obj=ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    verts=shape.get_vertices(obj.geometry)*1000
+    triangles=verts[shape.get_faces(obj.geometry)]
+    design=element.get_pset(slab,"OpenPrecast_Ontwerp")
+    section_area=160*230+(1500-160)*(165+140)/2+100*(140+145)/2
+    expected=(section_area*3000-200*160*230+(500-100)*120*20-400*100*25/2)/1e9
+    assert math.isclose(shape.get_volume(obj.geometry),expected,abs_tol=1e-9)
+    assert math.isclose(element.get_pset(slab,"Qto_SlabBaseQuantities")["NetVolume"],expected,abs_tol=1e-9)
+    assert math.isclose(design["Netto projectieoppervlak"],(3000*1600-200*160)/1e6)
+    for x in (10,150,210,599,601,1500,1690,1710,2080,2110,2900):
+        for y in (10,119,121,159,161,210,225,290,319,323,500,1300,1505,1590):
+            low=-20 if 100<x<600 and y<120 else 0.
+            high=230 if y<160 else 165-25*(y-160)/1340 if y<1500 else 140+5*(y-1500)/100
+            if 1700<x<2100 and 220<y<320:
+                high-=25*(y-220)/100
+            expected_z=[] if x<200 and y<160 else [low,high]
+            actual=ray_z(triangles,x,y)
+            assert len(actual)==len(expected_z) and np.allclose(actual,expected_z,atol=.00002,rtol=0),(x,y,actual,expected_z)
+    print(f"{path.name}: net {expected:.9f} m³ after both the edge opening and the remaining underside strip")
+
+
 def check_export(path):
     state = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
     logger = ifcopenshell.validate.json_logger()
@@ -314,6 +400,9 @@ if __name__ == "__main__":
         other = check_export(base / "gallery.ifc")
         for name in ("wedge","step","diagonal","coincident","decimal","reference","gutter","vchannel","cornerChannel","rebate","rebateGallery"):
             check_export(base / (name + ".ifc"))
+        subprocess.run(["node","tests/plaatselijke-details.cjs","--write-fixture",folder],cwd=root,check=True)
+        check_local_details(base/"localDetails.ifc")
+        check_custom_notch(base/"customNotch.ifc")
         if options.source_reference:
             compare_source(options.source_reference, base / "reference.ifc")
         assert original == revision, "Stable identifiers across revisions"

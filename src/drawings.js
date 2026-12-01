@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const number = (value, digits = 2) => value.toLocaleString('nl-NL', { maximumFractionDigits: digits });
+  const number = (value, digits = 2) => value == null ? '—' : value.toLocaleString('nl-NL', { maximumFractionDigits: digits });
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
@@ -76,7 +76,16 @@
     return stations.reduce((nearest,y) => Math.abs(y-requested) < Math.abs(nearest-requested) ? y : nearest);
   }
 
-  function plan(state, model, prefix) {
+  function onOutline([x,y], outline) {
+    return outline.some(([ax,ay],i) => {
+      const [bx,by] = outline[(i+1)%outline.length];
+      const dx=bx-ax, dy=by-ay;
+      const t=((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy);
+      return t >= 0 && t <= 1 && Math.hypot(x-ax-t*dx,y-ay-t*dy) < .0001;
+    });
+  }
+
+  function plan(state, model, prefix, station) {
     const map = fit(model.outline, { x: 117, y: 90, w: 555, h: 265 });
     const { length, depth } = state;
     const slope = referenceDisplay(state) ? 1 : state.slope;
@@ -84,15 +93,20 @@
     const free = map([length, depth]);
     const [leftX, rightX] = model.edgeAtFacade;
     const wallLeft = map([leftX, 0]), wallRight = map([rightX, 0]);
-    const sectionX = map([length / 2, 0])[0];
+    const sectionX = map([station, 0])[0];
     const frontStartX = state.shape === 'chamfer' ? state.cut : 0;
     const contour = model.outline.map(map);
     const def = finishPattern(prefix, state.finish);
-    let drawing = def + polygon(contour, 'pc-concrete');
+    let drawing = def;
+    const holes = model.openingRings;
+    if (holes.length) drawing += '<defs><mask id="' + prefix + '-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="440"><rect width="760" height="440" fill="white"/>' +
+      holes.map(ring=>polygon(ring.map(map),'','fill="black"')).join('') + '</mask></defs><g mask="url(#' + prefix + '-holes)">';
+    drawing += polygon(contour, 'pc-concrete');
     if (def) drawing += polygon(contour, 'pc-surface', 'fill="url(#' + prefix + '-finish)"');
     if (model.upstandOutline?.length) drawing += polygon(model.upstandOutline.map(map), 'pc-curb');
     if (model.rebateOutline?.length) drawing += polygon(model.rebateOutline.map(map), 'pc-rebate', 'data-plan="rebate"');
     if (model.edgeOutline?.length) drawing += polygon(model.edgeOutline.map(map), 'pc-hidden-edge');
+    for (const ring of model.localProfileRings) drawing += polygon(ring.map(map),'pc-local-profile','data-plan="local-profile"');
     if (model.channelOutline?.length) {
       drawing += polygon(model.channelOutline.map(map), 'pc-channel', 'data-plan="channel"');
       if (state.channelProfile === 'v') {
@@ -101,6 +115,10 @@
       }
     }
     if (model.dripOutline?.length) drawing += polygon(model.dripOutline.map(map), 'pc-drip-edge', 'data-plan="drip"');
+    if (state.thicknessMode==='custom') {
+      const shoulders = new Set(state.sectionProfile.slice(1,-1).map(pair=>pair[0]));
+      for (const y of shoulders) drawing += transverseLine(model.outline,y,map,'pc-edge-detail');
+    }
     if (referenceDisplay(state)) {
       for (const feature of model.referenceFeatures) {
         const y = feature.id === 'facade-lip' ? feature.endY : (feature.startY + feature.endY)/2;
@@ -108,8 +126,21 @@
           feature.id === 'facade-lip' ? 'pc-edge-detail' : 'pc-hidden-edge');
       }
     }
-    drawing += line(wallLeft, wallRight, 'pc-facade') +
-      label((wallLeft[0] + wallRight[0]) / 2, wallLeft[1] - 41, 'Gevelzijde · ' + supportNames[state.support]);
+    drawing += line(wallLeft, wallRight, 'pc-facade');
+    if (holes.length) {
+      drawing += '</g>';
+      for (const [i,ring] of holes.entries()) {
+        drawing += polygon(ring.map(map),'pc-void','data-plan="opening"');
+        for (const [j,p] of ring.entries()) {
+          const q=ring[(j+1)%ring.length];
+          if (!onOutline([(p[0]+q[0])/2,(p[1]+q[1])/2],model.outline))
+            drawing += line(map(p),map(q),'pc-opening-edge');
+        }
+        const centre = map(ring.reduce(([x,y],[a,b])=>[x+a/ring.length,y+b/ring.length],[0,0]));
+        drawing += label(centre[0],centre[1]-3,'S'+(i+1),'pc-opening-tag');
+      }
+    }
+    drawing += label((wallLeft[0] + wallRight[0]) / 2, wallLeft[1] - 41, 'Gevelzijde · ' + supportNames[state.support]);
     if (state.railing) {
       drawing += line(map([frontStartX, depth]), free, 'pc-rail');
       for (const pos of model.reservations.railing) drawing += circle(map(pos), 3, 'pc-socket');
@@ -183,30 +214,55 @@
   }
 
   // Section-space Y points down on the sheet. Both axes use one scale per view.
-  function section(state, model, prefix) {
-    const loop = model.sectionRing.map(([y,z]) => [y,-z]);
+  function section(state, model, prefix, x) {
+    const loops = model.sectionAt(x).map(ring=>ring.map(([y,z]) => [y,-z]));
+    const points = loops.flat();
     const reference = state.thicknessMode === 'reference';
     const profiled = state.edgeProfile !== 'none' && Boolean(state.edgeProfile);
     const cutDetails = hasChannel(state) || state.dripGroove || state.facadeRebate;
-    const detailed = reference || profiled || cutDetails;
-    const map = fit(loop, detailed ? {x:110,y:59,w:540,h:118} : {x:110,y:120,w:540,h:170});
-    const near = sectionEnd(loop,0), far = sectionEnd(loop,state.depth);
-    const deepest = Math.max(...loop.map(p => p[1]));
+    const local = state.localProfiles.filter(p=>x>=p.startX && (x<p.endX || x===state.length && x===p.endX));
+    const ends = points.length ? [sectionEnd(points,0),sectionEnd(points,state.depth)] : [];
+    const complete = loops.length===1 && Math.abs(ends[0].top[0])<1e-6 && Math.abs(ends[1].top[0]-state.depth)<1e-6;
+    const originalDetail = complete && !local.length && (reference || profiled || cutDetails);
+    const detailed = originalDetail || local.length>0;
+    const map = fit([...points,[0,0],[state.depth,0]], detailed ? {x:110,y:59,w:540,h:118} : {x:110,y:120,w:540,h:170});
+    const deepest = points.length ? Math.max(...points.map(p => p[1])) : 0;
+    const sectionSvg = document.getElementById('section-view');
+    const [ox,oy] = map([0,0]);
+    Object.assign(sectionSvg.dataset,{sectionX:x,sectionScale:map([1,0])[0]-ox,sectionOriginX:ox,sectionOriginY:oy});
+    if (!points.length) return label(380,200,'Op deze snijpositie ligt geen beton.');
     const hatch = prefix + '-hatch';
     let drawing = '<defs><pattern id="' + hatch + '" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-3 3l6 -6 M0 12l12 -12 M9 15l6 -6" class="pc-hatch"/></pattern></defs>' +
-      concreteSection(loop, map, hatch, 'whole');
-    drawing += dimension(map(near.top), map(near.bottom), 38, number(model.endThicknessMm[0])) +
-      dimension(map(far.top), map(far.bottom), -52, number(model.endThicknessMm[1])) +
-      dimension(map([0, deepest]), map([state.depth, deepest]), 28, number(state.depth));
-    const a = map(near.top), b = map(far.top);
-    drawing += label(a[0], a[1] - 14, 'Gevelzijde', 'pc-tag', 'start') +
-      label(b[0], b[1] - 14, 'Vrije rand', 'pc-tag', 'end');
-    const fall = 'Loopvlak ' + number(reference ? 1 : state.slope) + '% · verval ' + number(model.dropMm) + ' mm';
+      loops.map(loop => concreteSection(loop, map, hatch, 'whole')).join('');
+    for (const [i,end] of ends.entries()) {
+      const a = map(end.top);
+      drawing += dimension(a,map(end.bottom),i ? -52 : 38,number(end.bottom[1]-end.top[1]));
+      drawing += label(a[0],a[1]-14,i ? 'Richting vrije rand' : 'Richting gevel','pc-tag',i ? 'end':'start');
+    }
+    drawing += dimension(map([ends[0].top[0],deepest]),map([ends[1].top[0],deepest]),28,number(ends[1].top[0]-ends[0].top[0]));
+    const fall = state.thicknessMode==='custom' ? 'Ingemeten bovenzijde · vlakke onderzijde' :
+      'Loopvlak ' + number(reference ? 1 : state.slope) + '% · verval ' + number(model.dropMm) + ' mm';
     drawing += label(380, detailed ? 23 : 56, fall);
 
-    if (reference) drawing += referenceDetails(state, model, loop, hatch);
-    else if (cutDetails) drawing += recessDetails(state, model, loop, hatch, profiled);
-    else if (profiled) drawing += edgeDetail(state, model, loop, hatch);
+    const loop = loops[0];
+    if (originalDetail) {
+      if (reference) drawing += referenceDetails(state,model,loop,hatch);
+      else if (cutDetails) drawing += recessDetails(state,model,loop,hatch,profiled);
+      else drawing += edgeDetail(state,model,loop,hatch);
+    } else if (local.length) {
+      local.forEach((p,i) => {
+        const facade = p.side==='facade';
+        const from = facade ? (p.inset??0) : state.depth-(p.inset??0)-p.width;
+        const margin = p.width*.25;
+        const rings = loops.map(r=>clipAt(clipAt(r,0,from-margin,false),0,from+p.width+margin,true)).filter(r=>r.length>=3);
+        if (!rings.length) return;
+        const colWidth = 580 / local.length, left=90+i*colWidth;
+        const zoom = fit(rings.flat(),{x:left+10,y:242,w:colWidth-24,h:93});
+        drawing += rings.map(r=>concreteSection(r,zoom,hatch,'local')).join('') +
+          label(left+colWidth/2,221,'R'+(state.localProfiles.indexOf(p)+1)+' · '+sideNames[p.side]) +
+          label(left+colWidth/2,361,number(p.width)+' × '+number(p.height)+' mm');
+      });
+    }
     return drawing;
   }
 
@@ -329,6 +385,70 @@
     return false;
   }
 
+  // Within a Y band, a hole or a local shoulder can hide a face in the
+  // neighbouring X cell. Compare depths where convex face projections overlap.
+  function orderBand(faces) {
+    if (faces.length < 2) return faces;
+    const records = faces.map(face => {
+      const points=face.projected, a=points[0];
+      let normal;
+      for (let i=1;i<points.length-1;i++) {
+        const b=points[i], c=points[i+1];
+        const u=b.map((value,k)=>value-a[k]), v=c.map((value,k)=>value-a[k]);
+        const nz=u[0]*v[1]-u[1]*v[0];
+        if (Math.abs(nz)>1e-8) {
+          normal=[(u[1]*v[2]-u[2]*v[1])/nz,(u[2]*v[0]-u[0]*v[2])/nz,Math.sign(nz)];
+          break;
+        }
+      }
+      const xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
+      return {face,points,normal,minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),
+        maxY:Math.max(...ys),before:0,after:[]};
+    }).sort((a,b)=>a.minX-b.minX);
+    function overlap(a,b) {
+      let loop=a.points;
+      for (let i=0;i<b.points.length && loop.length;i++) {
+        const p=b.points[i], q=b.points[(i+1)%b.points.length];
+        const cross=v=>b.normal[2]*((q[0]-p[0])*(v[1]-p[1])-(q[1]-p[1])*(v[0]-p[0]));
+        const next=[];
+        for (let j=0;j<loop.length;j++) {
+          const u=loop[j], v=loop[(j+1)%loop.length], cu=cross(u), cv=cross(v);
+          if (cu>=0) next.push(u);
+          if ((cu<0)!==(cv<0)) {
+            const t=cu/(cu-cv);
+            next.push([u[0]+t*(v[0]-u[0]),u[1]+t*(v[1]-u[1])]);
+          }
+        }
+        loop=next;
+      }
+      let area=0;
+      for (let i=1;i<loop.length-1;i++) area+=(loop[i][0]-loop[0][0])*(loop[i+1][1]-loop[0][1])-
+        (loop[i][1]-loop[0][1])*(loop[i+1][0]-loop[0][0]);
+      return Math.abs(area)>1e-7 ? loop.reduce(([x,y],p)=>[x+p[0]/loop.length,y+p[1]/loop.length],[0,0]) : null;
+    }
+    const depth=(r,p)=>r.points[0][2]-r.normal[0]*(p[0]-r.points[0][0])-r.normal[1]*(p[1]-r.points[0][1]);
+    for (let i=0;i<records.length;i++) {
+      const a=records[i];
+      for (let j=i+1;j<records.length;j++) {
+        const b=records[j];
+        if (b.minX>=a.maxX) break;
+        if (!a.normal || !b.normal || b.minY>=a.maxY || a.minY>=b.maxY) continue;
+        const p=overlap(a,b);
+        if (!p) continue;
+        const delta=depth(a,p)-depth(b,p);
+        if (Math.abs(delta)<1e-7) continue;
+        const [back,front]=delta<0?[a,b]:[b,a];
+        back.after.push(front);
+        front.before++;
+      }
+    }
+    const queue=records.filter(r=>!r.before);
+    for (let i=0;i<queue.length;i++) {
+      for (const front of queue[i].after) if (--front.before===0) queue.push(front);
+    }
+    return [...queue,...records.filter(r=>r.before>0)].map(r=>r.face);
+  }
+
   function draw3D() {
     if (!activeModel) return;
     const cosYaw = Math.cos(camera.yaw), sinYaw = Math.sin(camera.yaw);
@@ -368,8 +488,16 @@
     // surfaces of one band only meet at edges. Where bands overlap on screen,
     // a sight ray crosses them in Y order, with a step wall at the shared station.
     const towardIncreasingY = cosPitch * cosYaw;
-    const visible = faces.filter(f => f.facing > 1e-8)
+    let visible = faces.filter(f => f.facing > 1e-8)
       .sort((a, b) => (a.bandCentreY - b.bandCentreY) * towardIncreasingY);
+    if (activeModel.openingRings.length || activeModel.localProfileRings.length) {
+      const bands=new Map();
+      for (const face of visible) {
+        if (!bands.has(face.bandCentreY)) bands.set(face.bandCentreY,[]);
+        bands.get(face.bandCentreY).push(face);
+      }
+      visible=Array.from(bands.values()).flatMap(orderBand);
+    }
     const solids = visible.map(f => {
       const light = 27 + 40 * (1 - f.light) / 2;
       const corners = f.projected.map(map);
@@ -428,11 +556,13 @@
   }
 
   const typeName = state => state['element-type'] === 'gallery' ? 'Galerijplaat' : 'Balkonplaat';
-  function legend(state, view) {
+  function legend(state, view, station) {
     if (view === 'iso') return '<span>Slepen of pijltjestoetsen om te draaien</span><span>Shift + slepen om te schuiven</span><span>Home herstelt de kijkrichting</span>';
-    if (view === 'section') return '<span>A–A · X = ' + number(state.length / 2, 1) + ' mm</span><span>Y = 0 aan gevel · Z = 0 op doorgetrokken loopvlak aan gevel</span>' +
-      (referenceDisplay(state) || state.edgeProfile && state.edgeProfile !== 'none' || hasChannel(state) || state.dripGroove || state.facadeRebate ? '<span>Details afzonderlijk vergroot</span>' : '');
+    if (view === 'section') return '<span>A–A · X = ' + number(station, 1) + ' mm</span><span>Y = 0 aan gevel · ' +
+      (state.thicknessMode==='custom' ? 'Z = 0 op vlakke onderzijde' : 'Z = 0 op doorgetrokken loopvlak aan gevel') + '</span>';
     let items = '<span><i class="pc-key facade"></i>Gevelrand</span>';
+    if (state.openings.length) items += '<span>S = doorgaande sparing</span>';
+    if (state.localProfiles.length) items += '<span><i class="pc-key underside"></i>Plaatselijk randprofiel</span>';
     if (state.facadeRebate) items += '<span><i class="pc-key rebate"></i>Gevelsponning bovenzijde</span>';
     if (referenceDisplay(state) || state.edgeProfile && state.edgeProfile !== 'none') items += '<span><i class="pc-key underside"></i>Profiel onderzijde</span>';
     if (hasChannel(state)) items += '<span><i class="pc-key channel"></i>Langsgoot bovenzijde</span>';
@@ -442,7 +572,7 @@
     return items;
   }
 
-  function sheet(state, model, planDrawing, sectionDrawing, drainWarning) {
+  function sheet(state, model, planDrawing, sectionDrawing, drainWarning, station) {
     const row = (name, value) => '<div><dt>' + escape(name) + '</dt><dd>' + escape(value) + '</dd></div>';
     const figure = (title, content, notes) =>
       '<figure><figcaption>' + escape(title) + '</figcaption><svg viewBox="0 0 760 440" class="pc-drawing" role="img" aria-label="' +
@@ -456,11 +586,11 @@
       ['Lengte × diepte', [state.length, state.depth].map(n => number(n)).join(' × ') + ' mm'],
       ['Contour', contour], ['Gevelopstand (b × h)', state.upstand ? number(state.upstandWidth) + ' × ' + number(state.upstandHeight) + ' mm' : 'Geen'],
       ['Afwerking loopvlak', finishNames[state.finish]], ['Oplegprincipe', supportNames[state.support]], ['Producentprofiel', supplier],
-      ['Oppervlak in plan', number(model.areaM2, 3) + ' m²'], ['Betonvolume', number(model.volumeM3, 4) + ' m³'],
+      ['Netto oppervlak in plan', number(model.netAreaM2, 3) + ' m²'], ['Betonvolume', number(model.volumeM3, 4) + ' m³'],
       ['Indicatieve massa', number(model.massKg, 1) + ' kg bij ' + number(state.density) + ' kg/m³']
     ];
     const reference = referenceDisplay(state);
-    const modeLabel = reference ? 'Hi-Con-referentiedoorsnede' : state.thicknessMode === 'linear' ? 'Lineair' : 'Constant';
+    const modeLabel = reference ? 'Hi-Con-referentiedoorsnede' : state.thicknessMode === 'custom' ? 'Ingemeten bovenzijde' : state.thicknessMode === 'linear' ? 'Lineair' : 'Constant';
     const base = model.baseThicknessMm;
     const thicknessText = reference ? modeLabel : modeLabel + ' · ' + number(base[0]) + ' / ' + number(base[1]) + ' mm';
     let edgeText = 'Geen';
@@ -469,7 +599,13 @@
       edgeText = edgeNames[state.edgeProfile] + ' · ' + sideNames[state.edgeSide] + ' · ' + number(state.edgeWidth) + ' × ' + number(state.edgeDrop) + ' mm';
     }
     fields.push([reference ? 'Dikteverloop' : 'Basisdikte gevel / vrij', thicknessText], ['Randdetail', edgeText],
-      ['Totale dikte gevel / vrij', model.endThicknessMm.map(n=>number(n)).join(' / ') + ' mm']);
+      ['Dikte gevel / vrij bij midden', model.endThicknessMm.map(n=>number(n)).join(' / ') + ' mm']);
+    state.openings.forEach((o,i) => fields.push(['S'+(i+1)+' · hart X / Y',number(o.x)+' / '+number(o.y)+' mm · '+
+      (o.kind==='round' ? 'Ø '+number(o.diameter) : number(o.width)+' × '+number(o.depth))+' mm']));
+    state.localProfiles.forEach((p,i)=>fields.push(['R'+(i+1)+' · '+sideNames[p.side],
+      'X '+number(p.startX)+'–'+number(p.endX)+' · '+(p.operation==='add' ? 'verdikking':'uitsparing')+
+      ' '+(p.face==='top'?'boven':'onder')+' · '+(p.profile==='step' ? 'recht':'verlopend')+' '+number(p.width)+' × '+number(p.height)+
+      ' mm · randafstand '+number(p.inset??0)+' mm'+(p.reverse ? ' · maximum aan plaatzijde':'' )]));
     if (state.facadeRebate) fields.push(['Gevelsponning (b × d)', number(state.rebateWidth) + ' × ' + number(state.rebateDepth) + ' mm']);
     const planKeys = [hasChannel(state) ? 'ingekleurde strook = langsgoot' : '',
       state.facadeRebate ? 'grijze strook aan gevel = sponning' : '',
@@ -492,18 +628,19 @@
       '</h1></div><div><strong>Concept-elementtekening</strong><p>' + escape(state.storey || 'Bouwlaag onbekend') +
       ' · maten in mm</p></div></header><div class="pc-sheet-figures">' +
       figure('Bovenaanzicht', planDrawing, planKeys || 'A–A geeft de plaats van de doorsnede aan.') +
-      figure('Doorsnede A–A', sectionDrawing, 'X = ' + number(state.length / 2, 1) + ' mm vanaf links. Y = 0 aan gevel. Z = 0 op het doorgetrokken loopvlak aan de gevel.') +
+      figure('Doorsnede A–A', sectionDrawing, 'X = ' + number(station, 1) + ' mm vanaf links. Y = 0 aan gevel. Z = 0 op ' +
+        (state.thicknessMode==='custom' ? 'de vlakke onderzijde.' : 'het doorgetrokken loopvlak aan de gevel.')) +
       '</div><dl>' + fields.map(([key, value]) => row(key, value)).join('') +
       '</dl>' + positionNote + (drainWarning ? '<p class="pc-print-detail"><strong>' + escape(drainWarning) + '</strong></p>' : '') +
       profileNote + '<footer><strong>Open voor engineering</strong> · wapening, opleg- en ankerdetails, hijspunten en posities van de instortdelen.</footer>';
   }
 
-  function render(state, model, view = 'plan') {
+  function render(state, model, view = 'plan', station = state.length/2) {
     const planSvg = document.getElementById('plan-view');
     const sectionSvg = document.getElementById('section-view');
     const isoSvg = document.getElementById('iso-view');
-    const planDrawing = plan(state, model, 'pc-plan');
-    const sectionDrawing = section(state, model, 'pc-section');
+    const planDrawing = plan(state, model, 'pc-plan', station);
+    const sectionDrawing = section(state, model, 'pc-section',station);
     for (const [key, svg] of [['plan', planSvg], ['section', sectionSvg], ['iso', isoSvg]]) {
       svg.classList.add('pc-drawing');
       svg.toggleAttribute('hidden', key !== view);
@@ -515,13 +652,14 @@
     if (view === 'iso') draw3D();
     const key = document.getElementById('legend');
     key.hidden = false;
-    key.innerHTML = legend(state, view);
-    const drainWarning = model.lowLipWarningMm == null ? '' :
+    key.innerHTML = legend(state, view, station);
+    const lipWarning = model.lowLipWarningMm == null ? '' :
       'Let op, de buitenlip van de goot ligt ' + number(model.lowLipWarningMm,4) + ' mm lager dan het HWA-punt. Water kan over de lip aflopen.';
+    const drainWarning = [lipWarning,...model.reservationWarnings].filter(Boolean).join(' ');
     const warning = document.getElementById('drain-warning');
     if (warning.textContent !== drainWarning) warning.textContent = drainWarning;
     document.getElementById('print-sheet').innerHTML = sheet(state, model,
-      planDrawing.replaceAll('pc-plan-finish', 'pc-paper-finish'), sectionDrawing.replaceAll('pc-section-hatch', 'pc-paper-hatch'), drainWarning);
+      planDrawing.replaceAll('pc-plan-', 'pc-paper-'), sectionDrawing.replaceAll('pc-section-hatch', 'pc-paper-hatch'), drainWarning, station);
   }
 
   window.PrecastDrawings = Object.freeze({render, resetOrbit});

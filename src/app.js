@@ -2,6 +2,7 @@
   'use strict';
   const get = id => document.getElementById(id);
   const fields = Object.keys(PrecastProject.defaults);
+  const isDetail = key => PrecastDetailEditor.kinds.includes(key);
   const typeNames = {balcony:'Balkonplaat', gallery:'Galerijplaat'};
   const drainageFields = ['channelProfile','channelWidth','channelDepth','channelInset','dripGroove','dripWidth','dripDepth','dripInset'];
   const rebateFields = ['facadeRebate','rebateWidth','rebateDepth'];
@@ -27,6 +28,7 @@
 
   function rawInputs(keys) {
     return Object.fromEntries(keys.map(key => {
+      if (isDetail(key)) return [key,PrecastDetailEditor.read(key,false)];
       const control = get(key);
       return [key,control.type === 'checkbox' ? control.checked : control.value];
     }));
@@ -49,7 +51,8 @@
   }
 
   function sameInputs(a, b) {
-    return a.manualProfile === b.manualProfile && fields.every(key => a.inputs[key] === b.inputs[key]);
+    return a && a.manualProfile === b.manualProfile && fields.every(key => isDetail(key)
+      ? JSON.stringify(a.inputs[key]) === JSON.stringify(b.inputs[key]) : a.inputs[key] === b.inputs[key]);
   }
 
   function recordEdit(field) {
@@ -91,7 +94,17 @@
 
   function readControls() {
     return Object.fromEntries(fields.map(key => {
+      if (isDetail(key)) return [key,PrecastDetailEditor.read(key,true)];
       const control = get(key);
+      if (key === 'sectionProfile') {
+        const lines = control.value.trim().split(/\r?\n/).filter(line=>line.trim());
+        const points = lines.map(line=>line.split(';').map(cell=>{
+          const value=cell.trim().replace(',','.');
+          return value ? Number(value) : NaN;
+        }));
+        const incomplete = points.some(p=>p.length !== 2 || !p.every(Number.isFinite));
+        return [key,get('thicknessMode').value !== 'custom' && incomplete ? [] : points];
+      }
       if (control.type === 'number') return [key,control.valueAsNumber];
       if (control.type === 'checkbox') return [key,control.checked];
       return [key,control.value];
@@ -100,7 +113,15 @@
 
   function setControls(state, keys = fields) {
     for (const key of keys) {
+      if (isDetail(key)) {
+        PrecastDetailEditor.write(key,state[key]);
+        continue;
+      }
       const control = get(key);
+      if (key === 'sectionProfile' && Array.isArray(state[key])) {
+        control.value = state[key].map(pair=>pair.join(';')).join('\n');
+        continue;
+      }
       if (control.type === 'checkbox') control.checked = state[key];
       else control.value = state[key];
     }
@@ -123,13 +144,14 @@
     else link.removeAttribute('href');
   }
 
-  const format = (value, digits) => value.toLocaleString('nl-NL', {
+  const format = (value, digits) => value == null ? '—' : value.toLocaleString('nl-NL', {
     minimumFractionDigits:digits, maximumFractionDigits:digits
   });
 
   function handleInvalid(message) {
     currentModel = null;
     get('cutout-row').hidden = true;
+    get('opening-volume-row').hidden = get('local-volume-row').hidden = true;
     get('drain-coordinates').hidden = true;
     get('drain-warning').textContent = '';
     for (const id of ['area-value','volume-value','mass-value','drop-value','drawing-size','end-values']) get(id).textContent = '—';
@@ -146,12 +168,15 @@
   function refresh() {
     const state = readControls();
     const reference = state.thicknessMode === 'reference';
+    const custom = state.thicknessMode === 'custom';
     get('free-field').hidden = state.thicknessMode !== 'linear';
-    get('thickness-fields').hidden = reference;
+    get('thickness-fields').hidden = reference || custom;
+    get('custom-fields').hidden = !custom;
     get('thickness-label').textContent = state.thicknessMode === 'linear' ? 'Bij gevel (mm)' : 'Plaatdikte (mm)';
     get('reference-note').hidden = !reference;
     get('edge-fields').hidden = state.edgeProfile === 'none';
-    for (const id of ['depth','slope','edgeProfile','upstand','channelProfile','dripGroove','facadeRebate']) get(id).disabled = reference;
+    get('depth').disabled = reference;
+    for (const id of ['slope','edgeProfile','upstand','channelProfile','dripGroove','facadeRebate']) get(id).disabled = reference || custom;
     get('rebate-fields').hidden = !state.facadeRebate;
     get('drainage-reference').hidden = !reference;
     get('channel-fields').hidden = state.channelProfile === 'none';
@@ -167,10 +192,14 @@
     currentModel = model;
     get('invalid').hidden = true;
     for (const id of ['print-drawing','save-project','export-ifc']) get(id).disabled = false;
-    get('area-value').textContent = format(model.areaM2, 2) + ' m²';
+    get('area-value').textContent = format(model.netAreaM2, 2) + ' m²';
     get('volume-value').textContent = format(model.volumeM3, 3) + ' m³';
     get('cutout-row').hidden = state.channelProfile === 'none' && !state.dripGroove && !state.facadeRebate;
     get('cutout-value').textContent = format((model.channelVolumeM3 + model.dripVolumeM3 + model.rebateVolumeM3) * 1000, 3) + ' L';
+    get('opening-volume-row').hidden = !state.openings.length;
+    get('opening-volume').textContent = format(model.openingVolumeM3*1000,3)+' L';
+    get('local-volume-row').hidden = !state.localProfiles.length;
+    get('local-volume').textContent = format(model.localProfileVolumeM3*1000,3)+' L';
     const outlet = model.reservations.drain;
     get('drain-coordinates').hidden = !outlet;
     if (outlet) {
@@ -182,7 +211,7 @@
     get('end-values').textContent = model.endThicknessMm.map(n => format(n,1)).join(' / ') + ' mm';
     get('drawing-size').textContent = [state.length,state.depth].map(n => format(n,0)).join(' × ') + ' mm';
     refreshProfile(state, model);
-    PrecastDrawings.render(model.state, model, view);
+    redraw();
     return true;
   }
 
@@ -225,10 +254,20 @@
     importNumber++;
     changed = true;
     if (event.target.id === 'thicknessMode') {
-      if (get('thicknessMode').value === 'reference') {
+      const mode = get('thicknessMode').value;
+      if (mode === 'reference' || mode === 'custom') {
         // Keep raw inputs so an unfinished edit can also be resumed.
-        manualProfile = rawInputs(profileFields);
-        setControls(referenceSettings, Object.keys(referenceSettings));
+        if (!manualProfile) manualProfile = rawInputs(profileFields);
+        if (mode === 'reference') setControls(referenceSettings, Object.keys(referenceSettings));
+        else {
+          setControls(manualProfile,profileFields);
+          const settings = {slope:0, edgeProfile:'none', upstand:false, channelProfile:'none', dripGroove:false, facadeRebate:false};
+          setControls(settings,Object.keys(settings));
+          if (!get('sectionProfile').value.trim()) {
+            const t = get('thickness').value || 180;
+            get('sectionProfile').value = '0;' + t + '\n' + get('depth').value + ';' + t;
+          }
+        }
       } else if (manualProfile) {
         setControls(manualProfile, profileFields);
         manualProfile = null;
@@ -269,8 +308,27 @@
     get('view-caption').textContent = next === 'iso'
       ? 'Slepen of pijltjestoetsen draait het model. Houd Shift ingedrukt om te schuiven. Home herstelt de kijkrichting.'
       : (next === 'plan' ? 'Maten in mm. ' : 'Doorsnede A–A. ') + 'Sleep of gebruik de pijltjestoetsen om te schuiven.';
-    if (currentModel) PrecastDrawings.render(currentModel.state, currentModel, next);
+    get('section-station').hidden = next === 'iso';
+    redraw();
   }
+
+  function redraw() {
+    if (!currentModel) return;
+    const field = get('section-x');
+    const length = currentModel.state.length;
+    field.max = length;
+    field.placeholder = 'Midden';
+    const x = field.value === '' ? length / 2 : field.valueAsNumber;
+    if (field.validity.badInput || !Number.isFinite(x) || x < 0 || x > length) {
+      field.setAttribute('aria-invalid','true');
+      get('section-position-message').textContent = 'Snede buiten de plaat. Vul een X tussen 0 en ' + length + ' mm in. De tekening toont het midden.';
+    } else {
+      field.removeAttribute('aria-invalid');
+      get('section-position-message').textContent = '';
+    }
+    PrecastDrawings.render(currentModel.state,currentModel,view,field.hasAttribute('aria-invalid') ? length/2 : x);
+  }
+  get('section-x').addEventListener('input',redraw);
 
   function download(contents, suggestedName, mime) {
     const link = document.createElement('a');
@@ -332,6 +390,7 @@
     }
   }
 
+  PrecastDetailEditor.bind(updateField);
   get('parameters').addEventListener('input', updateField);
   get('parameters').addEventListener('submit', event => event.preventDefault());
   get('supplier').addEventListener('input', updateField);
@@ -399,6 +458,7 @@
     identity = PrecastIFC.newIdentity();
     projectName = '';
     changed = false;
+    get('section-x').value = '';
     setControls(PrecastTemplates.selected());
     PrecastViewport.reset();
     refresh(); setView('iso'); remember(true);
@@ -408,12 +468,18 @@
   });
 
   function hasInputs(values, keys) {
-    return values && keys.every(key => typeof values[key] === (get(key).type === 'checkbox' ? 'boolean' : 'string'));
+    return values && keys.every(key => isDetail(key)
+      ? Array.isArray(values[key]) && values[key].every(item=>item && typeof item === 'object')
+      : typeof values[key] === (get(key).type === 'checkbox' ? 'boolean' : 'string'));
   }
 
   function restore(content, loaded = PrecastProject.decode(content, PrecastIFC.newIdentity)) {
     const record = JSON.parse(content);
     const backup = record.manualProfile;
+    if (record.schema !== PrecastProject.schema && record.unfinished && typeof record.unfinished === 'object') {
+      for (const key of PrecastDetailEditor.kinds) record.unfinished[key] = [];
+      record.unfinished.sectionProfile = '';
+    }
     const migrationFields = [];
     if (record.schema === 'open-precast-concrete-studio/0.3') {
       migrationFields.push(...drainageFields);
@@ -430,6 +496,7 @@
     projectName = loaded.name;
     validProject = PrecastProject.encode(loaded.state, identity, projectName);
     manualProfile = hasInputs(backup,profileFields) ? backup : null;
+    get('section-x').value = '';
     setControls(hasInputs(record.unfinished,fields) ? record.unfinished : loaded.state);
     PrecastViewport.reset();
     refresh();

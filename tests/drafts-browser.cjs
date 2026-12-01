@@ -2,7 +2,47 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
+async function checkVersionSixDraft(browser, url) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(url);
+    const old = await page.evaluate(() => JSON.parse(PrecastDrafts.entries()[0].content));
+    old.schema = 'open-precast-concrete-studio/0.5'; // Desktop release 0.6.0
+    Object.assign(old.element,{mark:'OUD-06',length:3010});
+    for (const key of ['openings','localProfiles','sectionProfile']) delete old.element[key];
+    const bytes = JSON.stringify(old);
+    const oldKey = 'openaec.precast.drafts.v2.baseline';
+    await page.evaluate(([key,content])=>{
+      localStorage.clear(); sessionStorage.clear();
+      localStorage.setItem(key,JSON.stringify({savedAt:1,content}));
+      localStorage.setItem('openaec.precast.activeDraft.v2',key);
+    },[oldKey,bytes]);
+    await page.reload();
+    assert.equal(await page.locator('#mark').inputValue(),'OUD-06');
+    await page.locator('#mark').fill('NIEUW-07');
+    await page.locator('#add-opening').click();
+    // On a restart, the earlier release updates only its own active slot.
+    const edited = JSON.stringify({...old,element:{...old.element,mark:'OUD-BEWERKT',length:4030}});
+    await page.evaluate(([key,content])=>{
+      sessionStorage.clear();
+      localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),content}));
+      localStorage.setItem('openaec.precast.activeDraft.v2',key);
+    },[oldKey,edited]);
+    await page.reload();
+    assert.equal(await page.locator('#mark').inputValue(),'NIEUW-07');
+    assert.equal(await page.locator('[data-detail="openings"]').count(),1);
+    await page.locator('#drafts summary').click();
+    await page.locator('#draft-list').selectOption(oldKey);
+    await page.locator('#restore-draft').click();
+    assert.equal(await page.locator('#length').inputValue(),'4030');
+    assert.equal(await page.locator('[data-detail="openings"]').count(),0);
+    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).content,oldKey),edited);
+  } finally { await context.close(); }
+}
+
 module.exports = async function checkDrafts(browser, url, directory) {
+  await checkVersionSixDraft(browser,url);
   const context = await browser.newContext();
   try {
     const page = await context.newPage();

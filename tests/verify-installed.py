@@ -283,6 +283,58 @@ def check_feedback(page, pid, folder):
         page.context.unroute("**/*", intercept)
 
 
+def check_local_feature_export(page, pid, folder):
+    """Measure the native IFC of BP-S01 with both a through-opening and a finite edge thickening."""
+    page.locator("#add-opening").click()
+    opening = page.locator('[data-detail="openings"]')
+    opening.locator('[data-key="kind"]').select_option("rect")
+    for key,value in {"x":1100,"y":900,"width":600,"depth":400}.items():
+        opening.locator(f'[data-key="{key}"]').fill(str(value))
+    page.locator("#add-local-profile").click()
+    profile = page.locator('[data-detail="localProfiles"]')
+    for key,value in {"side":"free","face":"bottom","operation":"add","profile":"step"}.items():
+        profile.locator(f'[data-key="{key}"]').select_option(value)
+    for key,value in {"startX":800,"endX":1600,"width":100,"height":40,"inset":0}.items():
+        profile.locator(f'[data-key="{key}"]').fill(str(value))
+    page.locator('[data-view="section"]').click()
+    page.locator("#section-x").fill("1100")
+    svg = page.locator("#section-view")
+    assert float(svg.get_attribute("data-section-x")) == 1100
+    spans = svg.evaluate("""svg => Array.from(svg.querySelectorAll('polygon[data-section="whole"]'), p => {
+        const ys = Array.from(p.points, pt => (pt.x-Number(svg.dataset.sectionOriginX))/Number(svg.dataset.sectionScale));
+        return [Math.round(Math.min(...ys)), Math.round(Math.max(...ys))];
+    }).sort((a,b) => a[0]-b[0])""")
+    assert spans == [[0,700],[1100,1800]], spans
+
+    # The base tapers 180→120 mm over Y=1800. The rectangular opening
+    # lies beyond the facade rebate and has mean thickness 150 mm at its centre.
+    opening_deduction = 600*400*(180-(180-120)*900/1800)/1e9
+    local_addition = (1600-800)*100*40/1e9
+    expected = .90048-opening_deduction+local_addition
+    assert page.locator("#volume-value").inner_text() == "0,868 m³"
+    target = folder / "BP-S01-sparing-en-randprofiel.ifc"
+    page.locator("#export-ifc").click()
+    save_dialog(pid,target)
+    page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
+    model = ifcopenshell.open(str(target))
+    slab, = model.by_type("IfcSlab")
+    assert model.schema=="IFC4" and slab.Tag=="BP-S01"
+    obj = ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(),slab)
+    mesh_volume = shape.get_volume(obj.geometry)
+    quantities = element.get_pset(slab,"Qto_SlabBaseQuantities")
+    design = element.get_pset(slab,"OpenPrecast_Ontwerp")
+    assert design["Aantal sparingen"]==design["Aantal plaatselijke randprofielen"]==1
+    assert math.isclose(design["Netto projectieoppervlak"],(3200*1800-600*400)/1e6,abs_tol=1e-9)
+    assert math.isclose(mesh_volume,expected,abs_tol=1e-9), (mesh_volume,expected)
+    assert math.isclose(quantities["NetVolume"],expected,abs_tol=1e-9)
+    print(f"Windows {target.name}: opening -{opening_deduction:.6f}, edge +{local_addition:.6f}, "
+          f"mesh and IFC NetVolume {mesh_volume:.6f} m3",flush=True)
+    page.locator("#section-x").fill("")
+    for row in [opening,profile]:
+        row.locator("button[data-remove]").click()
+        assert row.count()==0
+
+
 def check_design_controls(page, pid, folder):
     def button(name):
         return page.locator("#" + name)
@@ -301,6 +353,9 @@ def check_design_controls(page, pid, folder):
     button("redo-edit").click()
     assert button("rebateDepth").input_value() == "45"
     button("undo-edit").click()
+    assert button("volume-value").inner_text() == "0,900 m³"
+
+    check_local_feature_export(page,pid,folder)
     assert button("volume-value").inner_text() == "0,900 m³"
 
     for view in ["plan", "section", "iso"]:
@@ -410,16 +465,21 @@ def exercise(executable, folder, profile, phase):
             if audit_buttons:
                 page.locator("#iso-view polygon").first.wait_for()
                 page.evaluate("""() => {
-                    const key = button => button.id || (button.dataset.view && 'view-' + button.dataset.view);
-                    const buttons = Array.from(document.querySelectorAll('button'), key);
-                    if (buttons.some(id => !id) || new Set(buttons).size !== buttons.length)
+                    const key = button => button.hasAttribute('data-remove')
+                        ? 'remove-' + button.closest('[data-detail]').dataset.detail
+                        : button.id || (button.dataset.view && 'view-' + button.dataset.view);
+                    const initial = Array.from(document.querySelectorAll('button'), key);
+                    if (initial.some(id => !id) || new Set(initial).size !== initial.length)
                         throw new Error('Each button needs a distinct ID or view name for the Windows interaction test.');
+                    const buttons = new Set(initial);
+                    const observe = () => document.querySelectorAll('button').forEach(button => buttons.add(key(button)));
+                    new MutationObserver(observe).observe(document.body,{subtree:true,childList:true});
                     const clicked = new Set();
                     document.addEventListener('click', event => {
                         const button = event.target.closest('button');
                         if (button && event.isTrusted) clicked.add(key(button));
                     }, true);
-                    window.buttonCoverage = () => ({buttons, clicked:[...clicked]});
+                    window.buttonCoverage = () => ({buttons:[...buttons], clicked:[...clicked]});
                 }""")
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
@@ -558,8 +618,8 @@ def main():
             controls = folder / "knopproef"
             controls.mkdir()
             design_test = exercise(executable, controls, folder / "controls-profile", "controls")
-            buttons = set(drawing_test["buttons"])
-            assert buttons == set(design_test["buttons"])
+            buttons = set(drawing_test["buttons"]) | set(design_test["buttons"])
+            assert {"add-opening","add-local-profile","remove-openings","remove-localProfiles"} <= buttons
             clicked = set(drawing_test["clicked"]) | set(design_test["clicked"])
             assert buttons == clicked, f"Buttons missing from the installed app test: {sorted(buttons - clicked)}"
             (controls / "knoppen.json").write_text(json.dumps(

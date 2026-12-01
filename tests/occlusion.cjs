@@ -88,7 +88,12 @@ async function main() {
       {...project.defaults,depth:1800,thicknessMode:'linear',freeThickness:120,
         edgeProfile:'bevel',edgeSide:'facade',edgeWidth:500,edgeDrop:60,
         facadeRebate:true,rebateWidth:120,rebateDepth:30},
-      project.decode(JSON.stringify(require('../examples/BP-P01.opc.json'))).state
+      project.decode(JSON.stringify(require('../examples/BP-P01.opc.json'))).state,
+      {...project.defaults,openings:[{kind:'rect',x:1600,y:800,width:600,depth:600}],
+        localProfiles:[{operation:'remove',profile:'step',side:'free',startX:400,endX:2100,width:175,height:80}]},
+      {...project.defaults,shape:'trapezoid',openings:[{kind:'round',x:750,y:1100,diameter:220}],
+        localProfiles:[{operation:'remove',profile:'bevel',side:'facade',face:'top',inset:30,
+          startX:400,endX:2100,width:175,height:80,reverse:true}]}
     ];
     let overlaps = 0;
     for (const state of scenarios) {
@@ -105,7 +110,7 @@ async function main() {
       }
     }
     assert.ok(overlaps > 100, 'The rays must exercise overlapping surfaces');
-    console.log('Edge: 20 views of five slab models checked by sight ray, including '+overlaps+' overlapping face samples and reservation visibility.');
+    console.log('Edge: '+(4*scenarios.length)+' views checked by sight ray, including '+overlaps+' overlapping face samples and reservation visibility.');
   } finally { await browser.close(); }
 }
 

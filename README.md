@@ -2,7 +2,7 @@
 
 Met Open Precast Concrete Studio teken je prefab balkon- en galerijplaten, maak je een elementblad en exporteer je het betonlichaam naar IFC4.
 
-![Doorsnede van BP-S01 met de instelbare gevelsponning, bemate randdetails en hoeveelheden](docs/gevelsponning.png)
+![Doorsnede door de trekstangsparing op X = 100 mm in balkonplaat BP-T01, met de aangrenzende afschuining van 110 × 70,1 mm](docs/trekstang-sparing.png)
 
 ## Installeren op Windows
 
@@ -22,7 +22,17 @@ Bij **Lineair dikteverloop** stel je de verticale plaatdikte in aan de gevel en 
 
 Bij **Hi-Con · gemeten doorsnede** volgt de editor een vaste snede van 2.210 mm diep door het betonlichaam van het onderzochte balkon. De gevelneus en het waterhol bepalen mede de plaatselijke dikte. Het loopvlak heeft 1% afschot. Bij een rechthoekige lengte van 2.200 mm levert de over die lengte doorgetrokken snede 0,425991962 m³ beton op. Het fabrikantmodel bevat daarnaast plaatselijke geometrie en afzonderlijke onderdelen. [Meting en bron](docs/bim-referentie.md)
 
-De drie tekenweergaven gebruiken hetzelfde elementmodel. Zoom met het muiswiel rond de aanwijzer of met **+** en **−**. In 3D draai je de plaat door te slepen en verschuif je haar met Shift en slepen. In bovenaanzicht en doorsnede kun je direct slepen. **Passend in beeld** brengt de hele tekening terug. Het elementblad bevat het bovenaanzicht, de doorsnede, maatvoering in millimeters, reserveringen en hoeveelheden. In de webeditor opent **Elementblad** het afdrukvenster.
+De drie tekenweergaven gebruiken hetzelfde elementmodel. Zoom met het muiswiel rond de aanwijzer of met **+** en **−**. In 3D draai je de plaat door te slepen en verschuif je haar met Shift en slepen. In bovenaanzicht en doorsnede kun je direct slepen. **Passend in beeld** brengt de hele tekening terug. Het elementblad bevat het bovenaanzicht, de gekozen doorsnede, maatvoering in millimeters, reserveringen en hoeveelheden. In de webeditor opent **Elementblad** het afdrukvenster.
+
+### Sparing of plaatselijk randprofiel tekenen
+
+1. Kies **Sparing toevoegen**. Vul voor een rechthoek de breedte en diepte in, of voor een ronde doorvoer de diameter. X en Y zijn de coördinaten van het hart, gemeten vanaf de linkerzijde en de gevel. Een rechthoek mag over de plaatrand vallen om een open randuitsparing te maken. Een ronde doorvoer ligt helemaal binnen de plaat.
+2. Kies **Randprofiel toevoegen**. Selecteer de gevelzijde of vrije rand, boven- of onderzijde en het traject tussen begin-X en eind-X. Geef de breedte, hoogte en afstand tot de rand op. Met een rechthoekig of schuin profiel kun je plaatselijk beton toevoegen of wegnemen. Bij een schuine vorm kun je aangeven aan welke kant de grootste hoogte ligt.
+3. Open **Doorsnede** en vul **Snede X (mm)** in. Op het bovenaanzicht van het elementblad staat waar die snede ligt. Een snede door een doorgaande sparing laat de afzonderlijke betondelen zien. De IFC bevat het volledige 3D-lichaam en de nettohoeveelheid beton.
+
+In het voorbeeld **BP-T01** loopt de snede op X = 100 mm door een trekstanguitsparing en de aangrenzende afschuining. Op X = 1.100 mm zie je de onbewerkte middensnede. De export meet 0,425353 m³. Het primaire betonlichaam van het leveranciersmodel meet 0,424826 m³. Twee horizontale boringen verklaren circa 0,494 liter van het verschil. [Open het bewerkbare voorbeeld](examples/BP-T01.opc.json) · [Elementblad op X = 100 mm](examples/BP-T01.pdf) · [IFC4-export](examples/BP-T01.ifc) · [Oorspronkelijk IFC van Hi-Con](https://www.hi-con.com/media/2oxh1j2q/hi-con-2000x2200x65-115-trekstang.ifc)
+
+Met **Ingemeten bovenzijde** voer je per profielpunt de afstand Y vanaf de gevel en de hoogte Z vanaf de vlakke onderzijde in. Gebruik millimeters en herhaal de Y-waarde voor een verticale sprong. Plaatselijke profielen en sparingen kun je daarna aan deze doorsnede toevoegen.
 
 Met **Ongedaan maken** en **Opnieuw** kun je veldwijzigingen in de huidige plaat terugdraaien en herstellen. Begin je een ander element, dan start voor dat element een nieuwe bewerkingsgeschiedenis. Eerdere platen zijn terug te vinden bij **Werkversies**.
 
@@ -34,7 +44,7 @@ Schakel **Gevelsponning bovenzijde** in en geef de breedte vanaf de gevel en de 
 
 Kies bij **Afwatering** een rechthoekige langsgoot of een V-goot in het loopvlak. Vul de breedte, verticale diepte en afstand van de vrije rand tot de buitenste lip in. Met **V-waterhol onderzijde** teken je op dezelfde manier een afzonderlijke druipgroef. Beide details lopen evenwijdig aan de gevel en eindigen bij de werkelijke plaatcontour. De uitsparingen zijn zichtbaar op het elementblad en in de 3D-geometrie van de IFC. Het elementpaneel toont het uitgespaarde volume in liters en de resterende hoeveelheid beton in m³.
 
-Met **HWA-reservering** plaats je het hart van een toekomstige afvoer op de gootbodem. Zonder langsgoot ligt het punt op de vrije rand. De invoer loopt van 0% links tot 100% rechts op de plaatselijke plaatbreedte. Tekening en IFC geven de coördinaten door. Voor een fysieke doorvoer kies je bij de verdere engineering een afvoerpot en bijbehorende sparingsmaat. Het gemeten Hi-Con-profiel bevat zijn eigen waterhol.
+Met **HWA-reservering** plaats je het hart van een toekomstige afvoer op de gootbodem. Zonder langsgoot ligt het punt op de vrije rand. De invoer loopt van 0% links tot 100% rechts op de plaatselijke plaatbreedte. Tekening en IFC geven de coördinaten van de reservering door zolang die op het beton ligt. Voor een fysieke HWA-doorvoer voeg je bij **Sparingen** de opening met de opgegeven diameter en hartcoördinaten toe. Het gemeten Hi-Con-profiel bevat zijn eigen waterhol.
 
 De editor vergelijkt de hoogte van de buitenlip van de goot met die van de HWA-reservering. Bij een V-goot van 300 mm breed en 2 mm diep op een loopvlak met 2% afschot ligt de buitenlip 1 mm lager dan de HWA. Dit hoogteverschil verschijnt bij de elementgegevens en op het elementblad. Je kunt het ontwerp verder bewerken en exporteren.
 
@@ -51,9 +61,9 @@ Voorbeeld GP-A01 is een galerijplaat van 3.600 × 1.800 mm met een langsgoot van
 
 **Exporteer IFC4** schrijft één gesloten betonlichaam als `IfcSlab/FLOOR`, in een bouwlaag met de ingevoerde naam. Het bestand bevat materiaal, lokale plaatsing, projectieoppervlak, betonvolume en indicatieve massa. Het peil is lokaal. Na heropenen van het ontwerp of een maatrevisie houdt het element dezelfde IFC-identiteit.
 
-**Werkversies** bij **Element ontwerpen** geeft toegang tot eerdere lokale ontwerpen. Als je een andere plaat opent of met **Nieuw** begint, kun je hier terug naar de vorige tekening. Versie 0.6.0 leest werkversies uit 0.4.1, 0.5.0 en 0.5.1. Door een eigen opslagplek voor nieuwe bewerkingen blijven ze ook na tussentijds gebruik van een oudere versie beschikbaar. Ze zijn gekoppeld aan het lokale app- of browserprofiel.
+**Werkversies** bij **Element ontwerpen** geeft toegang tot eerdere lokale ontwerpen. Als je een andere plaat opent of met **Nieuw** begint, kun je hier terug naar de vorige tekening. Versie 0.7.0 leest werkversies uit 0.4.1, 0.5.0, 0.5.1 en 0.6.0. Nieuwe bewerkingen hebben een eigen opslagplek en zijn ook na tussentijds gebruik van een oudere versie beschikbaar. Ze zijn gekoppeld aan het lokale app- of browserprofiel.
 
-**Opslaan** bewaart het ontwerp als zelfstandig, bewerkbaar `.opc.json`-bestand in ontwerpformaat 0.5. Bestanden uit ontwerpformaat 0.2, 0.3 en 0.4 behouden hun doorsnede en IFC-identiteit. Concepten uit 0.1 krijgen bij migratie een identiteit.
+**Opslaan** bewaart het ontwerp als zelfstandig, bewerkbaar `.opc.json`-bestand in ontwerpformaat 0.6. Bestanden uit ontwerpformaten 0.2 tot en met 0.5 behouden hun doorsnede en IFC-identiteit. Concepten uit 0.1 krijgen bij migratie een identiteit.
 
 ## Feedback in de app
 
@@ -65,7 +75,7 @@ Overgenomen uit de lokale Open Stair Studio-distributie zijn de OpenAEC Blueprin
 
 ## Controles herhalen
 
-De praktijktoets bevat 838 projecten, catalogustypen en BIM-elementen. Bij 837 exports kwamen tekening, betonvolume en IFC-geometrie overeen. De vergelijking met 254 onafhankelijke bronvolumes laat zien welke productvormen nog onvoldoende worden weergegeven. [Onderzoek, meetresultaten en doorzoekbaar rapport](research/praktijktoets/README.md)
+De praktijktoets bevat dezelfde 838 projecten, catalogustypen en BIM-elementen als bij versie 0.6.0. Voor 62 platen leverden de bronnen bruikbare maten voor extra details. Alle 837 exporteerbare platen zijn opnieuw getekend en onafhankelijk gemeten. Bij 242 van 254 diktemetingen in de middensnede is het verschil met de bron maximaal 0,1 mm (voorheen 153). Van de 254 bronvolumes vallen er 75 binnen 1% (voorheen 27). Eén gedocumenteerd balkon is met 18 m langer dan de maximale invoerlengte voor één plaat. [Onderzoek en meetresultaten](research/praktijktoets/README.md) · [Doorzoekbaar offline rapport](research/praktijktoets/rapport.html)
 
 Gebruik op de ontwikkelmachine Node.js, npm, Edge en uv.
 

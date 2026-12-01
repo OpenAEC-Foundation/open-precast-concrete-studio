@@ -64,13 +64,14 @@ jobs:
             throw 'Unexpected gsudo package checksum.'
           }
           Expand-Archive -LiteralPath $archive -DestinationPath (Join-Path $env:RUNNER_TEMP 'gsudo')
-      - name: Fetch the three published installers for the upgrade tests
+      - name: Fetch the published installers for the upgrade tests
         shell: pwsh
         run: |
           $checksums = @{
             '0.4.1' = '30dbaf2449f9f0bb3e269df283dad090485448d8a27e0fc1c51ab781c0122695'
             '0.5.0' = '2fc9983d93ca3a2abcca7bbcc5e5671cbb60c75cbff8f39cb5162b8e05246f5f'
             '0.5.1' = 'd6e32ece747f273108ec343843b4addb04b7e6434556bb48be3dd639685b9789'
+            '0.6.0' = '728852f595ed145440ad4c0f1421041c7c1f6ad49f8e73d49f95e1b1e183abf3'
           }
           foreach ($version in $checksums.Keys) {
             $previous = Join-Path $env:RUNNER_TEMP "open-precast-$version-setup.exe"
@@ -96,7 +97,7 @@ jobs:
           icacls $output.FullName /grant:r "*${userSid}:(OI)(CI)M"
           if ($LASTEXITCODE -ne 0) { throw 'Cannot grant the test account access to its output directory.' }
           $gsudo = (Get-Item -LiteralPath (Join-Path $env:RUNNER_TEMP 'gsudo/x64/gsudo.exe')).FullName
-          foreach ($version in @('0.4.1','0.5.0','0.5.1')) {
+          foreach ($version in @('0.4.1','0.5.0','0.5.1','0.6.0')) {
             $previous = Join-Path $env:RUNNER_TEMP "open-precast-$version-setup.exe"
             $evidence = Join-Path $output.FullName "from-$version"
             & $gsudo --direct --wait --integrity Medium $python $test $installer --upgrade-from $previous --output $evidence
@@ -140,8 +141,10 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           installer="Open-Precast-Concrete-Studio-$version-windows-x64-setup.exe"
           archive="Open-Precast-Concrete-Studio-$version.zip"
-          (cd dist && sha256sum "$installer" "$archive" > SHA256SUMS.txt && sha256sum --check SHA256SUMS.txt)
+          report="Praktijktoets-$version.html"
+          cp research/praktijktoets/rapport.html "dist/$report"
+          (cd dist && sha256sum "$installer" "$archive" "$report" > SHA256SUMS.txt && sha256sum --check SHA256SUMS.txt)
           git fetch --quiet --depth=1 --no-tags origin "refs/tags/$GITHUB_REF_NAME"
           test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$(git rev-parse HEAD)"
-          gh release create "$GITHUB_REF_NAME" "dist/$installer" "dist/$archive" dist/SHA256SUMS.txt \
+          gh release create "$GITHUB_REF_NAME" "dist/$installer" "dist/$archive" "dist/$report" dist/SHA256SUMS.txt \
             --verify-tag --title "Open Precast Concrete Studio $GITHUB_REF_NAME" --notes-file .github/release-notes.md

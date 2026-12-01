@@ -25,6 +25,7 @@ header{border-top:5px solid var(--accent);padding-top:18px}header p{margin:0;col
 <section class="stats" aria-label="Uitkomsten van de volledige toets">
 <div><strong id="n-total"></strong><span>onderzochte voorbeelden</span></div><div><strong id="n-export"></strong><span>exports met kloppende tekening en hoeveelheden</span></div>
 <div><strong id="n-volume"></strong><span>bronvolumes binnen tolerantie</span></div><div><strong id="n-sections"></strong><span>bronmeetpunten met overeenkomende snededikte</span></div></section>
+<p id="version-summary" hidden></p>
 <details class="method"><summary>Hoe zijn de resultaten getoetst?</summary>
 <p>De toets opende ieder geval in de editor en las de SVG-tekeningen en de IFC-download uit. IfcOpenShell las de geometrie onafhankelijk terug. De controle vergeleek het schermvolume en de IFC-hoeveelheden met de gesloten mesh, en het bovenaanzicht en de doorsnede A–A met het IFC-lichaam.</p>
 <p>De toets vergeleek gepubliceerde of uit een bron-IFC gemeten waarden met het getekende element. Het verschil is steeds de exportwaarde min de bronwaarde. De tolerantie voor volume is 0,00051 m³, voor snededikte 0,1 mm en voor planoppervlak 0,00001 m². Deze grenzen horen bij dit onderzoek.</p>
@@ -58,6 +59,7 @@ const number=v=>v==null?'—':n.format(v);
 const tags={project:'Project',model:'Model',detail:'Detail'};
 const statusText={pass:'IFC intern akkoord',refused:'Invoer geweigerd',fail:'Interne controle mislukt'};
 const statusStyle={pass:'good',refused:'warn',fail:'bad'};
+const changes={improved:'Kleinere volumeafwijking',worse:'Grotere volumeafwijking',unchanged:'Gelijke volumeafwijking','no-volume':'Geen vergelijkbaar bronvolume'};
 const clean=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nl');
 function node(tag,text,cls){
  const item=document.createElement(tag); if(text!=null)item.textContent=text; if(cls)item.className=cls; return item;
@@ -69,19 +71,26 @@ function link(text,url){
 }
 function metricRows(c){
  const rows=[];
- for(const [key,[name,unit]] of Object.entries(metrics)){if(c[key])rows.push({name,unit,...c[key]})}
- for(const s of c.sectionThicknessMm||[])rows.push({name:'Snededikte op '+number(s.stationMm)+' mm',unit:'mm',...s});
+ for(const [key,[name,unit]] of Object.entries(metrics)){if(c[key])rows.push({key,name,unit,...c[key]})}
+ for(const s of c.sectionThicknessMm||[])rows.push({key:'section',name:'Snededikte op '+number(s.stationMm)+' mm',unit:'mm',...s});
+ for(const p of c.probeThicknessMm||[])rows.push({key:'probe',name:'Betondikte op X '+number(p.xMm)+', Y '+number(p.yMm)+' mm',unit:'mm',...p});
  return rows;
 }
 for(const r of data.rows){
  const s=r.sourceData,c=r.result.sourceComparison;r.measures=metricRows(c);
- r.needle=clean([r.id,s.title,s.source,s.evidence,s.bewijsmaat,s.series,s.guid,s.ifcId,s.notes,s.note,...s.features.map(labelFeature),s.length,s.depth,s.thickness].filter(x=>x!=null).join(' '));
+ r.needle=clean([r.id,s.title,s.source,s.evidence,s.bewijsmaat,s.series,s.guid,s.ifcId,s.notes,s.note,JSON.stringify(r.modelBasis||s.modelBasis||''),...s.features.map(labelFeature),s.length,s.depth,s.thickness].filter(x=>x!=null).join(' '));
 }
 const stats=data.summary;
 el('n-total').textContent=number(stats.total);
 el('n-export').textContent=number(stats.pass);
 el('n-volume').textContent=number(stats.volumeM3.match)+' / '+number(stats.volumeM3.compared);
 el('n-sections').textContent=number(stats.sectionThicknessMm.match)+' / '+number(stats.sectionThicknessMm.compared);
+if(data.versions){
+ const message=el('version-summary');message.hidden=false;
+ const count=change=>number(data.rows.filter(r=>r.comparison?.change===change).length);
+ message.textContent='Versie '+data.versions[0]+' → '+data.versions[1]+'. De absolute afwijking van het bronvolume werd bij '+count('improved')+' voorbeelden kleiner, bij '+count('worse')+' groter en bleef bij '+count('unchanged')+' gelijk.';
+ for(const [key,text] of [['improved','Volumeafwijking kleiner dan bij de nulmeting'],['worse','Volumeafwijking groter dan bij de nulmeting'],['unchanged','Volumeafwijking gelijk aan de nulmeting']])el('outcome').add(new Option(text,key));
+}
 function fillOptions(id,items,label){
  for(const item of [...new Set(items)].sort((a,b)=>label(a).localeCompare(label(b),'nl')))el(id).add(new Option(label(item),item));
 }
@@ -89,6 +98,7 @@ fillOptions('supplier',data.rows.map(r=>r.sourceData.source),s=>s);
 fillOptions('feature',data.rows.flatMap(r=>r.sourceData.features),labelFeature);
 function matches(r,outcome){
  const c=r.result.sourceComparison, m=r.measures;
+ if(Object.hasOwn(changes,outcome))return r.comparison?.change===outcome;
  switch(outcome){
  case 'diff':return m.some(v=>!v.match);
  case 'match':return m.length>0&&m.every(v=>v.match);
@@ -101,6 +111,33 @@ function matches(r,outcome){
  }
 }
 function column(title){const x=node('section');x.append(node('h3',title));return x}
+function previousMeasure(cmp,m){
+ if(m.key==='volumeM3')return cmp.previousVolume;
+ if(m.key==='section')return cmp.sectionReadings?.find(v=>v.stationMm===m.stationMm)?.previous;
+ if(m.key==='probe')return cmp.probeReadings?.find(v=>v.xMm===m.xMm&&v.yMm===m.yMm)?.previous;
+ return cmp.otherMeasurements?.[m.key]?.previous;
+}
+function detailInputs(input,values){
+ if(values.openings?.length){
+  input.append(node('h3','Sparingen'));
+  for(const [i,h] of values.openings.entries()){
+   const dims=h.kind==='rect'?'Rechthoek '+number(h.width)+' × '+number(h.depth):'Rond Ø '+number(h.diameter);
+   input.append(node('p',(i+1)+'. '+dims+' mm · hart X '+number(h.x)+' mm, Y '+number(h.y)+' mm'));
+  }
+ }
+ if(values.localProfiles?.length){
+  input.append(node('h3','Plaatselijke randprofielen'));
+  for(const [i,p] of values.localProfiles.entries()){
+   const operation=p.operation==='add'?'Verdikking':'Uitsparing',side=p.side==='facade'?'gevelzijde':'vrije rand';
+   const face=p.face==='top'?'bovenzijde':'onderzijde';
+   input.append(node('p',(i+1)+'. '+operation+' aan '+face+', '+side+' · '+(p.profile==='bevel'?'verlopend':'recht')+' · X '+number(p.startX)+'–'+number(p.endX)+' mm · breedte '+number(p.width)+' mm · hoogte '+number(p.height)+' mm'+(p.inset?' · randafstand '+number(p.inset)+' mm':'')+(p.reverse?' · omgekeerd profielverloop':'')));
+  }
+ }
+ if(values.sectionProfile?.length){
+  input.append(node('h3','Gemeten bovendoorsnede'));
+  input.append(node('p','Profielpunten (Y, Z) in mm · '+values.sectionProfile.map(([y,z])=>'('+number(y)+'; '+number(z)+')').join(' · ')));
+ }
+}
 function body(r){
  const s=r.sourceData,res=r.result,detail=node('div',null,'detail'),grid=node('div',null,'grid');
  const src=column('Brongegevens');
@@ -115,23 +152,44 @@ function body(r){
  }
  if(s.features.length)src.append(node('p',s.features.map(labelFeature).join(' · ')));
  if(s.guid)src.append(node('p','IFC GlobalId '+s.guid+' · #'+s.ifcId));
+ const basis=r.modelBasis||s.modelBasis;
+ if(basis){src.append(node('h3','Herkomst van de modelinvoer'));
+  if(typeof basis==='string')src.append(node('p',basis));
+  else{const entries=Array.isArray(basis)?basis.map((v,i)=>[String(i+1),v]):Object.entries(basis);
+   for(const [k,v] of entries){const p=node('p');if(typeof v==='string'&&/^https?:\/\//i.test(v))p.append(link(k,v));else p.textContent=k+' · '+(typeof v==='object'?JSON.stringify(v):v);src.append(p)}
+  }
+ }
  const own=column('Teken- en exportcontrole');own.append(node('p',statusText[res.internalStatus],statusStyle[res.internalStatus]));
  if(res.meshVolumeM3!=null)own.append(node('p','IFC-meshvolume '+number(res.meshVolumeM3)+' m³'),node('p','Maximaal contourverschil tussen SVG en IFC in bovenaanzicht '+number(res.planDeltaMm)+' mm en in doorsnede '+number(res.sectionDeltaMm)+' mm.'));
+ if(res.sectionStations)own.append(node('p',number(res.sectionStations)+' gecontroleerde snijposities langs X.'));
  if(res.refusal)own.append(node('p',res.refusal));
  for(const err of res.internalErrors||[]){if(err!==res.refusal)own.append(node('p',err))}
  grid.append(src,own);detail.append(grid);
+ const cmp=r.comparison;
+ if(cmp&&data.versions){
+  detail.append(node('h3','Nulmeting en nieuwe meting'));
+  if(cmp.expectedVolume!=null){
+   const volumeLine=(version,v)=>'Versie '+version+' · '+number(v)+' m³ · absolute afwijking '+number(v==null?null:Math.abs(v-cmp.expectedVolume))+' m³';
+   detail.append(node('p','Bronvolume '+number(cmp.expectedVolume)+' m³'),node('p',volumeLine(data.versions[0],cmp.previousVolume)),node('p',volumeLine(data.versions[1],cmp.updatedVolume)),node('p',changes[cmp.change],cmp.change==='improved'?'good':cmp.change==='worse'?'warn':'muted'));
+  }else detail.append(node('p',changes['no-volume'],'muted'));
+  if(cmp.sectionCount)detail.append(node('p','Snedediktes binnen 0,1 mm bij de nulmeting '+cmp.previousSectionMatches+' van '+cmp.sectionCount+', bij de nieuwe meting '+cmp.updatedSectionMatches+' van '+cmp.sectionCount+'.'));
+  if(cmp.probeCount)detail.append(node('p','Extra XY-meetpunten binnen 0,1 mm bij de nulmeting '+cmp.previousProbeMatches+' van '+cmp.probeCount+', bij de nieuwe meting '+cmp.updatedProbeMatches+' van '+cmp.probeCount+'.'));
+ }
  if(r.measures.length){
   detail.append(node('h3','Gemeten ten opzichte van de bron'));
   const box=node('div',null,'data'),table=node('table'),head=table.createTHead().insertRow();
-  for(const name of ['Grootheid','Bron','Export','Verschil','Tolerantie','Uitkomst']){const h=node('th',name);h.scope='col';head.append(h)}
+  const headers=['Grootheid','Bron',...(cmp?[...data.versions.map(v=>'Versie '+v)]:['Export']),'Verschil','Tolerantie','Uitkomst'];
+  for(const name of headers){const h=node('th',name);h.scope='col';head.append(h)}
   const t=table.createTBody();for(const m of r.measures){
-   const tr=t.insertRow();tr.append(node('td',m.name+' ('+m.unit+')'),node('td',number(m.expected)),node('td',number(m.actual)),node('td',(m.delta>0?'+':'')+number(m.delta)),node('td',number(m.tolerance)),node('td',m.match?'Binnen tolerantie':'Afwijking',m.match?'good':'warn'));
+   const tr=t.insertRow();tr.append(node('td',m.name+' ('+m.unit+')'),node('td',number(m.expected)));
+   if(cmp)tr.append(node('td',number(previousMeasure(cmp,m))));
+   tr.append(node('td',number(m.actual)),node('td',(m.delta>0?'+':'')+number(m.delta)),node('td',number(m.tolerance)),node('td',m.match?'Binnen tolerantie':'Afwijking',m.match?'good':'warn'));
   }
   box.append(table);detail.append(box);
  }else if(res.internalStatus==='pass')detail.append(node('p','Deze bron bevat geen bronmaten die in deze uitvoer zijn vergeleken.','muted'));
  const input=node('details',null,'method');input.append(node('summary','Gebruikte projectinvoer'));
- const values=Object.entries(r.input).map(([k,v])=>(inputLabels[k]||k)+' '+(typeof v==='boolean'?(v?'ja':'nee'):typeof v==='number'?number(v):opts[v]||v));
- input.append(node('p',values.join(' · ')));detail.append(input);
+ const values=Object.entries(r.input).filter(([,v])=>!Array.isArray(v)).map(([k,v])=>(inputLabels[k]||k)+' '+(typeof v==='boolean'?(v?'ja':'nee'):typeof v==='number'?number(v):v==='custom'?'vrije bovendoorsnede':opts[v]||v));
+ input.append(node('p',values.join(' · ')));detailInputs(input,r.input);detail.append(input);
  return detail;
 }
 function entry(r){
@@ -141,6 +199,7 @@ function entry(r){
  const tech=node('span',null,'status');tech.append(node('span',statusText[res.internalStatus],statusStyle[res.internalStatus]));
  if(c.volumeM3)tech.append(node('small',c.volumeM3.match?'Bronvolume binnen tolerantie':'Bronvolume wijkt af',c.volumeM3.match?'good':'warn'));
  else if(res.internalStatus==='pass')tech.append(node('small','Geen bronvolume'));
+ if(['improved','worse'].includes(r.comparison?.change))tech.append(node('small',changes[r.comparison.change],r.comparison.change==='improved'?'good':'warn'));
  summary.append(node('span',r.id,'id'),project,node('span',s.source,'supplier'),tech);d.append(summary);
  d.addEventListener('toggle',()=>{if(d.open&&d.children.length===1)d.append(body(r))});return d;
 }
@@ -188,6 +247,15 @@ def main():
     if index(samples).keys() != results.keys() or report["summary"]["total"] != len(samples):
         raise ValueError("De bronnen en toetsresultaten bevatten verschillende gevallen")
     payload = {"summary":report["summary"], "rows":[dict(sample, result=results[sample["id"]]) for sample in samples]}
+    comparison_path=folder/"vergelijking.json"
+    if comparison_path.is_file():
+        comparison=json.loads(comparison_path.read_text(encoding="utf-8-sig"))
+        changes=index(comparison["cases"])
+        if changes.keys()!=results.keys() or len(comparison["versions"])!=2:
+            raise ValueError("De voor/nameting moet beide versies en alle voorbeeldnummers bevatten")
+        payload["versions"]=comparison["versions"]
+        for sample in payload["rows"]:
+            sample["comparison"]=changes[sample["id"]]
     serialized = json.dumps(payload,ensure_ascii=False,separators=(",",":"),allow_nan=False)
     (folder/"rapport.html").write_text(PAGE.replace("__DATA__", serialized.replace("<",r"\u003c")),encoding="utf-8")
     print(f"{len(samples)} voorbeelden in {folder/'rapport.html'}")
