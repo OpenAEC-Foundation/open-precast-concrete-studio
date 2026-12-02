@@ -78,7 +78,7 @@
     row.querySelector('[data-keys="width depth"]').hidden = round;
     row.querySelector('[data-keys="diameter"]').hidden = !round;
     const rebate=row.querySelector('[data-key="rebate"]');
-    rebate.querySelector('[value="grate"]').disabled=round;
+    row.querySelector('[data-keys="rebate"]').hidden=round;
     if(round) rebate.value='none';
     row.querySelector('[data-keys="rebateWidth rebateDepth"]').hidden=rebate.value!=='grate';
     row.querySelector('[data-keys="placeGrate"]').hidden=rebate.value!=='grate';
@@ -95,6 +95,7 @@
       row.querySelector('[data-key="'+key+'"]').parentElement.firstChild.textContent=label;
     }
     row.querySelector('[data-key="profile"] option[value="bevel"]').disabled=head;
+    row.querySelector('[data-key="profile"] option[value="bevel"]').hidden=head;
     if (head && bevel) row.querySelector('[data-key="profile"]').value='step';
   }
   function edgeDetailShape(row) {

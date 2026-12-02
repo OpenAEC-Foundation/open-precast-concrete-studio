@@ -4,6 +4,8 @@ Met Open Precast Concrete Studio teken je prefab balkon- en galerijplaten, maak 
 
 De Windows-app gebruikt dezelfde Rust/WASM 3D-engine als Open Stair Studio. In de 3D-weergave klik of sleep je de **ViewCube** om een aanzicht te kiezen, wissel je tussen perspectief en orthografisch, en gebruik je **Snijbox** om het beton met zes instelbare vlakken en een Z-draaiing te bekijken. De snijbox verandert het betonvolume en de IFC-export niet. [Techniek, herkomst en fallback](viewport/README.md)
 
+De editor toont alleen instellingen die bij de huidige keuzes passen. Bijvoorbeeld: de Isokorf-invoer verdwijnt bij een ander aansluitprincipe, een ringgoot is alleen zichtbaar bij een geschikte contour en een ronde sparing heeft geen roostersponning. Een actieve instelling in een geopend ontwerp blijft zichtbaar als deze een conflict veroorzaakt, zodat je de keuze kunt corrigeren.
+
 Optioneel kun je een rechthoekige sparing een **roostersponning en stalen inlegrooster** geven en indicatieve **wapening** en **Isokorf-modules** aan de gevel toevoegen. In 3D laat **Toon inbouwdelen** de staven, modules en het rooster vrij zien. In IFC4 blijven deze objecten gescheiden van de betonplaat; alleen de roostersponning mindert het betonvolume. [Modelgrenzen en bronnen](docs/wapening-isokorf-rooster.md)
 
 ![Doorsnede op X = 200 mm in balkonplaat BP-T01 met de zeskantige zijboring, 32 mm over de punten](docs/trekstang-zijboring.png)

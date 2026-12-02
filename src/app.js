@@ -153,7 +153,7 @@
     get('cutout-row').hidden = true;
     get('opening-volume-row').hidden = get('local-volume-row').hidden = get('typed-volume-row').hidden =
       get('bore-volume-row').hidden = get('grate-rebate-row').hidden =
-      get('reinforcement-row').hidden = get('isokorb-row').hidden = true;
+      get('reinforcement-row').hidden = get('isokorb-row').hidden = get('grate-row').hidden = true;
     get('drain-coordinates').hidden = true;
     get('drain-warning').textContent = '';
     for (const id of ['area-value','volume-value','mass-value','drop-value','drawing-size','end-values']) get(id).textContent = '—';
@@ -172,6 +172,27 @@
     const state = readControls();
     const reference = state.thicknessMode === 'reference';
     const custom = state.thicknessMode === 'custom';
+    const fixedProfile=reference||custom;
+    const available=(id,possible,active=false)=>{
+      get(id).closest('label').hidden=!possible&&!active;
+    };
+    available('depth',!reference);
+    available('slope',!fixedProfile);
+    available('edgeProfile',!fixedProfile);
+    available('upstand',!fixedProfile&&!state.facadeRebate&&!state.ringGutter&&state.isokorbType==='none',state.upstand);
+    available('facadeRebate',!fixedProfile&&!state.upstand&&!state.ringGutter&&state.isokorbType==='none',state.facadeRebate);
+    available('ringGutter',!fixedProfile&&['rectangle','inset-left','inset-both'].includes(state.shape)&&
+      !state.upstand&&!state.facadeRebate&&state.channelProfile==='none',state.ringGutter);
+    available('channelProfile',!fixedProfile&&!state.ringGutter,state.channelProfile!=='none');
+    available('dripGroove',!fixedProfile,state.dripGroove);
+    available('isokorbType',!fixedProfile&&state.support==='isokorf'&&
+      state.thickness>=160&&state.thickness<=250&&!state.upstand&&!state.facadeRebate&&
+      !(state.edgeProfile!=='none'&&state.edgeSide==='facade'),state.isokorbType!=='none');
+    available('reinforcement',!fixedProfile,state.reinforcement);
+    const facadeEdge=get('edgeSide').querySelector('[value="facade"]');
+    facadeEdge.hidden=facadeEdge.disabled=state.isokorbType!=='none'&&state.edgeSide!=='facade';
+    get('typed-details-fieldset').hidden=
+      !['rectangle','inset-left','inset-both'].includes(state.shape)&&!state.edgeDetails.length;
     get('free-field').hidden = state.thicknessMode !== 'linear';
     get('thickness-fields').hidden = reference || custom;
     get('custom-fields').hidden = !custom;

@@ -74,10 +74,8 @@ async function main() {
       const spanY = list => Math.max(...list.map(p=>p[1]))-Math.min(...list.map(p=>p[1]));
       assert.ok(Math.abs(1800*spanY(strip)/spanY(contour)-120)<.002,'Gevelstrook op schaal');
     }
-    await page.check('#upstand');
-    assert.ok(await page.locator('#export-ifc').isDisabled());
-    assert.match(await page.locator('#invalid').innerText(),/gevelopstand en gevelsponning/);
-    await page.uncheck('#upstand');
+    assert.ok(await page.locator('#upstand').isHidden());
+    assert.ok(await page.locator('#export-ifc').isEnabled());
     await select('thicknessMode','reference');
     assert.ok(await page.locator('#facadeRebate').isDisabled());
     await select('thicknessMode','linear');
