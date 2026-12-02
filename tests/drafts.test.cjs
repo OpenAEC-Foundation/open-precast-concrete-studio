@@ -40,3 +40,25 @@ test('a 0.12 rollback cannot replace the selected 0.13 draft', () => {
   assert.equal(resumed.current(),newKey);
   assert.ok(resumed.entries().some(entry => entry.content === 'BP-OUD'));
 });
+
+test('a 0.13.2 rollback cannot replace the selected 0.13.4 draft', () => {
+  const localStorage = storage();
+  const sessionStorage = storage();
+  const firstKey = 'openaec.precast.drafts.v10.current';
+  const oldKey = 'openaec.precast.drafts.v10.rollback';
+  localStorage.setItem(firstKey,JSON.stringify({savedAt:1,content:'BP-LOKAAL'}));
+  localStorage.setItem('openaec.precast.activeDraft.v10',firstKey);
+  let number = 0;
+  function load() {
+    const window = {};
+    vm.runInNewContext(source,{window,localStorage,sessionStorage,PrecastIFC:{newIdentity:()=>String(++number)}});
+    return window.PrecastDrafts;
+  }
+  assert.equal(load().initial().content,'BP-LOKAAL');
+  localStorage.setItem(oldKey,JSON.stringify({savedAt:3,content:'BP-OUD'}));
+  localStorage.setItem('openaec.precast.activeDraft.v10',oldKey);
+  const resumed = load();
+  assert.equal(resumed.initial().content,'BP-LOKAAL');
+  assert.equal(resumed.current(),firstKey);
+  assert.ok(resumed.entries().some(entry => entry.content==='BP-OUD'));
+});

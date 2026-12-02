@@ -3,8 +3,10 @@
   'use strict';
   const prefix = 'openaec.precast.drafts.v10.';
   const readablePrefixes = [prefix, 'openaec.precast.drafts.v9.', 'openaec.precast.drafts.v8.', 'openaec.precast.drafts.v7.', 'openaec.precast.drafts.v6.', 'openaec.precast.drafts.v5.', 'openaec.precast.drafts.v4.', 'openaec.precast.drafts.v3.', 'openaec.precast.drafts.v2.', 'openaec.precast.drafts.v1.'];
-  const active = 'openaec.precast.activeDraft.v10';
-  const previousPointers = ['openaec.precast.activeDraft.v9', 'openaec.precast.activeDraft.v8', 'openaec.precast.activeDraft.v7', 'openaec.precast.activeDraft.v6', 'openaec.precast.activeDraft.v5', 'openaec.precast.activeDraft.v4', 'openaec.precast.activeDraft.v3', 'openaec.precast.activeDraft.v2', 'openaec.precast.activeDraft.v1'];
+  // A rollback to 0.13.2 may write a different v10 pointer. Keep this release's
+  // selection separate while retaining the same readable draft records.
+  const active = 'openaec.precast.activeDraft.v11';
+  const previousPointers = ['openaec.precast.activeDraft.v10', 'openaec.precast.activeDraft.v9', 'openaec.precast.activeDraft.v8', 'openaec.precast.activeDraft.v7', 'openaec.precast.activeDraft.v6', 'openaec.precast.activeDraft.v5', 'openaec.precast.activeDraft.v4', 'openaec.precast.activeDraft.v3', 'openaec.precast.activeDraft.v2', 'openaec.precast.activeDraft.v1'];
   const legacy = 'openaec.precast.design.v2';
   let selected = null;
   let writable = null;

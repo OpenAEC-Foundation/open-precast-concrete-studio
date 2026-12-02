@@ -5,3 +5,5 @@ De BIM-overdracht vult nu voor een constructieve balkonplaat automatisch NL-SfB 
 Indicatieve wapening en roosters krijgen `metaal_staal_generiek`, en schematische isolatiekernen `isolatie_generiek_generiek`. Voor deze onderdelen moeten leverancier en constructeur de definitieve productspecificatie vastleggen.
 
 De installatieproef tekent en exporteert een balkonplaat vanuit de Windows-app en controleert het behoud van oudere ontwerpen bij een upgrade. In de geïnstalleerde app kies je **Updates controleren → Bijwerken**.
+
+De selectie van de actuele lokale werkversie blijft nu bewaard wanneer je tijdelijk teruggaat naar 0.13.2. Bewerkingen uit die oudere versie blijven afzonderlijk in **Werkversies** staan.
