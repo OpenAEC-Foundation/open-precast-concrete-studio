@@ -213,6 +213,9 @@
     get('upstand-fields').hidden = !state.upstand;
     get('element-code').textContent = state.mark;
     get('element-label').textContent = typeNames[state['element-type']];
+    const bim = PrecastIFC.bimData(state);
+    get('bim-material').textContent = bim.material;
+    get('bim-classification').textContent = bim.classification + ' · ' + bim.classificationName;
     let model;
     try { model = PrecastProject.validate(state); }
     catch (error) { handleInvalid(error.message); return false; }

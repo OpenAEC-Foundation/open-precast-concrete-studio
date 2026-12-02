@@ -1,9 +1,7 @@
-# Open Precast Concrete Studio 0.13.3 voor Windows
+# Open Precast Concrete Studio 0.13.4 voor Windows
 
-De editor verbergt instellingen die door een eerdere keuze niet beschikbaar zijn. Dat geldt onder meer voor Isokorf bij een ander aansluitprincipe of een ongeschikte plaatdikte, de ringgoot bij een ongeschikte contour, conflicterende gevelopties, randdetails bij een schuine plaatcontour en de roostersponning bij ronde sparingen. Zodra de eerdere keuze weer past, verschijnen de instellingen opnieuw. Actieve instellingen blijven zichtbaar als een geopend ontwerp een conflict bevat, zodat je het kunt herstellen.
+De BIM-overdracht vult nu voor een constructieve balkonplaat automatisch NL-SfB **23.22** in en voor een constructieve galerijplaat **23.23**. Het betonmateriaal krijgt de NAA.K.T.-naam `beton_gewapend_prefab-element`. De IFC4-export bevat ook een herkenbaar elementtype en `Pset_SlabCommon.LoadBearing`. Het BIM-paneel toont dezelfde waarden als de export.
 
-Het stalen inlegrooster, de wapening en Isokorf-elementen uit 0.13.2 blijven beschikbaar. De geometrie en IFC-export zijn ongewijzigd.
+Indicatieve wapening en roosters krijgen `metaal_staal_generiek`, en schematische isolatiekernen `isolatie_generiek_generiek`. Voor deze onderdelen moeten leverancier en constructeur de definitieve productspecificatie vastleggen.
 
-De browserproeven controleren nu ook of een verborgen instelling terugkomt nadat je de conflicterende keuze opheft. Zie [modelgrenzen en bronnen](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/blob/main/docs/wapening-isokorf-rooster.md).
-
-De Windows-installatietest tekent en exporteert de plaat met rooster, wapening en Isokorf en controleert upgrades vanaf 0.13.2 en eerdere releases. In de geïnstalleerde app kies je **Updates controleren → Bijwerken**.
+De installatieproef tekent en exporteert een balkonplaat vanuit de Windows-app en controleert het behoud van oudere ontwerpen bij een upgrade. In de geïnstalleerde app kies je **Updates controleren → Bijwerken**.

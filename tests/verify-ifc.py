@@ -348,9 +348,11 @@ def check_export(path):
     storey = element.get_container(slab)
     assert storey.Name == state["storey"] and storey.is_a("IfcBuildingStorey")
     assert element.get_aggregate(storey).is_a("IfcBuilding")
-    assert element.get_material(slab).Name == "Prefab beton"
+    assert slab.ObjectType == ("Prefab galerijplaat" if state["element-type"] == "gallery" else "Prefab balkonplaat")
+    assert element.get_material(slab).Name == "beton_gewapend_prefab-element"
     link, = (rel for rel in slab.HasAssociations if rel.is_a("IfcRelAssociatesClassification"))
-    assert link.RelatingClassification.Identification == "23"
+    assert link.RelatingClassification.Identification == ("23.23" if state["element-type"] == "gallery" else "23.22")
+    assert link.RelatingClassification.Name == ("vloeren; constructief, galerijen" if state["element-type"] == "gallery" else "vloeren; constructief, balkons")
     assert link.RelatingClassification.ReferencedSource.Name == "NL-SfB"
     assert unit.calculate_unit_scale(file) == 1
     assert unit.get_project_unit(file, "MASSUNIT").Prefix == "KILO"
@@ -365,6 +367,7 @@ def check_export(path):
     volume = expected_volume(state, intervals)
     sets = element.get_psets(slab)
     assert sets["Pset_SlabCommon"]["IsExternal"] is True
+    assert sets["Pset_SlabCommon"]["LoadBearing"] is True
     assert math.isclose(sets["Qto_SlabBaseQuantities"]["NetVolume"], volume)
     assert math.isclose(sets["Qto_SlabBaseQuantities"]["NetWeight"], volume * state["density"])
     assert math.isclose(sets["OpenPrecast_Ontwerp"]["Horizontaal projectieoppervlak"], footprint * 1e-6)
@@ -490,6 +493,12 @@ def check_grate_accessories(path):
     thermal=[part for part in accessories if part.Name.startswith('Isokorf')]
     grates=[part for part in accessories if part.Name.startswith('Inlegrooster')]
     assert len(bars)==78 and len(thermal)==3 and len(grates)==1
+    for part in [*bars,*thermal,*grates]:
+        assert part.Name and part.ObjectType
+        links=[rel for rel in part.HasAssociations if rel.is_a('IfcRelAssociatesClassification')]
+        assert len(links)==1 and links[0].RelatingClassification.Identification=='23.22'
+    assert all(element.get_material(part).Name=='metaal_staal_generiek' for part in [*bars,*grates])
+    assert all(element.get_material(part).Name=='isolatie_generiek_generiek' for part in thermal)
     grate=grates[0]
     data=element.get_psets(grate)['OpenPrecast_Inlegrooster']
     assert math.isclose(data['Oplegging'],.037,abs_tol=1e-12)

@@ -53,6 +53,8 @@ async function main() {
     const control = id => page.locator('#' + id);
     const url = pathToFileURL(path.resolve(__dirname,'../index.html')).href;
     await page.goto(url);
+    assert.equal(await control('bim-material').innerText(),'beton_gewapend_prefab-element');
+    assert.match(await control('bim-classification').innerText(),/^23\.22/);
     await checkSupplierLinks(page);
     assert.equal(await control('mass-value').innerText(), '2.258 kg');
     assert.ok(await page.locator('#iso-view polygon').count() >= 3);
@@ -77,6 +79,7 @@ async function main() {
     assert.equal(await page.locator('#profile-checks [data-level=warning]').count(),3);
     await control('element-type').selectOption('gallery');
     assert.equal(await control('mark').inputValue(), 'GP-01');
+    assert.match(await control('bim-classification').innerText(),/^23\.23/);
     assert.equal(await page.locator('#profile-checks li').count(),0);
 
     // Reopen a genuine 0.1-format fixture through the native file input.

@@ -47,6 +47,17 @@
     return number.toFixed(12).replace(/0+$/, '');
   }
 
+  function bimData(state) {
+    const gallery = state['element-type'] === 'gallery';
+    return {
+      name: gallery ? 'Galerijplaat' : 'Balkonplaat',
+      type: gallery ? 'Prefab galerijplaat' : 'Prefab balkonplaat',
+      classification: gallery ? '23.23' : '23.22',
+      classificationName: gallery ? 'vloeren; constructief, galerijen' : 'vloeren; constructief, balkons',
+      material: 'beton_gewapend_prefab-element'
+    };
+  }
+
   function exportIfc(state, model, identity) {
     if (!uuidPattern.test(identity)) throw new Error('Het project mist een geldige elementidentiteit.');
     const records = [];
@@ -58,7 +69,8 @@
     const id = role => guid(identity, role);
     const list = refs => '(' + refs.join(',') + ')';
     const mark = String(state.mark || (state['element-type'] === 'gallery' ? 'GP-01' : 'BP-01'));
-    const name = state['element-type'] === 'gallery' ? 'Galerijplaat' : 'Balkonplaat';
+    const bim = bimData(state);
+    const name = bim.name;
 
     const world = add('IFCCARTESIANPOINT((0.,0.,0.))');
     const origin = add('IFCAXIS2PLACEMENT3D(' + world + ',$,$)');
@@ -104,13 +116,13 @@
     const items = model.parts.map(closedMesh);
     const representation = add('IFCSHAPEREPRESENTATION(' + body + ",'Body','Tessellation'," + list(items) + ')');
     const shape = add('IFCPRODUCTDEFINITIONSHAPE($,$,(' + representation + '))');
-    const slab = add('IFCSLAB(' + id(0) + ',$,' + quote(name) + ',$,$,' + place(storeyLocation) + ',' + shape + ',' + quote(mark) + ',.FLOOR.)');
+    const slab = add('IFCSLAB(' + id(0) + ',$,' + quote(name) + ',$,' + quote(bim.type) + ',' + place(storeyLocation) + ',' + shape + ',' + quote(mark) + ',.FLOOR.)');
     add('IFCRELCONTAINEDINSPATIALSTRUCTURE(' + id(6) + ',$,$,$,(' + slab + '),' + storey + ')');
 
-    const material = add("IFCMATERIAL('Prefab beton',$,'concrete')");
+    const material = add('IFCMATERIAL(' + quote(bim.material) + ",$,'concrete')");
     add('IFCRELASSOCIATESMATERIAL(' + id(7) + ',$,$,$,(' + slab + '),' + material + ')');
     const classification = add("IFCCLASSIFICATION($,$,$,'NL-SfB',$,$,$)");
-    const group = add("IFCCLASSIFICATIONREFERENCE($,'23','Vloeren'," + classification + ",$,$)");
+    const group = add('IFCCLASSIFICATIONREFERENCE($,' + quote(bim.classification) + ',' + quote(bim.classificationName) + ',' + classification + ',$,$)');
     add('IFCRELASSOCIATESCLASSIFICATION(' + id(14) + ',$,$,$,(' + slab + '),' + group + ')');
     function relateProperties(role, set) {
       add('IFCRELDEFINESBYPROPERTIES(' + id(role) + ',$,$,$,(' + slab + '),' + set + ')');
@@ -121,7 +133,10 @@
     function propertySet(role, name, properties) {
       return add('IFCPROPERTYSET(' + id(role) + ',$,' + quote(name) + ',$,' + list(properties) + ')');
     }
-    relateProperties(8, propertySet(9, 'Pset_SlabCommon', [property('IsExternal', 'IFCBOOLEAN', '.T.')]));
+    relateProperties(8, propertySet(9, 'Pset_SlabCommon', [
+      property('IsExternal', 'IFCBOOLEAN', '.T.'),
+      property('LoadBearing', 'IFCBOOLEAN', '.T.')
+    ]));
     const length = (name, mm) => property(name, 'IFCLENGTHMEASURE', real(mm / 1000));
     const label = (name, value) => property(name, 'IFCLABEL', quote(value));
     const bool = (name, value) => property(name, 'IFCBOOLEAN', value ? '.T.' : '.F.');
@@ -295,7 +310,7 @@
         const diameter=accessory.diameter/1000;
         const bar=add('IFCREINFORCINGBAR('+id(2000+accessory.index)+',$,'+
           quote('Wapeningsstaaf '+accessory.index)+','+quote('Indicatieve rechte staaf; constructief te dimensioneren')+
-          ',$,'+place(storeyLocation)+','+geometry+','+quote('W'+accessory.index)+','+
+          ','+quote('Rechte wapeningsstaaf')+','+place(storeyLocation)+','+geometry+','+quote('W'+accessory.index)+','+
           '$,'+real(diameter)+','+real(Math.PI*diameter*diameter/4)+','+real(accessory.length/1000)+',$,.PLAIN.)');
         bars.push(bar);
       } else if(accessory.kind==='isokorb') {
@@ -315,7 +330,7 @@
       }
     }
     if(bars.length) {
-      const steel=add("IFCMATERIAL('Wapeningsstaal',$,'steel')");
+      const steel=add("IFCMATERIAL('metaal_staal_generiek',$,'steel')");
       add('IFCRELASSOCIATESMATERIAL('+id(4100)+',$,$,$,'+list(bars)+','+steel+')');
       const pset=propertySet(4101,'OpenPrecast_Wapening',[
         label('Status','Indicatief; constructeur controleert aantal, dekking en verankering'),
@@ -324,7 +339,7 @@
       add('IFCRELDEFINESBYPROPERTIES('+id(4102)+',$,$,$,'+list(bars)+','+pset+')');
     }
     if(thermal.length) {
-      const insulation=add("IFCMATERIAL('Thermische onderbreking',$,'insulation')");
+      const insulation=add("IFCMATERIAL('isolatie_generiek_generiek',$,'insulation')");
       add('IFCRELASSOCIATESMATERIAL('+id(4200)+',$,$,$,'+list(thermal)+','+insulation+')');
       const pset=propertySet(4201,'OpenPrecast_ThermischeVerbinding',[
         label('Productfamilie','Schöck Isokorf '+state.isokorbType),
@@ -334,7 +349,7 @@
       add('IFCRELDEFINESBYPROPERTIES('+id(4202)+',$,$,$,'+list(thermal)+','+pset+')');
     }
     if(grates.length) {
-      const steel=add("IFCMATERIAL('Roosterstaal',$,'steel')");
+      const steel=add("IFCMATERIAL('metaal_staal_generiek',$,'steel')");
       add('IFCRELASSOCIATESMATERIAL('+id(5100)+',$,$,$,'+list(grates)+','+steel+')');
       for(const [index,element] of grates.entries()) {
         const grate=model.grates[index];
@@ -347,8 +362,10 @@
         add('IFCRELDEFINESBYPROPERTIES('+id(5300+index)+',$,$,$,('+element+'),'+pset+')');
       }
     }
-    if(bars.length||thermal.length||grates.length)
+    if(bars.length||thermal.length||grates.length) {
+      add('IFCRELASSOCIATESCLASSIFICATION('+id(4301)+',$,$,$,'+list([...bars,...thermal,...grates])+','+group+')');
       add('IFCRELCONTAINEDINSPATIALSTRUCTURE('+id(4300)+',$,$,$,'+list([...bars,...thermal,...grates])+','+storey+')');
+    }
 
     const timestamp = new Date().toISOString().slice(0, 19);
     return [
@@ -358,5 +375,5 @@
     ].join('\r\n');
   }
 
-  globalThis.PrecastIFC = Object.freeze({ newIdentity, export: exportIfc });
+  globalThis.PrecastIFC = Object.freeze({ newIdentity, bimData, export: exportIfc });
 })();
