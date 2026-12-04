@@ -1,0 +1,35 @@
+<!doctype html>
+<template>
+<style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#fff;color:#36363E;font-family:Inter,Arial,sans-serif}
+  #root *{box-sizing:border-box}
+  .rule{position:absolute;left:96px;right:96px;top:93px;height:2px;background:#d8d8d6}
+  .kicker{position:absolute;left:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;color:#686870}
+  .title{position:absolute;left:98px;top:170px;width:620px;font:700 72px/1.06 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em}
+  .title em{font-style:normal;color:#D97706}
+  .body{position:absolute;left:100px;top:385px;width:540px;font:400 32px/1.35 Inter,Arial,sans-serif}
+  .photo{position:absolute;overflow:hidden;border:2px solid #d5d5d3;border-radius:4px;background:white}
+  .photo img{position:absolute;max-width:none}
+  .fact{position:absolute;left:100px;bottom:110px;font:600 29px/1.25 Inter,Arial,sans-serif;color:#36363E}
+  .fact strong{color:#D97706}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:18px;background:#D97706}
+  .number{position:absolute;right:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;color:#686870}
+</style>
+<div id="root" data-composition-id="drain3" data-width="1920" data-height="1080">
+
+    <div class="rule"></div><div class="kicker">07 · DOORSNEDE LANGSGOOT</div><div class="number">GP-A01</div>
+    <h2 id="d3-title" class="title clip" data-start=".2" data-duration="5.8">Goot in het<br><em>beton</em></h2>
+    <p id="d3-body" class="body clip" data-start=".7" data-duration="5.3">De rechthoekige uitsparing loopt langs de vrije rand.</p>
+    <div class="photo" style="left:760px;top:155px;width:1065px;height:770px" data-layout-allow-overflow>
+      <img id="d3-detail" class="clip" data-start="0" data-duration="6" src="assets/ui/12-langsgoot-detail-canvas.png" style="width:1160px;left:-47px;top:18px" alt="In de app ingezoomde vector-doorsnede van de goot">
+    </div><div id="d3-fact" class="fact clip" data-start="1.3" data-duration="4.7">Breedte <strong>120 mm</strong> · diepte <strong>20 mm</strong></div><div class="bar"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused:true});
+  
+    tl.fromTo('#d3-title',{opacity:0,y:18},{opacity:1,y:0,duration:.35,ease:'power3.out'},.2);
+    tl.fromTo('#d3-detail',{scale:1.01},{scale:1.06,duration:5.7,ease:'power1.inOut'},0);
+  window.__timelines['drain3'] = tl;
+</script>
+</template>

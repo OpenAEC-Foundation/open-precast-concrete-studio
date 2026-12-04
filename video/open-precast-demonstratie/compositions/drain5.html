@@ -1,0 +1,40 @@
+<!doctype html>
+<template>
+<style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#fff;color:#36363E;font-family:Inter,Arial,sans-serif}
+  #root *{box-sizing:border-box}
+  .rule{position:absolute;left:96px;right:96px;top:93px;height:2px;background:#d8d8d6}
+  .kicker{position:absolute;left:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;color:#686870}
+  .title{position:absolute;left:98px;top:170px;width:620px;font:700 72px/1.06 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em}
+  .title em{font-style:normal;color:#D97706}
+  .body{position:absolute;left:100px;top:385px;width:540px;font:400 32px/1.35 Inter,Arial,sans-serif}
+  .photo{position:absolute;overflow:hidden;border:2px solid #d5d5d3;border-radius:4px;background:white}
+  .photo img{position:absolute;max-width:none}
+  .fact{position:absolute;left:100px;bottom:110px;font:600 29px/1.25 Inter,Arial,sans-serif;color:#36363E}
+  .fact strong{color:#D97706}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:18px;background:#D97706}
+  .number{position:absolute;right:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;color:#686870}
+</style>
+<div id="root" data-composition-id="drain5" data-width="1920" data-height="1080">
+
+    <div class="rule"></div><div class="kicker">09 · AFWATERING CONTROLEREN</div><div class="number">GP-V-GOOT-01</div>
+    <h2 id="d5-title" class="clip" data-start=".2" data-duration="6.8" style="position:absolute;left:98px;top:125px;font:700 63px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em">V-goot: <span style="color:#D97706">controleer de buitenlip</span></h2>
+    <div class="photo" style="left:98px;top:255px;width:1050px;height:650px" data-layout-allow-overflow>
+      <img id="d5-section" class="clip" data-start="0" data-duration="7" src="assets/ui/13-vgoot-waarschuwing-canvas.png" style="width:1120px;left:-35px;top:-45px" alt="Echte V-gootdoorsnede uit de app">
+    </div>
+    <div class="photo" style="left:1190px;top:255px;width:630px;height:650px" data-layout-allow-overflow>
+      <img id="d5-fields" class="clip" data-start="0" data-duration="7" src="assets/ui/13-vgoot-velden-2x.png" style="width:300px;left:165px;top:10px" alt="Werkelijke invoervelden van V-goot en HWA">
+      <img id="d5-warning" class="clip" data-start="1.3" data-duration="5.7" src="assets/ui/13-vgoot-waarschuwing-2x.png" style="width:570px;left:30px;top:410px" alt="Werkelijke waarschuwing: buitenlip ligt 1 mm lager dan HWA">
+    </div><div id="d5-fact" class="fact clip" data-start="1.4" data-duration="5.6" style="bottom:85px">De app waarschuwt bij <strong>1 mm</strong> hoogteverschil.</div><div class="bar"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused:true});
+  
+    tl.fromTo('#d5-title',{opacity:0,y:16},{opacity:1,y:0,duration:.35,ease:'power3.out'},.2);
+    tl.fromTo('#d5-warning',{opacity:0},{opacity:1,duration:.35,ease:'power2.out'},1.3);
+    tl.fromTo('#d5-fields',{scale:1.01},{scale:1.035,duration:6.7,ease:'power1.inOut'},0);
+    tl.fromTo('#d5-section',{scale:1.01},{scale:1.06,duration:6.7,ease:'power1.inOut'},0);
+  window.__timelines['drain5'] = tl;
+</script>
+</template>

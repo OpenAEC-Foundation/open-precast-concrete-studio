@@ -1,0 +1,35 @@
+<!doctype html>
+<template>
+<style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#fff;color:#36363E;font-family:Inter,Arial,sans-serif}
+  #root *{box-sizing:border-box}
+  .rule{position:absolute;left:96px;right:96px;top:93px;height:2px;background:#d8d8d6}
+  .kicker{position:absolute;left:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;color:#686870}
+  .title{position:absolute;left:98px;top:170px;width:620px;font:700 72px/1.06 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em}
+  .title em{font-style:normal;color:#D97706}
+  .body{position:absolute;left:100px;top:385px;width:540px;font:400 32px/1.35 Inter,Arial,sans-serif}
+  .photo{position:absolute;overflow:hidden;border:2px solid #d5d5d3;border-radius:4px;background:white}
+  .photo img{position:absolute;max-width:none}
+  .fact{position:absolute;left:100px;bottom:110px;font:600 29px/1.25 Inter,Arial,sans-serif;color:#36363E}
+  .fact strong{color:#D97706}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:18px;background:#D97706}
+  .number{position:absolute;right:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;color:#686870}
+</style>
+<div id="root" data-composition-id="drain1" data-width="1920" data-height="1080">
+
+    <div class="rule"></div><div class="kicker">05 · GALERIJPLAAT GP-A01</div><div class="number">ECHT MODEL · 3.600 × 1.800 mm</div>
+    <h2 id="d1-title" class="title clip" data-start=".2" data-duration="5.8">Afschot naar<br>de <em>goot</em></h2>
+    <p id="d1-body" class="body clip" data-start=".8" data-duration="5.2">Een vlak met 1,5% afschot voert water naar de vrije rand.</p>
+    <div class="photo" style="left:760px;top:155px;width:1065px;height:770px" data-layout-allow-overflow>
+      <img id="d1-model" class="clip" data-start="0" data-duration="6" src="assets/ui/10-galerij-3d-canvas.png" style="width:1660px;left:-290px;top:-135px" alt="Werkelijk 3D-model van galerijplaat met langsgoot">
+    </div><div id="d1-fact" class="fact clip" data-start="1.7" data-duration="4.3">Verval over 1.800 mm: <strong>27 mm</strong></div><div class="bar"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused:true});
+  
+    tl.fromTo('#d1-title',{opacity:0,y:18},{opacity:1,y:0,duration:.35,ease:'power3.out'},.2);
+    tl.fromTo('#d1-model',{scale:1.02},{scale:1.09,duration:5.7,ease:'power1.inOut'},0);
+  window.__timelines['drain1'] = tl;
+</script>
+</template>

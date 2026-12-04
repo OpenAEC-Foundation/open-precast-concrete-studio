@@ -2,6 +2,8 @@
 
 Met Open Precast Concrete Studio teken je prefab balkon- en galerijplaten, maak je een elementblad en exporteer je het betonlichaam naar IFC4.
 
+**Bekijk de [detailfilm van 87 seconden](https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/releases/download/v0.13.4/Open-Precast-Concrete-Studio-Detailfilm-1080p-NL.mp4).** De film is opgenomen uit de echte app en laat sparingen, roosters, afschot, goot, HWA, waterhol, waarschuwing voor een te lage buitenlip, kozijnkeep, ringgoot en BIM-gegevens zien. De [bewerkbare videobronnen](video/open-precast-demonstratie/README.md) staan in deze repository.
+
 De Windows-app gebruikt dezelfde Rust/WASM 3D-engine als Open Stair Studio. In de 3D-weergave klik of sleep je de **ViewCube** om een aanzicht te kiezen, wissel je tussen perspectief en orthografisch, en gebruik je **Snijbox** om het beton met zes instelbare vlakken en een Z-draaiing te bekijken. De snijbox verandert het betonvolume en de IFC-export niet. [Techniek, herkomst en fallback](viewport/README.md)
 
 De editor toont alleen instellingen die bij de huidige keuzes passen. Bijvoorbeeld: de Isokorf-invoer verdwijnt bij een ander aansluitprincipe, een ringgoot is alleen zichtbaar bij een geschikte contour en een ronde sparing heeft geen roostersponning. Een actieve instelling in een geopend ontwerp blijft zichtbaar als deze een conflict veroorzaakt, zodat je de keuze kunt corrigeren.

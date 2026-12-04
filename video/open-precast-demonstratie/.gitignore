@@ -1,0 +1,6 @@
+.hyperframes/
+.thumbnails/
+check-result.json
+renders/
+node_modules/
+*.mp4

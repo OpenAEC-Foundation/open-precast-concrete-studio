@@ -1,0 +1,30 @@
+{
+  "gallery": {
+    "mark": "GP-A01",
+    "volume": "1,077 m³",
+    "cutout": "8,870 L",
+    "drain": "HWA-reservering · X 720,0 / Y 1.680,0 / Z -45,2 mm",
+    "warning": ""
+  },
+  "warning": {
+    "mark": "GP-V-GOOT-01",
+    "volume": "1,084 m³",
+    "cutout": "1,080 L",
+    "drain": "HWA-reservering · X 1.800,0 / Y 1.590,0 / Z -33,8 mm",
+    "warning": "Let op, de buitenlip van de goot ligt 1 mm lager dan het HWA-punt. Water kan over de lip aflopen."
+  },
+  "kozijn": {
+    "mark": "BP-VEBO-D01",
+    "volume": "0,925 m³",
+    "cutout": "0,000 L",
+    "drain": "HWA-reservering · X 2.112,0 / Y 1.600,0 / Z 0,0 mm",
+    "warning": ""
+  },
+  "ring": {
+    "mark": "BP-RINGGOOT-01",
+    "volume": "0,912 m³",
+    "cutout": "13,200 L",
+    "drain": "HWA-reservering · X 1.600,0 / Y 1.500,0 / Z -15,0 mm",
+    "warning": ""
+  }
+}

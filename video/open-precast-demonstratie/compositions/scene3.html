@@ -1,0 +1,38 @@
+<!doctype html>
+<template>
+<style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#fff;color:#36363E;font-family:Inter,Arial,sans-serif}
+  #root *{box-sizing:border-box}
+  .rule{position:absolute;left:96px;right:96px;top:93px;height:2px;background:#d8d8d6}
+  .kicker{position:absolute;left:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;color:#686870}
+  .title{position:absolute;left:98px;top:170px;width:620px;font:700 72px/1.06 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em}
+  .title em{font-style:normal;color:#D97706}
+  .body{position:absolute;left:100px;top:385px;width:540px;font:400 32px/1.35 Inter,Arial,sans-serif}
+  .photo{position:absolute;overflow:hidden;border:2px solid #d5d5d3;border-radius:4px;background:white}
+  .photo img{position:absolute;max-width:none}
+  .fact{position:absolute;left:100px;bottom:110px;font:600 29px/1.25 Inter,Arial,sans-serif;color:#36363E}
+  .fact strong{color:#D97706}
+  .bar{position:absolute;left:0;right:0;bottom:0;height:18px;background:#D97706}
+  .number{position:absolute;right:98px;top:47px;font:600 28px/1.2 Inter,Arial,sans-serif;color:#686870}
+</style>
+<div id="root" data-composition-id="scene3" data-width="1920" data-height="1080">
+
+    <div class="rule"></div><div class="kicker">02 · SPARING EN ROOSTER</div><div class="number">BP-ROOSTER-01</div>
+    <h2 id="s3-title" class="clip" data-start="0.2" data-duration="5.8" style="position:absolute;left:98px;top:130px;font:700 63px/1.1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em">Een <span style="color:#D97706">beloopbaar rooster</span></h2>
+    <div class="photo" style="left:98px;top:255px;width:505px;height:690px" data-layout-allow-overflow>
+      <img id="s3-fields" class="clip" data-start="0" data-duration="6" src="assets/ui/02-sparing-velden.png" style="width:505px;left:0;top:-35px" alt="Sparingvelden uit de app">
+    </div>
+    <div class="photo" style="left:645px;top:255px;width:1180px;height:690px" data-layout-allow-overflow>
+      <img id="s3-plan" class="clip" data-start="0" data-duration="6" src="assets/ui/03-bovenaanzicht-canvas.png" style="width:1450px;left:-135px;top:-80px" alt="Bovenaanzicht van dezelfde sparing">
+    </div><div id="s3-fact" class="fact clip" data-start="1.2" data-duration="4.8" style="left:670px;bottom:120px;background:white;padding:12px 20px;border-left:7px solid #D97706">Oplegrand <strong>40 × 20 mm</strong></div><div class="bar"></div>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({paused:true});
+  
+    tl.fromTo('#s3-title',{opacity:0,y:16},{opacity:1,y:0,duration:.32,ease:'power3.out'},.2);
+    tl.fromTo('#s3-plan',{scale:1.01},{scale:1.07,duration:5.7,ease:'power1.inOut'},0);
+    tl.fromTo('#s3-fact',{opacity:0,x:-18},{opacity:1,x:0,duration:.3,ease:'power2.out'},1.2);
+  window.__timelines['scene3'] = tl;
+</script>
+</template>
