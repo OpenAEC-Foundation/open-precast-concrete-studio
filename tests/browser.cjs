@@ -5,11 +5,12 @@ const path = require('node:path');
 const os = require('node:os');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 const project = require('../src/project.js');
 
 async function download(page, button, name) {
   const pending = page.waitForEvent('download');
-  await page.locator('#' + button).click();
+  await ribbonCommand(page, button).click();
   const item = await pending;
   await item.saveAs(name);
   return fs.readFile(name,'utf8');
@@ -50,7 +51,7 @@ async function main() {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if(message.type() === 'error') errors.push(message.text()); });
-    const control = id => page.locator('#' + id);
+    const control = id => ribbonCommand(page, id);
     const url = pathToFileURL(path.resolve(__dirname,'../index.html')).href;
     await page.goto(url);
     assert.equal(await control('bim-material').innerText(),'beton_gewapend_prefab-element');

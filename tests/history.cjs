@@ -3,6 +3,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 
 async function main() {
   const browser = await chromium.launch({channel:process.env.OPCS_BROWSER || 'msedge'});
@@ -10,7 +11,7 @@ async function main() {
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    const field = id => page.locator('#'+id);
+    const field = id => ribbonCommand(page, id);
     const click = id => field(id).click();
     const value = id => field(id).inputValue();
     const undo = () => click('undo-edit'), redo = () => click('redo-edit');

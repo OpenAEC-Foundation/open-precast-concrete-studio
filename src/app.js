@@ -127,7 +127,10 @@
     }
   }
 
-  function setStatus(message) { get('status').textContent = message; }
+  function setStatus(message) {
+    get('status').textContent = message;
+    window.dispatchEvent(new CustomEvent('precast-status', {detail:{changed}}));
+  }
 
   function refreshProfile(state, model) {
     const profile = PrecastProfiles.assess(state, model);

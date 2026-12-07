@@ -3,13 +3,14 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 const project = require('../src/project.js');
 
 async function run() {
   const browser = await chromium.launch({channel:process.env.OPCS_BROWSER || 'msedge'});
   try {
     const page = await browser.newPage();
-    const field = id => page.locator('#' + id);
+    const field = id => ribbonCommand(page, id);
     await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
     await field('mark').fill('BEHOUD-MIJ');
     await field('new-project').click();

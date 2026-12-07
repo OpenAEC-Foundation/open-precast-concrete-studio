@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 @font-face{font-family:Inter;src:url('../public/stylebook/Inter-Regular.ttf')}@font-face{font-family:Inter;src:url('../public/stylebook/Inter-Medium.ttf');font-weight:500}@font-face{font-family:Inter;src:url('../public/stylebook/Inter-SemiBold.ttf');font-weight:600}
-@font-face{font-family:'Space Grotesk';src:url('../public/stylebook/SpaceGrotesk-Medium.ttf');font-weight:500}@font-face{font-family:'Space Grotesk';src:url('../public/stylebook/SpaceGrotesk-Bold.ttf');font-weight:700}@font-face{font-family:'JetBrains Mono';src:url('../public/stylebook/JetBrainsMono-Regular.ttf')}
+@font-face{font-family:'Space Grotesk';src:url('../public/stylebook/SpaceGrotesk-Medium.ttf');font-weight:500}@font-face{font-family:'Space Grotesk';src:url('../public/stylebook/SpaceGrotesk-Bold.ttf');font-weight:700}@font-face{font-family:'JetBrains Mono';src:url('../public/stylebook/JetBrainsMono-Regular.ttf')}@font-face{font-family:'Inter AEC';src:url('../public/stylebook/Inter-Regular.ttf');font-weight:400}
 :root{--oa-radius-small:8px;--oa-radius-medium:8px;--oa-radius-large:12px}
 html[data-oa-theme=light]{--oa-panel:#FAFAF9;--oa-frame:#F5F5F4;--oa-text:#36363E}
 html[data-oa-theme=dark]{--oa-panel:#36363E;--oa-frame:#2A2A32}

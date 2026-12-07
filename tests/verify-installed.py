@@ -36,6 +36,21 @@ MARK = "BP-WIN-01"
 ROOT = Path(__file__).resolve().parents[1]
 
 
+RIBBON_TAB_FOR = {
+    "new-project": "bestand", "open-project": "bestand", "save-project": "bestand",
+    "undo-edit": "start", "redo-edit": "start", "print-drawing": "uitvoer",
+    "export-ifc": "uitvoer", "open-feedback": "help", "check-updates": "help",
+}
+
+
+def ribbon_command(page, name):
+    tab_name = RIBBON_TAB_FOR.get(name)
+    if tab_name:
+        tab = page.locator("#ribbon-tab-" + tab_name)
+        if tab.get_attribute("aria-selected") != "true":
+            tab.click()
+    return page.locator("#" + name)
+
 def registered_installations():
     key = rf"Software\Microsoft\Windows\CurrentVersion\Uninstall\{PRODUCT}"
     for hive in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
@@ -185,7 +200,7 @@ def draw_and_save(page, pid, folder, phase):
     page.screenshot(path=folder / (MARK + ".png"))
     for button, extension in [("save-project", ".opc.json"), ("export-ifc", ".ifc")]:
         target = folder / (MARK + extension)
-        field(button).click()
+        ribbon_command(page, button).click()
         save_dialog(pid, target)
         # A Windows Save dialog can briefly create and remove an empty placeholder.
         # All supported app versions confirm only after the final file is on disk.
@@ -198,7 +213,7 @@ def draw_and_save(page, pid, folder, phase):
 def check_sheet_pdf(page, pid, folder, expected_volume):
     mark = page.locator("#mark").input_value()
     target = folder / (mark + ".pdf")
-    page.locator("#print-drawing").click()
+    ribbon_command(page, "print-drawing").click()
     save_dialog(pid, target)
     page.get_by_text("Elementblad als PDF opgeslagen", exact=True).wait_for()
     sheet, = PdfReader(target).pages
@@ -254,7 +269,7 @@ def check_feedback(page, pid, folder):
         })""", canary)
         assert directive == "connect-src" and not unexpected, (directive, unexpected)
         if not config.get("app"):
-            page.locator("#open-feedback").click()
+            ribbon_command(page, "open-feedback").click()
             assert page.locator("#feedback-registration").is_visible()
             assert page.locator("#feedback-submit").is_disabled()
             page.locator("#feedback-message").fill(note)
@@ -268,7 +283,7 @@ def check_feedback(page, pid, folder):
             page.locator("#feedback-close").click()
         page.evaluate("version => { window.PrecastFeedbackConfig = Object.freeze({app:'opcs-desktop-test', version}); }",
                       config["version"])
-        page.locator("#open-feedback").click()
+        ribbon_command(page, "open-feedback").click()
         page.locator("#feedback-category").select_option("feature")
         page.locator("#feedback-message").fill(note)
         page.locator("#feedback-submit").click()
@@ -313,7 +328,7 @@ def check_local_feature_export(page, pid, folder):
     expected = .90048-opening_deduction+local_addition
     assert page.locator("#volume-value").inner_text() == "0,868 m³"
     target = folder / "BP-S01-sparing-en-randprofiel.ifc"
-    page.locator("#export-ifc").click()
+    ribbon_command(page, "export-ifc").click()
     save_dialog(pid,target)
     page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
     model = ifcopenshell.open(str(target))
@@ -338,7 +353,7 @@ def check_local_feature_export(page, pid, folder):
     page.locator("#section-x").fill("1100")
     assert svg.locator('[data-section="void"]').count() == 0
     with_bore = folder / "BP-S01-zijboring.ifc"
-    page.locator("#export-ifc").click()
+    ribbon_command(page, "export-ifc").click()
     save_dialog(pid,with_bore)
     page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
     file = ifcopenshell.open(str(with_bore))
@@ -357,7 +372,7 @@ def check_local_feature_export(page, pid, folder):
 
 def check_design_controls(page, pid, folder):
     def button(name):
-        return page.locator("#" + name)
+        return ribbon_command(page, name)
 
     button("new-project").click()
     button("cancel-element").click()
@@ -453,7 +468,7 @@ def check_design_controls(page, pid, folder):
 
 
 def check_rebar_isokorb_grate(page, pid, folder):
-    page.locator("#new-project").click()
+    ribbon_command(page, "new-project").click()
     page.get_by_role("radio", name="Rechte balkonplaat", exact=False).check()
     page.locator("#create-element").click()
     page.locator("#slope").fill("0")
@@ -475,7 +490,7 @@ def check_rebar_isokorb_grate(page, pid, folder):
     assert page.locator("#gpu-accessories-only").get_attribute("aria-pressed")=="true"
     page.locator("#gpu-accessories-only").click()
     target=folder / "BP-wapening-isokorf-rooster.ifc"
-    page.locator("#export-ifc").click()
+    ribbon_command(page, "export-ifc").click()
     save_dialog(pid,target)
     page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
     model=ifcopenshell.open(str(target))
@@ -492,7 +507,7 @@ def check_rebar_isokorb_grate(page, pid, folder):
 
 
 def check_vebo_feature_export(page, pid, folder):
-    page.locator("#new-project").click()
+    ribbon_command(page, "new-project").click()
     page.get_by_role("radio", name="Rechte balkonplaat", exact=False).check()
     page.locator("#create-element").click()
     page.locator("#slope").fill("0")
@@ -502,7 +517,7 @@ def check_vebo_feature_export(page, pid, folder):
     page.locator('[data-view="plan"]').click()
     assert page.locator('#plan-view [data-plan="ring-gutter"]').count() == 4
     target=folder / "BP-VEBO-ringgoot.ifc"
-    page.locator("#export-ifc").click()
+    ribbon_command(page, "export-ifc").click()
     save_dialog(pid,target)
     page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
     model=ifcopenshell.open(str(target))
@@ -518,7 +533,7 @@ def check_vebo_feature_export(page, pid, folder):
     card.locator('[data-key="type"]').select_option("frame-step")
     assert page.locator("#volume-value").inner_text()=="0,924 m³"
     target=folder / "BP-VEBO-randdetail.ifc"
-    page.locator("#export-ifc").click()
+    ribbon_command(page, "export-ifc").click()
     save_dialog(pid,target)
     page.get_by_text("IFC-bestand opgeslagen",exact=True).wait_for()
     model=ifcopenshell.open(str(target))
@@ -540,7 +555,7 @@ def exercise_older_version(page):
 def export_restored_revision(page, pid, folder):
     assert page.locator("#mark").input_value() == "BP-LOKAAL"
     with page.expect_file_chooser() as chooser:
-        page.locator("#open-project").click()
+        ribbon_command(page, "open-project").click()
     chooser.value.set_files(folder / (MARK + ".opc.json"))
     page.get_by_text(f"Geopend · {MARK}.opc.json", exact=True).wait_for()
     assert page.locator("#mark").input_value() == MARK
@@ -556,7 +571,7 @@ def export_restored_revision(page, pid, folder):
     assert page.locator("#channelProfile").input_value() == "rect"
     assert page.locator("#dripGroove").is_checked()
     target = folder / "BP-LOKAAL.ifc"
-    page.locator("#export-ifc").click()
+    ribbon_command(page, "export-ifc").click()
     save_dialog(pid, target)
     page.get_by_text("IFC-bestand opgeslagen", exact=True).wait_for()
 
@@ -624,7 +639,7 @@ def exercise(executable, folder, profile, phase):
                     page.locator("#length").fill("3140")
                     assert page.locator("#volume-value").inner_text() == "0,674 m³"
             if audit_buttons:
-                page.locator("#check-updates").click()
+                ribbon_command(page, "check-updates").click()
                 page.locator("#update-banner").wait_for(state="visible", timeout=45000)
                 assert page.locator("#update-message").inner_text()
                 page.locator("#dismiss-update").click()

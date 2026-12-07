@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 
 (async()=>{
   const browser=await chromium.launch({channel:process.env.OPCS_BROWSER||'msedge'});
@@ -28,16 +29,16 @@ const {chromium}=require('playwright');
     assert.ok(await page.locator('#plan-view [data-plan="typed-edge-detail"]').count()>=6);
     await second.locator('[data-key="type"]').selectOption('masonry-step');
     assert.match(await page.locator('#invalid').innerText(),/hoek niet aan/);
-    assert.equal(await page.locator('#export-ifc').isDisabled(),true);
+    assert.equal(await ribbonCommand(page,'export-ifc').isDisabled(),true);
     await second.locator('[data-key="type"]').selectOption('frame-step');
     const pending=page.waitForEvent('download');
-    await page.locator('#export-ifc').click();
+    await ribbonCommand(page,'export-ifc').click();
     let ifc='';
     for await (const chunk of await (await pending).createReadStream()) ifc+=chunk;
     assert.match(ifc,/Aantal getypeerde randdetails/);
     assert.match(ifc,/Kozijnsponning met ondersprong/);
     const save=page.waitForEvent('download');
-    await page.locator('#save-project').click();
+    await ribbonCommand(page,'save-project').click();
     let json='';
     for await (const chunk of await (await save).createReadStream()) json+=chunk;
     const project=JSON.parse(json);

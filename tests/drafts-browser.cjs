@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const ribbonCommand = require('./ribbon.cjs');
 
 async function checkVersionSixDraft(browser, url) {
   const context = await browser.newContext();
@@ -79,7 +80,7 @@ module.exports = async function checkDrafts(browser, url, directory) {
   const context = await browser.newContext();
   try {
     const page = await context.newPage();
-    const field = id => page.locator('#' + id);
+    const field = id => ribbonCommand(page, id);
     const example = path.resolve(__dirname,'../examples/GP-A01.opc.json');
     async function importFile(filename) {
       await field('file-input').setInputFiles(filename);

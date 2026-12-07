@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 
 async function main() {
   const browser = await chromium.launch({channel:process.env.OPCS_BROWSER || 'msedge'});
@@ -102,10 +103,10 @@ async function main() {
 
     // The view survives a cancelled command, while new and imported files open in full.
     await plus.click();
-    await page.locator('#new-project').click();
+    await ribbonCommand(page,'new-project').click();
     await page.locator('#cancel-element').click();
     assert.equal(await scale.textContent(), '125%');
-    await page.locator('#new-project').click();
+    await ribbonCommand(page,'new-project').click();
     await page.locator('#create-element').click();
     assert.deepEqual(await box(iso), full);
     assert.deepEqual(await box(plan), full);
@@ -116,7 +117,7 @@ async function main() {
 
     for (const width of [320,620,768,1024,1440]) {
       await page.setViewportSize({width,height:850});
-      const header = await page.locator('.topbar button').evaluateAll(buttons => buttons.map(button => {
+      const header = await page.locator('.oa-shell-titlebar button').evaluateAll(buttons => buttons.map(button => {
         const box = button.getBoundingClientRect();
         return {left:box.left, right:box.right, top:box.top, bottom:box.bottom, name:button.id};
       }));

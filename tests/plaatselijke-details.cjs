@@ -6,6 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 const {readView} = require('../scripts/praktijk-editor.cjs');
 const project = require('../src/project.js');
 const {build} = require('../src/model.js');
@@ -47,7 +48,7 @@ async function changeRow(row, values) {
 
 async function download(page,id,dir) {
   const pending=page.waitForEvent('download');
-  await page.locator('#'+id).click();
+  await ribbonCommand(page,id).click();
   const file=await pending, output=path.join(dir,file.suggestedFilename());
   await file.saveAs(output);
   return output;
@@ -85,7 +86,7 @@ async function run() {
     // Deliberately move the rectangular opening outside the plate; recover using ordinary controls.
     const rows=page.locator('[data-detail="openings"]');
     await changeRow(rows.nth(0),{x:-1});
-    assert.ok(await page.locator('#export-ifc').isDisabled());
+    assert.ok(await ribbonCommand(page,'export-ifc').isDisabled());
     await changeRow(rows.nth(0),{x:1100});
     const projectPath=await download(page,'save-project',folder);
     const record=JSON.parse(await fs.readFile(projectPath,'utf8'));
@@ -108,7 +109,7 @@ async function run() {
     await changeRow(locals.nth(1),{face:'top',inset:30,reverse:true});
     await page.selectOption('#thicknessMode','custom');
     await page.fill('#sectionProfile','0;220\n1000;160');
-    assert.ok(await page.locator('#export-ifc').isDisabled());
+    assert.ok(await ribbonCommand(page,'export-ifc').isDisabled());
     await page.fill('#sectionProfile','0;220\n200;220\n200;160\n1490;160');
     const customVolume=((200*220+1290*160)*2380-(600*600+circularArea)*160+1040*175*40-440*180*28/2)/1e9;
     assert.equal(await page.locator('#volume-value').innerText(),volumeLabel(customVolume));
@@ -136,8 +137,8 @@ async function run() {
       }
     }
     await boreRows.first().locator('[data-key="z"]').fill('90');
-    assert.ok(await page.locator('#export-ifc').isDisabled());
-    await page.locator('#undo-edit').click();
+    assert.ok(await ribbonCommand(page,'export-ifc').isDisabled());
+    await ribbonCommand(page,'undo-edit').click();
     assert.equal(await boreRows.first().locator('[data-key="z"]').inputValue(),'-57.1');
     const bored=JSON.parse(await fs.readFile(await download(page,'save-project',folder),'utf8'));
     assert.equal(bored.identity,example.identity);

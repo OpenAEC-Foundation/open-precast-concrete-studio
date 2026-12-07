@@ -1,4 +1,6 @@
 OpenAEC Foundation — OpenAEC Blueprint 2026.45.0 (ontwerp 0.4).
 openaec-tokens.css is ongewijzigd overgenomen uit de lokale Open Stair Studio-distributie.
+openaec-components.css is ongewijzigd overgenomen uit dezelfde OpenAEC Blueprint-distributie.
 Bron: https://github.com/OpenAEC-Foundation/OpenAEC-Blueprint/tree/2eb8a958bbfe864dea81237e8890cf2405620b7d/web
 CC BY-SA 4.0. Zie BLUEPRINT-LICENSE.txt.
+frame.svg is het ongewijzigde B2-iconensprite uit web/icons. index.html gebruikt geselecteerde lokale kopieën van deze symbolen. De iconen vallen onder LGPL-3.0-only; zie ICONS-LICENSE.txt.

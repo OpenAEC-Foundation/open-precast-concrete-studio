@@ -3,6 +3,7 @@ const path = require('node:path');
 const fs = require('node:fs/promises');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
+const ribbonCommand = require('./ribbon.cjs');
 
 const service = 'https://open-feedback-studio.pages.dev/api/feedback';
 const issue = 'https://github.com/OpenAEC-Foundation/open-precast-concrete-studio/issues/123';
@@ -32,7 +33,7 @@ async function main() {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', msg => { if (msg.type()==='error') errors.push(msg.text()); });
     await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
-    const el = id => page.locator('#'+id);
+    const el = id => ribbonCommand(page, id);
     const active = () => page.evaluate(() => document.activeElement.id);
     const configure = app => page.evaluate(id => {
       window.PrecastFeedbackConfig = {app:id, version:'1.2.3'};

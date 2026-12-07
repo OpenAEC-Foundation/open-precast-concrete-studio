@@ -34,6 +34,7 @@
       "../LICENSE": "LICENSE.txt",
       "../public/blueprint/NOTICE.txt": "licenses/blueprint/NOTICE.txt",
       "../public/blueprint/BLUEPRINT-LICENSE.txt": "licenses/blueprint/BLUEPRINT-LICENSE.txt",
+      "../public/blueprint/ICONS-LICENSE.txt": "licenses/blueprint/ICONS-LICENSE.txt",
       "../public/stylebook/NOTICE.txt": "licenses/stylebook/NOTICE.txt",
       "../viewport/LICENSE": "licenses/viewport/LGPL-3.0.txt",
       "../src/vendor/EARCUT-LICENSE.txt": "licenses/earcut/ISC.txt"
