@@ -6,6 +6,7 @@ const tabByCommand = new Map([
   ['redo-edit', 'start'],
   ['print-drawing', 'uitvoer'],
   ['export-ifc', 'uitvoer'],
+  ['export-ifcx', 'uitvoer'],
   ['open-feedback', 'help'],
   ['check-updates', 'help']
 ]);

@@ -415,7 +415,7 @@
         const saved = await desktop.invoke('save_document', {kind, suggestedName, contents});
         if (revision !== importNumber) return;
         if (saved && !isIfc && !isIfcX) changed = false;
-        setStatus(saved ? (isIfc ? 'IFC-bestand opgeslagen' : isIfcX ? 'IFCX-bestand opgeslagen · OpenAEC-schema v2026.52.0' : 'Ontwerp opgeslagen') : 'Opslaan geannuleerd');
+        setStatus(saved ? (isIfc ? 'IFC-bestand opgeslagen' : isIfcX ? 'IFCX-bestand opgeslagen · OpenAEC-schema v' + PrecastIFC.ifcxSchema : 'Ontwerp opgeslagen') : 'Opslaan geannuleerd');
       } else {
         download(contents, suggestedName, isIfc ? 'application/x-step' : 'application/json');
         if (!isIfc && !isIfcX) downloadRevision = revision;
@@ -430,13 +430,16 @@
     const number = importNumber;
     try {
       if (file.name.toLowerCase().endsWith('.ifcx')) {
-        const header = await file.slice(0, 131072).text();
-        const version = header.match(/"openaecSchema"\s*:\s*"([^"]+)"/)?.[1] || 'onbekend';
+        const {version, conflict} = PrecastIFC.ifcxSchemaVersion(await file.slice(0, 131072).text());
+        const schema = version ? 'v' + version : 'onbekend';
         if (number === importNumber && request === openRequest) {
           get('ifcx-details-file').textContent = file.name;
-          get('ifcx-details-version').textContent = 'OpenAEC-schema v' + version;
+          get('ifcx-details-version').textContent = 'OpenAEC-schema ' + schema;
+          get('ifcx-details-warning').hidden = !conflict;
+          get('ifcx-details-warning').textContent = conflict ?
+            'Let op: de header noemt schema v' + conflict + '. De versie uit imports geldt.' : '';
           get('ifcx-details-dialog').showModal();
-          setStatus('IFCX-bestandsdetails geopend · schema v' + version);
+          setStatus('IFCX-bestandsdetails geopend · schema ' + schema);
         }
         return;
       }
@@ -482,6 +485,7 @@
   });
   get('save-project').addEventListener('click', () => saveDocument('project'));
   get('export-ifc').addEventListener('click', () => saveDocument('ifc'));
+  get('ifcx-schema').textContent = 'v' + PrecastIFC.ifcxSchema;
   get('export-ifcx').addEventListener('click', () => saveDocument('ifcx'));
   get('print-drawing').addEventListener('click', async () => {
     if (!currentModel) return;

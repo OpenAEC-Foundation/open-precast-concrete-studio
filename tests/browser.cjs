@@ -92,6 +92,23 @@ async function main() {
     await control('mark').fill('GP-Z01');
     await control('storey').fill('02 Verdieping');
     await control('upstandHeight').fill('140');
+    const ifcxFile = path.join(dir,'GP-Z01.ifcx');
+    const layer = JSON.parse(await download(page,'export-ifcx',ifcxFile));
+    assert.equal(layer.data[0].attributes['bsi::ifc::prop::Name'],'GP-Z01');
+    const openIfcX = async (file, version, warning) => {
+      await control('file-input').setInputFiles(file);
+      const dialog = page.locator('#ifcx-details-dialog');
+      await dialog.waitFor();
+      assert.equal(await dialog.locator('#ifcx-details-version').innerText(),'OpenAEC-schema '+version);
+      assert.equal(await dialog.locator('#ifcx-details-warning').isVisible(),warning);
+      await dialog.getByRole('button',{name:'Sluiten'}).click();
+    };
+    const stamped = {...layer,header:{...layer.header,openaecSchema:'2026.52.0'}};
+    const asFile = value => ({name:'ouder.ifcx',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});
+    await openIfcX(ifcxFile,'v2026.52.1',false);
+    await openIfcX(asFile(stamped),'v2026.52.1',true);
+    await openIfcX(asFile({...stamped,imports:[]}),'v2026.52.0',false);
+    await openIfcX(asFile({...layer,imports:[]}),'onbekend',false);
     const jsonFile = path.join(dir,'GP-Z01.opc.json');
     const json = await download(page,'save-project',jsonFile);
     const saved = JSON.parse(json);
