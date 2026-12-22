@@ -16,6 +16,7 @@ async fn save_document(
 ) -> Result<bool, String> {
     let (title, filter, extension) = match kind.as_str() {
         "ifc" => ("IFC4 exporteren", "IFC-model", "ifc"),
+        "ifcx" => ("IFCX alpha exporteren", "IFCX-model", "ifcx"),
         "project" => ("Ontwerp opslaan", "Open Precast-ontwerp", "json"),
         "feedback" => ("Feedbackconcept opslaan", "Tekstbestand", "txt"),
         _ => return Err("Onbekend documenttype.".into()),

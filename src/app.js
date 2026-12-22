@@ -399,27 +399,29 @@
 
   async function saveDocument(kind) {
     const isIfc = kind === 'ifc';
+    const isIfcX = kind === 'ifcx';
     if (!currentModel && (isIfc || locallySaved)) return;
     const revision = importNumber;
     try {
       const state = currentModel?.state;
       let contents;
       if (isIfc) contents = PrecastIFC.export(state, currentModel, identity);
+      else if (isIfcX) contents = JSON.stringify(PrecastIFC.exportIfcX(state, currentModel, identity), null, 2);
       else if (locallySaved) contents = PrecastProject.encode(state, identity, projectName);
       else contents = draftContents();
-      const suggestedName = documentMark() + (isIfc ? '.ifc' : '.opc.json');
+      const suggestedName = documentMark() + (isIfc ? '.ifc' : isIfcX ? '.ifcx' : '.opc.json');
       const desktop = window.__TAURI__?.core;
       if (desktop) {
         const saved = await desktop.invoke('save_document', {kind, suggestedName, contents});
         if (revision !== importNumber) return;
-        if (saved && !isIfc) changed = false;
-        setStatus(saved ? (isIfc ? 'IFC-bestand opgeslagen' : 'Ontwerp opgeslagen') : 'Opslaan geannuleerd');
+        if (saved && !isIfc && !isIfcX) changed = false;
+        setStatus(saved ? (isIfc ? 'IFC-bestand opgeslagen' : isIfcX ? 'IFCX-bestand opgeslagen · OpenAEC-schema v2026.52.0' : 'Ontwerp opgeslagen') : 'Opslaan geannuleerd');
       } else {
         download(contents, suggestedName, isIfc ? 'application/x-step' : 'application/json');
-        if (!isIfc) downloadRevision = revision;
+        if (!isIfc && !isIfcX) downloadRevision = revision;
       }
     } catch (error) {
-      setStatus((isIfc ? 'IFC-export mislukt. ' : 'Opslaan mislukt. ') + (error.message || error));
+      setStatus((isIfc ? 'IFC-export mislukt. ' : isIfcX ? 'IFCX-export mislukt. ' : 'Opslaan mislukt. ') + (error.message || error));
     }
   }
 
@@ -427,6 +429,12 @@
     const request = ++openRequest;
     const number = importNumber;
     try {
+      if (file.name.toLowerCase().endsWith('.ifcx')) {
+        const header = await file.slice(0, 131072).text();
+        const version = header.match(/"openaecSchema"\s*:\s*"([^"]+)"/)?.[1] || 'onbekend';
+        if (number === importNumber && request === openRequest) setStatus('Gekozen IFCX · OpenAEC-schema v' + version + ' · IFCX-modellen openen is nog niet beschikbaar');
+        return;
+      }
       if (file.size > 1_000_000) throw new Error('Het ontwerpbestand is te groot.');
       const content = await file.text();
       const loaded = PrecastProject.decode(content, PrecastIFC.newIdentity);
@@ -469,6 +477,7 @@
   });
   get('save-project').addEventListener('click', () => saveDocument('project'));
   get('export-ifc').addEventListener('click', () => saveDocument('ifc'));
+  get('export-ifcx').addEventListener('click', () => saveDocument('ifcx'));
   get('print-drawing').addEventListener('click', async () => {
     if (!currentModel) return;
     const desktop = window.__TAURI__?.core;
