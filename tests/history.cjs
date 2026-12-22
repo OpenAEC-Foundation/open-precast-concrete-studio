@@ -1,3 +1,5 @@
+require('../src/ifc.js');
+const editableDesign = globalThis.PrecastIFC.readDesign;
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -82,7 +84,7 @@ async function main() {
     assert.equal(await value('thicknessMode'),'linear');
     await field('mark').fill('GETEST');
     const file = await download('save-project');
-    assert.equal(JSON.parse(file).identity,initial.identity);
+    assert.equal(JSON.parse(editableDesign(file)).identity,initial.identity);
 
     await click('new-project');
     await click('cancel-element');
@@ -93,8 +95,8 @@ async function main() {
     assert.ok(await field('redo-edit').isDisabled());
     assert.notEqual((await draft()).identity,initial.identity);
     await field('length').fill('5000');
-    await field('file-input').setInputFiles({name:'heropen.opc.json',mimeType:'application/json',buffer:Buffer.from(file)});
-    await page.getByText('Geopend · heropen.opc.json',{exact:true}).waitFor();
+    await field('file-input').setInputFiles({name:'heropen.ifcx',mimeType:'application/json',buffer:Buffer.from(file)});
+    await page.getByText('Geopend · heropen.ifcx',{exact:true}).waitFor();
     assert.equal(await value('mark'),'GETEST');
     assert.ok(await field('undo-edit').isDisabled());
     await field('mark').fill('ANDER');

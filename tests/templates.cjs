@@ -1,3 +1,5 @@
+require('../src/ifc.js');
+const editableDesign = globalThis.PrecastIFC.readDesign;
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -34,8 +36,8 @@ async function run() {
       const saving = page.waitForEvent('download');
       await field('save-project').click();
       const file = await saving;
-      assert.equal(file.suggestedFilename(), mark + '.opc.json');
-      const record = project.decode(await fs.readFile(await file.path(), 'utf8'));
+      assert.equal(file.suggestedFilename(), mark + '.ifcx');
+      const record = project.decode(editableDesign(await fs.readFile(await file.path(), 'utf8')));
       assert.equal(record.state.mark, mark);
       assert.ok(Math.abs(project.validate(record.state).volumeM3 - volume) < 1e-9);
       assert.ok(!identities.has(record.identity));

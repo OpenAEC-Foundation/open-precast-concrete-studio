@@ -1,5 +1,7 @@
 // A real studio edit, file round-trip and measured transverse views. The IFC
 // reader reuses the same dimensional fixture through --write-fixture.
+require('../src/ifc.js');
+const editableDesign = globalThis.PrecastIFC.readDesign;
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
@@ -89,7 +91,7 @@ async function run() {
     assert.ok(await ribbonCommand(page,'export-ifc').isDisabled());
     await changeRow(rows.nth(0),{x:1100});
     const projectPath=await download(page,'save-project',folder);
-    const record=JSON.parse(await fs.readFile(projectPath,'utf8'));
+    const record=JSON.parse(editableDesign(await fs.readFile(projectPath,'utf8')));
     for(const [key,details] of [['openings',state.openings],['localProfiles',state.localProfiles]]) {
       assert.equal(record.element[key].length,details.length);
       details.forEach((detail,i)=>Object.entries(detail).forEach(([k,v])=>assert.equal(record.element[key][i][k],v)));
@@ -113,7 +115,7 @@ async function run() {
     await page.fill('#sectionProfile','0;220\n200;220\n200;160\n1490;160');
     const customVolume=((200*220+1290*160)*2380-(600*600+circularArea)*160+1040*175*40-440*180*28/2)/1e9;
     assert.equal(await page.locator('#volume-value').innerText(),volumeLabel(customVolume));
-    const customProject=JSON.parse(await fs.readFile(await download(page,'save-project',folder),'utf8'));
+    const customProject=JSON.parse(editableDesign(await fs.readFile(await download(page,'save-project',folder),'utf8')));
     assert.deepEqual(customProject.element.sectionProfile,[[0,220],[200,220],[200,160],[1490,160]]);
     assert.deepEqual(['top',30,true],['face','inset','reverse'].map(k=>customProject.element.localProfiles[1][k]));
     // Load the preceding format, then drill both ends using the normal editor controls.
@@ -140,7 +142,7 @@ async function run() {
     assert.ok(await ribbonCommand(page,'export-ifc').isDisabled());
     await ribbonCommand(page,'undo-edit').click();
     assert.equal(await boreRows.first().locator('[data-key="z"]').inputValue(),'-57.1');
-    const bored=JSON.parse(await fs.readFile(await download(page,'save-project',folder),'utf8'));
+    const bored=JSON.parse(editableDesign(await fs.readFile(await download(page,'save-project',folder),'utf8')));
     assert.equal(bored.identity,example.identity);
     assert.deepEqual(bored.element.sideBores.map(b=>b.side),['left','right']);
     await boreRows.first().locator('button[data-remove]').click();

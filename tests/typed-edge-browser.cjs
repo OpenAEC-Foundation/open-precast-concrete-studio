@@ -1,3 +1,5 @@
+require('../src/ifc.js');
+const editableDesign = globalThis.PrecastIFC.readDesign;
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -41,7 +43,7 @@ const ribbonCommand = require('./ribbon.cjs');
     await ribbonCommand(page,'save-project').click();
     let json='';
     for await (const chunk of await (await save).createReadStream()) json+=chunk;
-    const project=JSON.parse(json);
+    const project=JSON.parse(editableDesign(json));
     assert.equal(project.element.edgeDetails.length,2);
     assert.equal(project.schema,'open-precast-concrete-studio/0.11');
     assert.deepEqual(errors,[]);
