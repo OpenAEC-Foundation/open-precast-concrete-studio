@@ -432,7 +432,12 @@
       if (file.name.toLowerCase().endsWith('.ifcx')) {
         const header = await file.slice(0, 131072).text();
         const version = header.match(/"openaecSchema"\s*:\s*"([^"]+)"/)?.[1] || 'onbekend';
-        if (number === importNumber && request === openRequest) setStatus('Gekozen IFCX · OpenAEC-schema v' + version + ' · IFCX-modellen openen is nog niet beschikbaar');
+        if (number === importNumber && request === openRequest) {
+          get('ifcx-details-file').textContent = file.name;
+          get('ifcx-details-version').textContent = 'OpenAEC-schema v' + version;
+          get('ifcx-details-dialog').showModal();
+          setStatus('IFCX-bestandsdetails geopend · schema v' + version);
+        }
         return;
       }
       if (file.size > 1_000_000) throw new Error('Het ontwerpbestand is te groot.');
