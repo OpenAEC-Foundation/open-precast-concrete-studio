@@ -21,6 +21,7 @@
   let locallySaved = true;
   let manualProfile = null;
   let validProject = '';
+  let originalLayer = null;
   let changed = false;
   let downloadRevision = -1;
   const undoSteps = [], redoSteps = [];
@@ -276,8 +277,8 @@
   function remember(opening = false) {
     try {
       const content = draftContents();
-      if (opening) PrecastDrafts.open(content);
-      else PrecastDrafts.write(content);
+      if (opening) PrecastDrafts.open(content,originalLayer);
+      else PrecastDrafts.write(content,originalLayer);
       locallySaved = true;
     } catch { locallySaved = false; }
     get('save-project').disabled = !currentModel && locallySaved;
@@ -407,9 +408,8 @@
       let contents;
       if (isIfc) contents = PrecastIFC.export(state, currentModel, identity);
       else if (isIfcX) contents = JSON.stringify(PrecastIFC.exportIfcX(state, currentModel, identity), null, 2);
-      else if (locallySaved) contents = PrecastProject.encode(state, identity, projectName);
-      else contents = draftContents();
-      const suggestedName = documentMark() + (isIfc ? '.ifc' : isIfcX ? '.ifcx' : '.opc.json');
+      else contents = PrecastIFC.writeDesign(draftContents(), originalLayer);
+      const suggestedName = documentMark() + (isIfc ? '.ifc' : '.ifcx');
       const desktop = window.__TAURI__?.core;
       if (desktop) {
         const saved = await desktop.invoke('save_document', {kind, suggestedName, contents});
@@ -429,7 +429,11 @@
     const request = ++openRequest;
     const number = importNumber;
     try {
-      if (file.name.toLowerCase().endsWith('.ifcx')) {
+      const ifcx = file.name.toLowerCase().endsWith('.ifcx');
+      if (ifcx && file.size > 64_000_000) throw new Error('Het IFCX-bestand is te groot.');
+      const source = ifcx ? await file.text() : null;
+      const design = ifcx ? PrecastIFC.readDesign(source) : null;
+      if (ifcx && design === null) {
         const {version, conflict} = PrecastIFC.ifcxSchemaVersion(await file.slice(0, 131072).text());
         const schema = version ? 'v' + version : 'onbekend';
         if (number === importNumber && request === openRequest) {
@@ -443,12 +447,13 @@
         }
         return;
       }
-      if (file.size > 1_000_000) throw new Error('Het ontwerpbestand is te groot.');
-      const content = await file.text();
+      if ((design?.length ?? file.size) > 1_000_000) throw new Error('Het ontwerpbestand is te groot.');
+      const content = design ?? await file.text();
       const loaded = PrecastProject.decode(content, PrecastIFC.newIdentity);
       if (number !== importNumber || request !== openRequest || !canSwitch()) return;
       importNumber++;
       restore(content, loaded);
+      originalLayer = source;
       changed = false;
       remember(true);
       if (locallySaved) setStatus('Geopend · ' + file.name);
@@ -524,6 +529,7 @@
     if (!canSwitch()) return;
     importNumber++;
     manualProfile = null;
+    originalLayer = null;
     identity = PrecastIFC.newIdentity();
     projectName = '';
     changed = false;
@@ -574,6 +580,7 @@
         if (inputs && typeof inputs === 'object') inputs[key] = value;
       }
     }
+    originalLayer = null;
     identity = loaded.identity;
     projectName = loaded.name;
     validProject = PrecastProject.encode(loaded.state, identity, projectName);
@@ -612,6 +619,7 @@
     if (!entry || !canSwitch()) return;
     try {
       restore(entry.content);
+      originalLayer = entry.source ?? null;
       importNumber++;
       locallySaved = true;
       changed = true;
@@ -623,13 +631,13 @@
     listDrafts();
     const entry = listed.find(item => item.key === get('draft-list').value);
     if (!entry) return;
-    const suggestedName = 'werkversie.opc.json';
+    const suggestedName = 'werkversie.ifcx';
     try {
       const desktop = window.__TAURI__?.core;
       if (desktop) {
-        const saved = await desktop.invoke('save_document', {kind:'project',suggestedName,contents:entry.content});
+        const saved = await desktop.invoke('save_document', {kind:'project',suggestedName,contents:PrecastIFC.writeDesign(entry.content,entry.source)});
         setStatus(saved ? 'Kopie van werkversie opgeslagen' : 'Opslaan geannuleerd');
-      } else download(entry.content,suggestedName,'application/json');
+      } else download(PrecastIFC.writeDesign(entry.content,entry.source),suggestedName,'application/json');
     } catch { setStatus('Kopie opslaan is mislukt.'); }
   });
 
@@ -641,6 +649,7 @@
     const record = PrecastDrafts.initial();
     if (record) {
       restore(record.content);
+      originalLayer = record.source ?? null;
       initialStatus = 'Lokale werkversie hersteld';
       changed = true;
       if (JSON.parse(record.content).schema === 'open-precast-concrete-studio/concept-0.1') remember(true);

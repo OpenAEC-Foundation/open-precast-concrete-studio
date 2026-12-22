@@ -198,7 +198,7 @@ def draw_and_save(page, pid, folder, phase):
     field("section-view").locator('polygon[data-section="whole"]').wait_for()
     assert field("end-values").inner_text() == "180,0 / 150,0 mm"
     page.screenshot(path=folder / (MARK + ".png"))
-    for button, extension in [("save-project", ".opc.json"), ("export-ifc", ".ifc")]:
+    for button, extension in [("save-project", ".ifcx"), ("export-ifc", ".ifc")]:
         target = folder / (MARK + extension)
         ribbon_command(page, button).click()
         save_dialog(pid, target)
@@ -428,7 +428,7 @@ def check_design_controls(page, pid, folder):
     assert page.locator(".bim-info + details p").is_visible()
     check_sheet_pdf(page, pid, folder, .90048)
 
-    project = folder / (mark + ".opc.json")
+    project = folder / (mark + ".ifcx")
     button("save-project").click()
     save_dialog(pid, project)
     page.get_by_text("Ontwerp opgeslagen", exact=True).wait_for()
@@ -437,10 +437,10 @@ def check_design_controls(page, pid, folder):
     old = drafts.locator("option").filter(has_text="BP-01").first
     drafts.select_option(value=old.get_attribute("value"))
     button("export-draft").click()
-    backup = folder / "werkversie.opc.json"
+    backup = folder / "werkversie.ifcx"
     save_dialog(pid, backup)
     page.get_by_text("Kopie van werkversie opgeslagen", exact=True).wait_for()
-    assert json.loads(backup.read_text(encoding="utf-8"))["element"]["mark"] == "BP-01"
+    assert json.loads(json.loads(backup.read_text(encoding="utf-8"))["data"][0]["attributes"]["openaec::precast::project"])["element"]["mark"] == "BP-01"
     button("restore-draft").click()
     assert button("mark").input_value() == "BP-01"
     with page.expect_file_chooser() as chooser:
@@ -455,7 +455,7 @@ def check_design_controls(page, pid, folder):
     page.get_by_text("IFC-bestand opgeslagen", exact=True).wait_for()
     model = ifcopenshell.open(str(target))
     slab, = model.by_type("IfcSlab")
-    identity = json.loads(project.read_text(encoding="utf-8"))["identity"]
+    identity = json.loads(json.loads(project.read_text(encoding="utf-8"))["data"][0]["attributes"]["openaec::precast::project"])["identity"]
     assert model.schema == "IFC4" and slab.Tag == mark
     assert slab.GlobalId == ifcopenshell.guid.compress(identity.replace("-", ""))
     geometry = ifcopenshell.geom.create_shape(ifcopenshell.geom.settings(), slab)
@@ -556,8 +556,8 @@ def export_restored_revision(page, pid, folder):
     assert page.locator("#mark").input_value() == "BP-LOKAAL"
     with page.expect_file_chooser() as chooser:
         ribbon_command(page, "open-project").click()
-    chooser.value.set_files(folder / (MARK + ".opc.json"))
-    page.get_by_text(f"Geopend · {MARK}.opc.json", exact=True).wait_for()
+    chooser.value.set_files(folder / (MARK + ".ifcx"))
+    page.get_by_text(f"Geopend · {MARK}.ifcx", exact=True).wait_for()
     assert page.locator("#mark").input_value() == MARK
 
     page.locator("#drafts summary").click()
@@ -663,7 +663,7 @@ def exercise(executable, folder, profile, phase):
 
 
 def measure(folder, with_drainage, previous_identity=None):
-    project = json.loads((folder / (MARK + ".opc.json")).read_text(encoding="utf-8"))
+    project = json.loads(json.loads((folder / (MARK + ".ifcx")).read_text(encoding="utf-8"))["data"][0]["attributes"]["openaec::precast::project"])
     assert project["element"]["mark"] == MARK
     assert project["element"]["thicknessMode"] == "linear"
     if previous_identity:
@@ -776,7 +776,7 @@ def main():
                 verify_restored_export(folder, original_id)
             if args.output:
                 args.output.mkdir(exist_ok=True, parents=True)
-                for extension in (".ifc", ".opc.json", ".png", ".pdf"):
+                for extension in (".ifc", ".ifcx", ".png", ".pdf"):
                     shutil.copy2(folder / (MARK + extension), args.output)
                 shutil.copytree(controls, args.output / controls.name, dirs_exist_ok=True)
                 if args.upgrade_from:

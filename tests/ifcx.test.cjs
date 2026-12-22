@@ -59,3 +59,19 @@ test('schemaversie komt uit imports, bij oudere bestanden zo nodig uit de header
     data:{[identity]:{path:identity,attributes:{'openaec::precast::element':{globalId:identity}}}}};
   assert.deepEqual(PrecastIFC.ifcxSchemaVersion(JSON.stringify(old,null,2)),{version:'2026.52.0',conflict:undefined});
 });
+
+test('oude ontwerpen en werkversies blijven bewerkbaar met vreemde IFCX-gegevens', () => {
+  const fs = require('node:fs');
+  for (const file of fs.readdirSync('examples').filter(x=>x.endsWith('.opc.json'))) {
+    const source = fs.readFileSync('examples/'+file,'utf8');
+    const decoded = project.decode(source,PrecastIFC.newIdentity);
+    const text = PrecastIFC.writeDesign(source).replace('{','{"foreign":1.234567890123456789,');
+    assert.equal(PrecastIFC.readDesign(text),source);
+    assert.equal(PrecastIFC.writeDesign(source,text),text);
+    const edited = JSON.stringify({...JSON.parse(source),unfinished:{depth:''}});
+    const saved = PrecastIFC.writeDesign(edited,text);
+    assert.ok(saved.includes('1.234567890123456789'));
+    assert.equal(PrecastIFC.readDesign(saved),edited);
+    assert.deepEqual(project.decode(PrecastIFC.readDesign(saved),PrecastIFC.newIdentity).state,decoded.state);
+  }
+});

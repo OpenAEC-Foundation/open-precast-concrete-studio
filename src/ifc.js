@@ -423,5 +423,44 @@
     return {version:imported ?? header, conflict:imported && header !== imported ? header : undefined};
   }
 
-  globalThis.PrecastIFC = Object.freeze({ newIdentity, bimData, export: exportIfc, exportIfcX, ifcxSchema, ifcxSchemaVersion });
+  // Keep the editable design separate from the optional coordination mesh.
+  const key = 'openaec::precast::project';
+  function readDesign(text) {
+    const layer = JSON.parse(text);
+    const records = Array.isArray(layer?.data) ? layer.data.filter(n => Object.hasOwn(n?.attributes ?? {}, key)) : [];
+    if (!records.length) return null;
+    const content = records[0].attributes[key];
+    if (records.length !== 1 || typeof content !== 'string' || !layer.header?.ifcxVersion ||
+        !Array.isArray(layer.imports) || layer.schemas?.[key]?.value?.dataType !== 'String')
+      throw new Error('Ongeldig IFCX-ontwerp.');
+    return content;
+  }
+
+  function writeDesign(content, original = null) {
+    if (original) {
+      const previous = readDesign(original);
+      if (previous === null) throw new Error('Geen bewerkbaar IFCX-ontwerp.');
+      if (previous === content) return original;
+      // Preserve foreign numbers, attributes and whitespace byte for byte.
+      const token = JSON.stringify(previous);
+      const start = original.indexOf(token);
+      if (start < 0 || start !== original.lastIndexOf(token))
+        throw new Error('Het ontwerp kan niet zonder gegevensverlies worden gewijzigd.');
+      const result = original.slice(0,start) + JSON.stringify(content) + original.slice(start+token.length);
+      if (readDesign(result) !== content) throw new Error('Opslaan mislukt.');
+      return result;
+    }
+    let id;
+    try { id = JSON.parse(content)?.identity; } catch { /* Retain damaged recovery records verbatim. */ }
+    if (typeof id !== 'string' || !id) id = newIdentity();
+    return JSON.stringify({
+      header:{id:'urn:openaec:open-precast-concrete-studio:'+id,ifcxVersion:'ifcx_alpha',
+        dataVersion:'1.0.0',author:'Open Precast Concrete Studio',timestamp:new Date().toISOString()},
+      imports:[{uri:ifcxRelease+ifcxSchema+'/openaec.ifcx'}],
+      schemas:{[key]:{value:{dataType:'String'}}},
+      data:[{path:id,attributes:{[key]:content}}]
+    });
+  }
+
+  globalThis.PrecastIFC = Object.freeze({ readDesign, writeDesign, newIdentity, bimData, export: exportIfc, exportIfcX, ifcxSchema, ifcxSchemaVersion });
 })();

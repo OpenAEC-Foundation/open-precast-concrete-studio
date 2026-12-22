@@ -96,7 +96,7 @@ module.exports = async function checkDrafts(browser, url, directory) {
       const completed = page.waitForEvent('download');
       await field('export-draft').click();
       await (await completed).saveAs(filename);
-      return fs.readFile(filename,'utf8');
+      return JSON.parse(await fs.readFile(filename,'utf8')).data[0].attributes['openaec::precast::project'];
     }
     await page.goto(url);
     const initial = await page.evaluate(() => JSON.parse(PrecastDrafts.entries()[0].content).identity);
@@ -119,14 +119,14 @@ module.exports = async function checkDrafts(browser, url, directory) {
     await field('new-project').click();
     await field('create-element').click();
     await choose('BP-ONGESLAGEN',4980);
-    const filename = path.join(directory,'onvolledige-kopie.opc.json');
+    const filename = path.join(directory,'onvolledige-kopie.ifcx');
     assert.equal(JSON.parse(await copy(filename)).unfinished.depth,'');
     await importFile(filename);
     assert.equal(await field('depth').inputValue(),'');
     assert.equal(await field('length').inputValue(),'4980');
     // The previous version also kept raw invalid field text and the manual
     // profile behind the measured Hi-Con preset. Both survive the schema bump.
-    const legacyRaw = JSON.parse(await fs.readFile(filename,'utf8'));
+    const legacyRaw = JSON.parse(JSON.parse(await fs.readFile(filename,'utf8')).data[0].attributes['openaec::precast::project']);
     legacyRaw.schema = 'open-precast-concrete-studio/0.4';
     for (const key of ['facadeRebate','rebateWidth','rebateDepth']) {
       delete legacyRaw.element[key];
@@ -226,11 +226,11 @@ module.exports = async function checkDrafts(browser, url, directory) {
     await field('depth').fill('');
     assert.ok(await field('save-project').isEnabled());
     assert.ok(await field('export-ifc').isDisabled());
-    const recoveryFile = path.join(directory,'onvolledige-quota.opc.json');
+    const recoveryFile = path.join(directory,'onvolledige-quota.ifcx');
     const recovery = page.waitForEvent('download');
     await field('save-project').click();
     await (await recovery).saveAs(recoveryFile);
-    const savedRecovery = JSON.parse(await fs.readFile(recoveryFile,'utf8'));
+    const savedRecovery = JSON.parse(JSON.parse(await fs.readFile(recoveryFile,'utf8')).data[0].attributes['openaec::precast::project']);
     assert.equal(savedRecovery.unfinished.depth,'');
     page.once('dialog',dialog=>dialog.accept());
     await field('file-input').setInputFiles(example);

@@ -19,7 +19,7 @@
       try {
         const record = JSON.parse(raw);
         if (typeof record?.content !== 'string' || !Number.isFinite(record.savedAt)) throw new Error();
-        result.push({key, savedAt:record.savedAt, content:record.content});
+        result.push({key, savedAt:record.savedAt, content:record.content, ...(record.source ? {source:record.source} : {})});
       } catch {
         // Keep an unknown or damaged storage record available for a raw download.
         result.push({key, content:raw, savedAt:0});
@@ -65,19 +65,19 @@
     return chosen;
   }
 
-  function write(content) {
+  function write(content, source) {
     const key = writable || prefix + PrecastIFC.newIdentity();
-    localStorage.setItem(key, JSON.stringify({savedAt:Date.now(),content}));
+    localStorage.setItem(key, JSON.stringify({savedAt:Date.now(),content,source:source || undefined}));
     if (key !== selected) select(key);
     writable = key;
   }
 
-  function open(content) {
+  function open(content, source) {
     // Reopening an unchanged file or selecting it repeatedly should not fill the list.
     writable = null;
-    const existing = entries().find(record => record.content === content);
+    const existing = entries().find(record => record.content === content && (record.source || null) === (source || null));
     if (existing) select(existing.key);
-    else write(content);
+    else write(content, source);
   }
 
   window.PrecastDrafts = {initial, entries, select, write, open, current:() => selected};

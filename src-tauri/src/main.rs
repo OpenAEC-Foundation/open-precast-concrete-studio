@@ -17,7 +17,7 @@ async fn save_document(
     let (title, filter, extension) = match kind.as_str() {
         "ifc" => ("IFC4 exporteren", "IFC-model", "ifc"),
         "ifcx" => ("IFCX alpha exporteren", "IFCX-model", "ifcx"),
-        "project" => ("Ontwerp opslaan", "Open Precast-ontwerp", "json"),
+        "project" => ("Ontwerp opslaan", "Open Precast-ontwerp", "ifcx"),
         "feedback" => ("Feedbackconcept opslaan", "Tekstbestand", "txt"),
         _ => return Err("Onbekend documenttype.".into()),
     };
@@ -36,6 +36,9 @@ async fn save_document(
         return Ok(false);
     };
     let path = file.path();
+    if !path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case(extension)) {
+        return Err(format!("Kies een bestandsnaam met de extensie .{extension}."));
+    }
     let parent = path.parent().ok_or("Ongeldige doelmap.")?;
     // Replace the previous revision only after the complete new file is on disk.
     let mut temporary = tempfile::NamedTempFile::new_in(parent).map_err(|e| e.to_string())?;

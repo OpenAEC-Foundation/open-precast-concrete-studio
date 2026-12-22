@@ -1,0 +1,19 @@
+name: IFCX
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  formats:
+    name: IFCX formats
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_ifcx_formats.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/ifcx.test.cjs tests/project.test.cjs tests/drafts.test.cjs

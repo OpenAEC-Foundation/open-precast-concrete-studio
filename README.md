@@ -22,7 +22,7 @@ Vanaf versie 0.11.2 controleert de Windows-app bij het openen of een nieuwere Gi
 
 De interface gebruikt de [OpenAEC-stylebook](https://github.com/OpenAEC-Foundation/OpenAEC-style-book) huisstijl: het OpenAEC-symbool, lokaal meegeleverde Inter, Space Grotesk en JetBrains Mono, het amberaccent, de kleurvlakken en afgeronde componenten. De bestaande OpenAEC Blueprint-tokens regelen lichte en donkere weergave. Op de amberkleurige actieknop blijft donkere tekst staan omdat die combinatie een hoger tekstcontrast heeft dan wit op amber.
 
-**Opslaan** opent een Windows-dialoog voor het bewerkbare `.opc.json`-ontwerp. Met **Exporteer IFC4** kies je waar het `.ifc`-bestand komt. **Elementblad** bewaart de tekening als liggende A4-PDF. **Open ontwerp** opent een eerder opgeslagen plaat.
+**Opslaan** opent een Windows-dialoog voor het bewerkbare `.ifcx`-ontwerp. Met **Exporteer IFC4** kies je waar het `.ifc`-bestand komt. **Elementblad** bewaart de tekening als liggende A4-PDF. **Open ontwerp** opent een eerder opgeslagen plaat.
 
 De installer gebruikt Microsoft Edge WebView2. Als deze runtime op de computer ontbreekt, downloadt de installer deze bij de eerste installatie.
 
@@ -81,7 +81,7 @@ Voorbeeld GP-A01 is een galerijplaat van 3.600 × 1.800 mm met een langsgoot van
 
 **Werkversies** bij **Element ontwerpen** geeft toegang tot eerdere lokale ontwerpen. Als je een andere plaat opent of met **Nieuw** begint, kun je hier terug naar de vorige tekening. Versie 0.10.0 leest werkversies uit 0.4.1 tot en met 0.9.0. Nieuwe bewerkingen hebben een eigen opslagplek en zijn ook na tussentijds gebruik van een oudere versie beschikbaar. Ze zijn gekoppeld aan het lokale app- of browserprofiel.
 
-**Opslaan** bewaart het ontwerp als zelfstandig, bewerkbaar `.opc.json`-bestand in ontwerpformaat 0.9. Bestanden uit ontwerpformaten 0.2 tot en met 0.8 behouden hun details, doorsnede en IFC-identiteit. Concepten uit 0.1 krijgen bij migratie een identiteit.
+**Opslaan** bewaart het ontwerp als zelfstandig, bewerkbaar `.ifcx`-bestand. Bestaande `.opc.json`-bestanden blijven leesbaar en worden bij migratie niet overschreven. Bestanden uit ontwerpformaten 0.2 tot en met 0.8 behouden hun details, doorsnede en IFC-identiteit. Concepten uit 0.1 krijgen bij migratie een identiteit.
 
 ## Feedback in de app
 

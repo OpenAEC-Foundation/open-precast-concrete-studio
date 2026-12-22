@@ -92,7 +92,7 @@ async function main() {
     await control('mark').fill('GP-Z01');
     await control('storey').fill('02 Verdieping');
     await control('upstandHeight').fill('140');
-    const ifcxFile = path.join(dir,'GP-Z01.ifcx');
+    const ifcxFile = path.join(dir,'GP-Z01-coordination.ifcx');
     const layer = JSON.parse(await download(page,'export-ifcx',ifcxFile));
     assert.equal(layer.data[0].attributes['bsi::ifc::prop::Name'],'GP-Z01');
     const openIfcX = async (file, version, warning) => {
@@ -109,9 +109,9 @@ async function main() {
     await openIfcX(asFile(stamped),'v2026.52.1',true);
     await openIfcX(asFile({...stamped,imports:[]}),'v2026.52.0',false);
     await openIfcX(asFile({...layer,imports:[]}),'onbekend',false);
-    const jsonFile = path.join(dir,'GP-Z01.opc.json');
+    const jsonFile = path.join(dir,'GP-Z01.ifcx');
     const json = await download(page,'save-project',jsonFile);
-    const saved = JSON.parse(json);
+    const saved = JSON.parse(JSON.parse(json).data[0].attributes['openaec::precast::project']);
     const model = project.validate(saved.element);
     assert.equal(model.state.mark,'GP-Z01');
     assert.equal(model.state.finish,'waffle');
@@ -184,10 +184,10 @@ async function main() {
     assert.equal(await control('end-values').innerText(),'130,0 / 65,0 mm');
     assert.equal(await control('volume-value').innerText(),'0,426 m³');
     await page.locator('[data-view="section"]').click();
-    const profileFile = path.join(dir,'BP-P01.opc.json');
-    const referenceState = JSON.parse(await download(page,'save-project',profileFile));
+    const profileFile = path.join(dir,'BP-P01.ifcx');
+    const referenceState = JSON.parse(JSON.parse(await download(page,'save-project',profileFile)).data[0].attributes['openaec::precast::project']);
     assert.equal(referenceState.element.thicknessMode,'reference');
-    assert.equal(referenceState.manualProfile,undefined);
+    assert.ok(referenceState.manualProfile);
     await page.reload();
     assert.equal(await control('volume-value').innerText(),'0,426 m³');
     await control('thicknessMode').selectOption('linear');
@@ -217,20 +217,20 @@ async function main() {
     await control('thicknessMode').selectOption('linear');
     assert.equal(await control('volume-value').innerText(),customVolume);
     await control('thicknessMode').selectOption('reference');
-    // An imported reference carries only its own profile, even if the same GUID was open.
+    // The saved manual profile survives an IFCX round trip, even after subsequent edits.
     await control('file-input').setInputFiles(profileFile);
     await page.waitForFunction(() => document.getElementById('status').textContent.includes('Geopend'));
     assert.equal(await control('end-values').innerText(),'130,0 / 65,0 mm');
     await control('thicknessMode').selectOption('linear');
-    assert.equal(await control('depth').inputValue(),'2210');
-    assert.equal(await control('edgeProfile').inputValue(),'none');
+    assert.equal(await control('depth').inputValue(),'2000');
+    assert.equal(await control('edgeProfile').inputValue(),'bevel');
     assert.equal(await control('upstand').isChecked(),false);
     await control('file-input').setInputFiles(profileFile);
     await page.waitForFunction(() => document.getElementById('thicknessMode').value === 'reference');
     if (process.argv.includes('--profile-example')) {
       const exampleDir = path.resolve(__dirname,'../examples');
       await download(page,'export-ifc',path.join(exampleDir,'BP-P01.ifc'));
-      await fs.copyFile(profileFile,path.join(exampleDir,'BP-P01.opc.json'));
+      await fs.copyFile(profileFile,path.join(exampleDir,'BP-P01.ifcx'));
       await page.pdf({path:path.join(exampleDir,'BP-P01.pdf'),preferCSSPageSize:true,printBackground:true});
     }
     for (const width of [1024,768,390,320]) {
