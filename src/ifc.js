@@ -3,6 +3,8 @@
   'use strict';
 
   const alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
+  const ifcxSchema = '2026.52.1';
+  const ifcxRelease = 'https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v';
   const uuidPattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 
   function newIdentity() {
@@ -378,41 +380,48 @@
   function exportIfcX(state, model, identity) {
     if (!uuidPattern.test(identity)) throw new Error('Het project mist een geldige elementidentiteit.');
     const bim = bimData(state);
-    const path = identity;
-    const faces = model.parts?.[0]?.faces ?? [];
-    const points = [], indices = [];
+    // The model has one concrete body. Its faces are planar and convex.
+    const points = [], faceVertexIndices = [];
     const pointIndex = new Map();
-    for (const face of faces) {
-      for (let i = 1; i + 1 < face.length; i++) {
-        for (const point of [face[0], face[i], face[i + 1]]) {
-          const key = point.join(',');
-          let index = pointIndex.get(key);
-          if (index === undefined) {
-            index = points.length / 3;
-            pointIndex.set(key, index);
-            points.push(...point.map(value => value / 1000));
-          }
-          indices.push(index);
+    for (const face of model.parts[0].faces) {
+      const corners = face.map(point => {
+        const key = point.join(',');
+        if (!pointIndex.has(key)) {
+          pointIndex.set(key, points.length);
+          points.push(point.map(axis => axis / 1000));
         }
-      }
+        return pointIndex.get(key);
+      });
+      for (let i = 1; i + 1 < corners.length; i++) faceVertexIndices.push(corners[0], corners[i], corners[i + 1]);
     }
-    const source = {globalId: identity, Name: state.mark, ObjectType: bim.type,
-      material: bim.material, classifications:[{code:bim.classification, system:'NL-SfB', name:bim.classificationName}],
-      propertySets:{OpenPrecast_Ontwerp:{elementType:state['element-type'], shape:state.shape,
-        lengthMm:state.length, depthMm:state.depth, thicknessMm:state.thickness,
-        volumeM3:model.volumeM3, massKg:model.massKg, openings:(state.openings??[]).length,
-        reinforcement:!!state.reinforcement, supplier:state.supplier ?? 'generic'}}};
+    const mm = value => ({value, unit:'MILLIMETRE'});
+    const element = {globalId:guid(identity, 0).slice(1, -1), Name:state.mark, ObjectType:bim.type,
+      material:bim.material, classifications:[{code:bim.classification, system:'NL-SfB', name:bim.classificationName}],
+      propertySets:{OpenPrecast_Ontwerp:{elementType:{value:state['element-type']}, shape:{value:state.shape},
+        lengthMm:mm(state.length), depthMm:mm(state.depth), thicknessMm:mm(state.thickness),
+        volumeM3:{value:model.volumeM3, unit:'CUBIC_METRE'}, massKg:{value:model.massKg, unit:'KILOGRAM'},
+        openings:{value:(state.openings??[]).length}, reinforcement:{value:!!state.reinforcement},
+        supplier:{value:state.supplier ?? 'generic'}}}};
     return {header:{id:'urn:openaec:open-precast-concrete-studio:'+identity,ifcxVersion:'ifcx_alpha',
-      dataVersion:'0.13.4',author:'Open Precast Concrete Studio',timestamp:new Date().toISOString(),openaecSchema:'2026.52.0'},
-      imports:[{uri:'https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx'},
-        {uri:'https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx'},
-        {uri:'https://ifcx.dev/@openusd.org/usd@v1.ifcx'},
-        {uri:'https://github.com/OpenAEC-Foundation/ifcx-schema/releases/download/v2026.52.0/openaec.ifcx'}],
-      schemas:{'openaec::precast::element':{value:{dataType:'Object'}},'usd::usdgeom::mesh':{value:{dataType:'Object'}}},
-      data:{[path]:{path,attributes:{'bsi::ifc::class':{code:'IfcSlab',uri:'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab'},
-        'bsi::ifc::prop::Name':state.mark,'openaec::precast::element':source,
-        'usd::usdgeom::mesh':{points,faceVertexCounts:Array(indices.length/3).fill(3),faceVertexIndices:indices}}}}};
+      dataVersion:'0.13.4',author:'Open Precast Concrete Studio',timestamp:new Date().toISOString()},
+      // The release includes the IFC and USD definitions.
+      imports:[{uri:ifcxRelease+ifcxSchema+'/openaec.ifcx'}],
+      schemas:{},
+      data:[{path:identity,attributes:{
+        'bsi::ifc::class':{code:'IfcSlab',uri:'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab'},
+        'bsi::ifc::prop::Name':state.mark,'bsi::ifc::prop::NetVolume':model.volumeM3,
+        'openaec::material':{name:bim.material},'openaec::ifc4::element':element,
+        'usd::usdgeom::mesh':{points,faceVertexIndices}}}]};
   }
 
-  globalThis.PrecastIFC = Object.freeze({ newIdentity, bimData, export: exportIfc, exportIfcX });
+  // The start of a file is enough: header and imports precede the data.
+  // Older files name the schema in the header too, or only there. Imports win.
+  function ifcxSchemaVersion(text) {
+    const imported = [...text.matchAll(/"uri"\s*:\s*"([^"]+)"/g)].map(match => match[1])
+      .find(uri => uri.startsWith(ifcxRelease))?.slice(ifcxRelease.length).split('/')[0];
+    const header = text.match(/"openaecSchema"\s*:\s*"([^"]+)"/)?.[1];
+    return {version:imported ?? header, conflict:imported && header !== imported ? header : undefined};
+  }
+
+  globalThis.PrecastIFC = Object.freeze({ newIdentity, bimData, export: exportIfc, exportIfcX, ifcxSchema, ifcxSchemaVersion });
 })();
