@@ -136,3 +136,7 @@
   .ribbon-group { padding-inline: 4px; }
   #status.oa-statusbar { padding-inline: 6px; font-size: 9px; }
 }
+/* The OpenAEC symbol has its own version for dark themes. */
+[data-oa-theme="dark"] .app-icon,
+[data-oa-theme="blueprint"] .app-icon,
+[data-oa-theme="high-contrast-dark"] .app-icon { content: url("../public/stylebook/openaec-symbol-on-dark.svg"); }
